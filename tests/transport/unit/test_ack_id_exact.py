@@ -10,7 +10,7 @@ import json
 
 from asap.models.envelope import Envelope
 from asap.models.payloads import MessageAck, TaskRequest
-from asap.transport.websocket import ASAP_ACK_METHOD, PendingAck, WebSocketTransport
+from asap.transport.ws import ASAP_ACK_METHOD, PendingAck, WebSocketTransport
 
 _EXACT = "env-01"
 _NEIGHBORS: tuple[str, ...] = (
