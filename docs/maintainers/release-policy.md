@@ -44,7 +44,7 @@ The same applies to CI workflows and maintainer scripts, because they never reac
 
 ### 3. Dependency floors are batched
 
-Raise dependency floors in **at most one maintenance patch per month**. Merge Dependabot and `pip-audit` floor changes to `main` as they arrive, then release them together. Merging and releasing are separate steps: the review targets in [SECURITY.md](https://github.com/asap-protocol/asap-protocol/blob/main/SECURITY.md#response-times-by-severity) apply to merging.
+Raise dependency floors in **at most one maintenance patch per month**. Review routine dependency updates on `development`. Promote them to `main` for release. Merging and releasing are separate steps: the review targets in [SECURITY.md](https://github.com/asap-protocol/asap-protocol/blob/main/SECURITY.md#response-times-by-severity) apply to merging.
 
 **Exception:** if an advisory is **exploitable through ASAP's shipped code paths**, use the [hotfix path](./hotfix.md) and release now. A shipped code path is code in a published package (`src/asap/`, `asap-compliance`, `packages/typescript/*/src`) that reaches the vulnerable dependency code. An advisory that reaches only dev tooling, tests, benchmarks, or the docs build waits for the monthly batch.
 

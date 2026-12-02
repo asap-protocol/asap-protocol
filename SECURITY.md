@@ -71,11 +71,7 @@ Thank you for helping keep the ASAP Protocol secure!
 
 ## Security Update Policy
 
-We use [Dependabot](https://docs.github.com/en/code-security/dependabot) to automatically monitor dependencies for security vulnerabilities and create pull requests with fixes.
-
-### Automatic Security Updates
-
-Dependabot automatically creates pull requests for security updates when vulnerabilities are detected in our dependencies. These updates are independent of our monthly version update schedule and are created immediately upon detection.
+Dependabot reports vulnerable dependencies on the default branch, `main`. Maintainers review the alerts and open fixes. Automatic security pull requests are disabled.
 
 ### Response Times by Severity
 
@@ -97,7 +93,7 @@ We aim to review and merge security updates according to the following target ti
 ### Monitoring
 
 We continuously monitor dependencies using:
-- **Dependabot**: Automated security updates and alerts
+- [Dependabot alerts](https://github.com/asap-protocol/asap-protocol/security/dependabot) report vulnerable dependencies on the default branch.
 - **pip-audit**: Integrated into CI pipeline for vulnerability scanning (Python)
 - **npm audit**: `security (web)` for `apps/web/`. Protect main requires that check. A real advisory fails it and blocks merge to `main`.
 - **GitHub Security Advisories**: Public database of known vulnerabilities
@@ -120,7 +116,7 @@ npx --no-install audit-ci --config audit-ci.jsonc  # lockfile binary (audit-ci 7
 
 ```json
 "overrides": {
-  "sharp": "^0.35.5",
+  "sharp": "$sharp",
   "source-map-js": "^1.2.2",
   "fast-uri": "^3.1.9",
   "nanoid": "^3.3.18",
@@ -135,7 +131,7 @@ npx --no-install audit-ci --config audit-ci.jsonc  # lockfile binary (audit-ci 7
 }
 ```
 
-The `sharp` override forces Next's nested `sharp` up to `>=0.35.4` (GHSA-rgj7-g3m4-5g8c / libheif). Keep the direct `sharp` dependency aligned. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.6**, the first 8.1 release that clears **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch that advisory at 8.2.4 and 8.3.3; this repo stays on the 8.1 patch the lock already resolved.
+The `$sharp` override uses the direct dependency range for Next's nested copy. The direct range starts above 0.35.4, the fix for GHSA-rgj7-g3m4-5g8c in libheif. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.6**, the first 8.1 release that clears **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch that advisory at 8.2.4 and 8.3.3; this repo stays on the 8.1 patch the lock already resolved.
 
 **GHSA-mrhx-c7xc-m3w5 (zod)**: `security (web)` fails on `zod` before 4.6.6. Production `zod` is `^4.6.7`. The shadcn CLI at 3.8.5 nested Zod 3.25.76, and `audit-ci` flags that copy on the full graph. `shadcn` 4.22.1 depends on Zod 4 and hoists the patched package. Do not force Zod 4 onto shadcn 3: that CLI calls `ZodObject.deepPartial`, which Zod 4 removed.
 
@@ -229,11 +225,11 @@ If you install `[crewai]` or `[llamaindex]`, run `pip-audit` separately on that 
 
 ### Version Update Schedule
 
-- **Security Updates**: Automatic and immediate (no schedule)
-- **Version Updates**: Monthly checks for non-security updates. This project relies on [Dependabot](.github/dependabot.yml) to monitor and bump dependency versions.
+- Maintainers triage security alerts as they arrive.
+- Monthly version PRs target `development`. The site uses one group for minor and patch updates across production and development dependencies. GitHub reads the [Dependabot configuration](.github/dependabot.yml) from `main`.
 - **Releases**: Merged dependency floors ship in at most one maintenance patch per month. An advisory exploitable through ASAP's shipped code paths ships now, through the hotfix path. See the [release and versioning policy](docs/maintainers/release-policy.md).
 
-For more information on reviewing Dependabot PRs, see [CONTRIBUTING.md](../CONTRIBUTING.md#reviewing-dependabot-prs).
+For more information on reviewing Dependabot PRs, see [CONTRIBUTING.md](CONTRIBUTING.md#reviewing-dependabot-prs).
 
 ## Dependency policy
 
