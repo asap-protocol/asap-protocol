@@ -161,7 +161,7 @@ Issues = "https://github.com/asap-protocol/asap-protocol/issues"
 # - joserfc>=1.7.6 for CVE-2026-119283 / CVE-2026-119284 (prior: CVE-2026-48990 at >=1.6.7; JWT/JWS primitives; direct + override)
 # - authlib>=1.9.1,<2 for PYSEC-2026-4354–4360 / CVE-2026-96760 / CVE-2026-116672 (direct dependency)
 # - dnspython>=2.9.0 for CVE-2026-114605 (transitive, e.g. email-validator)
-# - filelock>=4.2.1 for CVE-2026-112910 / CVE-2026-112909 (transitive, e.g. huggingface-hub / cachecontrol)
+# - filelock>=4.3.0 for GHSA-v72p-9mx4-gh3c and related December 2026 advisories (prior: CVE-2026-112910 / CVE-2026-112909 at >=4.2.1; transitive, e.g. huggingface-hub / cachecontrol)
 # - python-engineio>=4.13.2 for CVE-2026-48802 / CVE-2026-48809 (transitive, locust stack)
 # - python-socketio>=5.16.2 for CVE-2026-48804 (transitive, locust stack)
 # - setuptools>=84.1.0 for GHSA-xmj3-9gf7-h52w (also covers PYSEC-2026-3447)
@@ -205,7 +205,7 @@ override-dependencies = [
     "joserfc>=1.7.6,<2",
     "authlib>=1.9.1,<2",
     "dnspython>=2.9.0",
-    "filelock>=4.2.1",
+    "filelock>=4.3.0",
     "python-engineio>=4.13.2",
     "python-socketio>=5.16.2",
     "setuptools>=84.1.0",
