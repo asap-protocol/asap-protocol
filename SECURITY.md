@@ -131,7 +131,9 @@ npx --no-install audit-ci --config audit-ci.jsonc  # lockfile binary (audit-ci 7
 }
 ```
 
-The `$sharp` override uses the direct dependency range for Next's nested copy. The direct range starts above 0.35.4, the fix for GHSA-rgj7-g3m4-5g8c in libheif. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.6**, the first 8.1 release that clears **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch that advisory at 8.2.4 and 8.3.3; this repo stays on the 8.1 patch the lock already resolved.
+The `$sharp` override uses the direct dependency range for Next's nested copy. The direct range starts above 0.35.4, the fix for GHSA-rgj7-g3m4-5g8c in libheif. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.7**, the first 8.1 release that clears **GHSA-p4f5-76q4-ffq7** (vulnerable range `>=8.0.0 <8.1.7`). That pin also stays above **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch GHSA-p4f5-76q4-ffq7 at 8.2.5 and 8.3.7; this repo stays on the 8.1 patch line.
+
+**GHSA-rfgr-cjwv-66j6 (semver)**: production `npm audit --omit=dev` fails on `semver` 7.8.5 (range `>=7.0.0 <7.8.6`). The production copy is nested under `sharp`, whose range `^7.8.5` still allows the vulnerable release. The lock resolves 7.8.6. Dev copies of `semver` 6.x resolve 6.3.2.
 
 **GHSA-mrhx-c7xc-m3w5 (zod)**: `security (web)` fails on `zod` before 4.6.6. Production `zod` is `^4.6.7`. The shadcn CLI at 3.8.5 nested Zod 3.25.76, and `audit-ci` flags that copy on the full graph. `shadcn` 4.22.1 depends on Zod 4 and hoists the patched package. Do not force Zod 4 onto shadcn 3: that CLI calls `ZodObject.deepPartial`, which Zod 4 removed.
 
@@ -151,7 +153,7 @@ CI audits the locked environment with all Python extras installed. The CrewAI ex
 
 The LlamaIndex extra sets minimum versions for Banks, NLTK, and TinyTag in the wheel metadata. To run the same audit locally, use these commands.
 
-`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183` (matches CI).
+`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (matches CI).
 
 Security floors live in `tool.uv.override-dependencies` (with per-CVE comments in `pyproject.toml`) so lock refreshes cannot regress them; recent additions: `mkdocs-material>=9.7.7` (PYSEC-2026-3864 / CVE-2026-73295), `pymdown-extensions>=11.0.1` (CVE-2026-61632), `pyasn1>=0.6.5` (CVE-2026-119194 / CVE-2026-119195 / CVE-2026-119196 / CVE-2026-119197), `aiohttp>=3.14.4,<4` (CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5), `certifi>=2026.10.19` (PYSEC-2026-4320), `pillow>=13.0.0` (Pillow 12.3.0 advisories fixed in 13.0.0), `mcp>=1.30.0,<2` (CVE-2026-59951), `opentelemetry-api>=1.45.2` (CVE-2026-126360 / CVE-2026-114603), `h2>=4.4.1` (PYSEC-2026-3628), and `brotli>=1.2.1` (PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35).
 
@@ -175,7 +177,9 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-114605 (dnspython)**: Resolved via override (`dnspython>=2.9.0`; lock 2.9.2). Transitive, for example through email-validator.
 
-**CVE-2026-112910 / CVE-2026-112909 (filelock)**: Resolved via override (`filelock>=4.2.1`; lock 4.2.10). Transitive, for example through huggingface-hub and cachecontrol. 4.2.10 is a major bump from 3.20.3. No module under `src/`, `tests/`, `examples/`, or `scripts/` imports `FileLock`. The floor is override-only.
+**CVE-2026-112910 / CVE-2026-112909 (filelock)**: The prior override floor was `filelock>=4.2.1` (lock 4.2.10). Transitive, for example through huggingface-hub and cachecontrol. 4.2.10 is a major bump from 3.20.3. No module under `src/`, `tests/`, `examples/`, or `scripts/` imports `FileLock`. The floor is override-only.
+
+**GHSA-v72p-9mx4-gh3c and related December 2026 filelock advisories**: Resolved via override (`filelock>=4.3.0`). pip-audit reports GHSA-386w-3w6q-9c53 as fixed in 4.2.12; 4.3.0 is the first release that clears the rest of that batch.
 
 **CVE-2026-114613 (msgpack)**: Resolved via override (`msgpack>=1.2.3`; lock 1.2.4). The prior floor `>=1.2.1` covered GHSA-6v7p-g79w-8964. Transitive, for example through locust and cache stacks.
 
@@ -192,6 +196,8 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 **CVE-2026-46678 / PYSEC-2026-3692 / PYSEC-2026-3693 (pydantic-ai, optional `[pydanticai]` extra)**: Resolved via `[pydanticai]` extra floor `pydantic-ai>=1.106.0,<2` (prior floor `>=1.99.0`; 1.102.0 in lock as of 2026-06).
 
 **CVE-2026-4963 / CVE-2026-2654 (smolagents, optional `[smolagents]` extra)**: OSV reports these against current PyPI releases with **no `fix_versions`/`fixed` range** yet. CI ignores them until Hugging Face publishes patched `smolagents` wheels; remove the flags when `pip-audit` is clean without them. The reference package does not import smolagents unless that extra is installed.
+
+**PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406 (orjson, transitive via langsmith)**: OSV lists `last_affected` **3.13.0**, and **3.13.0** is the latest release on PyPI. CI ignores these until a patched wheel ships; remove the flags when `pip-audit` is clean without them.
 
 **CVE-2026-45409 (idna)**. The constraint `idna>=3.15` fixes a denial of service in `idna.encode()` and lets HTTP clients require a newer version.
 

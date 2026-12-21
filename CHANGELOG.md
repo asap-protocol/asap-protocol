@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependencies** — GitHub Actions group and `apps/web` npm production/development groups refreshed. The `vite` override is `8.1.7` (GHSA-p4f5-76q4-ffq7). The production `semver` lock is 7.8.6 (GHSA-rfgr-cjwv-66j6). The `filelock` override is `>=4.3.0`. CI ignores unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406 until a patched wheel ships.
+
 ## [2.6.0]
 
 ASAP Interop connects A2A v1.0 Agent Cards and HTTP MCP servers to ASAP identity and capability grants. Servers can sign Agent Cards, map OAuth 2.1 access tokens to grants, and test both integrations with the new compliance profiles.
