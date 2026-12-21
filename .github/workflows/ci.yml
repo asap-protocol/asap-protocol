@@ -445,12 +445,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Setup Python
         uses: ./.github/actions/setup-python
-      # CVE-2026-4539: pygments advisory with no patched PyPI release yet (override pins >=2.20 when available).
-      # CVE-2026-4963 / CVE-2026-2654: smolagents optional extra; OSV lists no fix version on PyPI as of 2026-05 (see SECURITY.md).
-      # PYSEC-2026-89 / PYSEC-2025-183 / PYSEC-2024-271: optional/transitive; see SECURITY.md.
       # PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406: orjson; OSV last_affected 3.13.0 and PyPI latest is 3.13.0 (see SECURITY.md).
       - name: Scan for vulnerabilities (pip-audit)
-        run: uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
+        run: uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
       - name: Scan for security issues (bandit)
         run: uv run bandit -r src/ -ll
 
