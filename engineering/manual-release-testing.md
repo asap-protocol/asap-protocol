@@ -83,7 +83,7 @@ Repeat the same scenarios covered by CI without running the full suite:
 
 ## 11. Security audit (same graph as CI)
 
-- [ ] `uv sync --frozen --all-extras --dev && uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (see `SECURITY.md` for the current audit policy)
+- [ ] `uv sync --frozen --all-extras --dev && uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (see `SECURITY.md` for the current audit policy)
 
 ---
 

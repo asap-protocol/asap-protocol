@@ -153,7 +153,7 @@ CI audits the locked environment with all Python extras installed. The CrewAI ex
 
 The LlamaIndex extra sets minimum versions for Banks, NLTK, and TinyTag in the wheel metadata. To run the same audit locally, use these commands.
 
-`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183 --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (matches CI).
+`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (matches CI).
 
 Security floors live in `tool.uv.override-dependencies` (with per-CVE comments in `pyproject.toml`) so lock refreshes cannot regress them; recent additions: `mkdocs-material>=9.7.7` (PYSEC-2026-3864 / CVE-2026-73295), `pymdown-extensions>=11.0.1` (CVE-2026-61632), `pyasn1>=0.6.5` (CVE-2026-119194 / CVE-2026-119195 / CVE-2026-119196 / CVE-2026-119197), `aiohttp>=3.14.4,<4` (CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5), `certifi>=2026.10.19` (PYSEC-2026-4320), `pillow>=13.0.0` (Pillow 12.3.0 advisories fixed in 13.0.0), `mcp>=1.30.0,<2` (CVE-2026-59951), `opentelemetry-api>=1.45.2` (CVE-2026-126360 / CVE-2026-114603), `h2>=4.4.1` (PYSEC-2026-3628), and `brotli>=1.2.1` (PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35).
 
@@ -163,7 +163,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35 (brotli)**: Resolved by raising the pin to `brotli>=1.2.1` (direct dependency, `[dev]` extra, and override; prior lock 1.2.0). 1.2.0 is vulnerable to an out-of-bounds write in the decoder. Do not add a `pip-audit` ignore for these advisories.
 
-**CVE-2026-4539 (Pygments)**: CI uses `--ignore-vuln CVE-2026-4539` until a patched `pygments` release on PyPI resolves the advisory (`tool.uv.override-dependencies` prefers `pygments>=2.20.0` when resolvable).
+**CVE-2026-4539 (Pygments)**: Resolved via override (`pygments>=2.20.0`; lock 2.20.0). 2.20.0 is the first release that fixes the AdlLexer ReDoS. Do not add a `pip-audit` ignore for this advisory.
 
 **PYSEC-2026-161 (starlette, FastAPI stack)**: Resolved by requiring `fastapi>=0.136.1`, which pulls `starlette>=1.0.1` (Host header path validation). **CVE-2026-54282 / CVE-2026-54283** require `starlette>=1.3.1` via `tool.uv.override-dependencies`. Do not add a `pip-audit` ignore for these advisories.
 
@@ -195,7 +195,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-46678 / PYSEC-2026-3692 / PYSEC-2026-3693 (pydantic-ai, optional `[pydanticai]` extra)**: Resolved via `[pydanticai]` extra floor `pydantic-ai>=1.106.0,<2` (prior floor `>=1.99.0`; 1.102.0 in lock as of 2026-06).
 
-**CVE-2026-4963 / CVE-2026-2654 (smolagents, optional `[smolagents]` extra)**: OSV reports these against current PyPI releases with **no `fix_versions`/`fixed` range** yet. CI ignores them until Hugging Face publishes patched `smolagents` wheels; remove the flags when `pip-audit` is clean without them. The reference package does not import smolagents unless that extra is installed.
+**CVE-2026-4963 / CVE-2026-2654 (smolagents, optional `[smolagents]` extra)**: OSV last-affected versions are `1.25.0.dev0` and `1.24.0`. The lock is `smolagents` 1.25.0, which `pip-audit` does not report. Do not add a `pip-audit` ignore for these advisories. The reference package does not import smolagents unless that extra is installed.
 
 **PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406 (orjson, transitive via langsmith)**: OSV lists `last_affected` **3.13.0**, and **3.13.0** is the latest release on PyPI. CI ignores these until a patched wheel ships; remove the flags when `pip-audit` is clean without them.
 
@@ -203,11 +203,11 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=10.21.3`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
 
-**PYSEC-2026-89 (markdown, mkdocs stack)**: CI uses `--ignore-vuln PYSEC-2026-89` while OSV still lists **3.10.2** (latest on PyPI as of 2026-05) with no fixed release; override pins `markdown>=3.10.2`. Remove the flag when `pip-audit` passes without it.
+**PYSEC-2026-89 (markdown, mkdocs stack)**: Resolved in **3.8.1**. The lock is `markdown` 3.10.2, and the override pins `markdown>=3.10.2`. Do not add a `pip-audit` ignore for this advisory.
 
 **PYSEC-2026-3864 / CVE-2026-73295 (mkdocs-material)**: Resolved via `[docs]` extra floor and override (`mkdocs-material>=9.7.7`) — DOM XSS in the optional `search.suggest` feature (`mkdocs.yml` enables it). Bumping the wheel does **not** patch GitHub Pages until the docs site is rebuilt and published (the `Docs` workflow on `main`).
 
-**PYSEC-2025-183 (pyjwt, transitive via `[mcp]`)**: CI uses `--ignore-vuln PYSEC-2025-183` — advisory is **disputed by the supplier** (minimum key length is application-defined); override already pins `pyjwt>=2.12.0,<3` for CVE-2026-32597.
+**PYSEC-2025-183 (pyjwt, transitive via `[mcp]`)**: Last affected version is **2.10.1**. The lock is `pyjwt` 2.15.1, and the override pins `pyjwt>=2.14.0,<3`. The advisory remains disputed by the supplier (minimum key length is application-defined). Do not add a `pip-audit` ignore for this advisory.
 
 **CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5 (aiohttp)**: Resolved via override (`aiohttp>=3.14.4,<4`; lock 3.14.5). The prior floor `>=3.14.3` covered PYSEC-2026-3545/3546/3547. aiohttp 3.14.5 pulls `yarl>=1.23`; the lock is `yarl` 1.25.1.
 
@@ -215,7 +215,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-52869 / CVE-2026-52870 / CVE-2026-59950 / CVE-2026-59951 (mcp, optional `[mcp]` extra)**: Resolved by `mcp>=1.30.0,<2` (extra and override; lock 1.30.0). **CVE-2026-59951** is also fixed in `mcp>=2.2.0`, but 2.x replaces `mcp.server.fastmcp` with a migration shim and depends on `httpx2`. `asap-mcp-server` imports `FastMCP` from `mcp.server.fastmcp`, which 1.30.0 still provides. Do not drop the `<2` cap to clear this advisory.
 
-**PYSEC-2024-271 (flask-cors, transitive via `locust` in dev/benchmarks)**: CI uses `--ignore-vuln PYSEC-2024-271` — log-injection when debug logging is enabled; **6.0.2 is latest on PyPI** with no fixed release listed. Not on the runtime agent-server path.
+**PYSEC-2024-271 (flask-cors, transitive via `locust` in dev/benchmarks)**: Resolved in **4.0.1**. The lock is `flask-cors` 6.0.2. Not on the runtime agent-server path. Do not add a `pip-audit` ignore for this advisory.
 
 **pip**: `tool.uv.override-dependencies` requires `pip>=26.2` so **PYSEC-2026-3721** (and earlier **CVE-2026-3219** / **PYSEC-2026-196**) no longer require a `pip-audit` ignore.
 
@@ -223,7 +223,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **GHSA-7xgj-8392-5q4r (fastmcp)**: Resolved via override (`fastmcp>=3.4.10,<4`). `pydantic-ai` pulls FastMCP through the `fastmcp` extra on `pydantic-ai-slim`. 3.4.10 backports authorization of transformed components. Stay on 3.x; 4.x is a separate line. Do not add a `pip-audit` ignore for this advisory.
 
-If you install `[crewai]` or `[llamaindex]`, run `pip-audit` separately on that environment and expect possible advisories until upstream publishes patched releases. Integration tests for those extras still run in CI with the full dependency tree.
+CI audits `[crewai]` and `[llamaindex]` with the rest of `--all-extras`. As of 2026-12-21, `pip-audit` reports no findings from those graphs beyond the ignored `orjson` advisories.
 
 **Optional `[telemetry]` extra**: Weekly PyPI stats use `pypistats`, declared under `[telemetry]` in `pyproject.toml` so default installs avoid that dependency graph. The composite `.github/actions/setup-python` step runs `uv sync --frozen --all-extras --dev`, which installs `[telemetry]` for workflows that use it (including the weekly telemetry job). When auditing **without** `--all-extras`, refresh an environment that includes telemetry before judging related CVEs:
 

@@ -156,7 +156,7 @@ Issues = "https://github.com/asap-protocol/asap-protocol/issues"
 # - python-dotenv>=1.2.2 for CVE-2026-28684 (transitive, e.g. pydantic-settings / uvicorn stacks)
 # - pydantic-settings>=2.14.2 for GHSA-4xgf-cpjx-pc3j (transitive, e.g. langchain / mcp stacks)
 # - msgpack>=1.2.3 for CVE-2026-114613 (prior: GHSA-6v7p-g79w-8964 at >=1.2.1; transitive, e.g. locust / cache stacks)
-# - markdown>=3.10.2 for PYSEC-2026-89 (DoS in html.parser during Markdown parse; mkdocs stack)
+# - markdown>=3.10.2 keeps the mkdocs stack on the 3.10 line; PYSEC-2026-89 was fixed in 3.8.1
 # - pymdown-extensions>=11.0.1 for CVE-2026-46338 (snippets base_path prefix bypass) and CVE-2026-61632 (mkdocs stack)
 # - joserfc>=1.7.6 for CVE-2026-119283 / CVE-2026-119284 (prior: CVE-2026-48990 at >=1.6.7; JWT/JWS primitives; direct + override)
 # - authlib>=1.9.1,<2 for PYSEC-2026-4354–4360 / CVE-2026-96760 / CVE-2026-116672 (direct dependency)
