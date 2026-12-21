@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Dependencies** — GitHub Actions group and `apps/web` npm production/development groups refreshed. The `vite` override is `8.1.7` (GHSA-p4f5-76q4-ffq7). The production `semver` lock is 7.8.6 (GHSA-rfgr-cjwv-66j6). The `filelock` override is `>=4.3.0`. CI ignores unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406 until a patched wheel ships.
+- **Dependencies** — GitHub Actions group and `apps/web` npm production/development groups refreshed. The `vite` override is `8.1.7` (GHSA-p4f5-76q4-ffq7). The production `semver` lock is 7.8.6 (GHSA-rfgr-cjwv-66j6). The dev-only `parse5` lock is 8.1.1 (GHSA-wp8c-jm64-5g84). The `filelock` override is `>=4.3.0`. CI ignores unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406 until a patched wheel ships.
 - **pip-audit ignores** ([#306](https://github.com/asap-protocol/asap-protocol/issues/306)) — CI no longer ignores CVE-2026-4539, CVE-2026-4963, CVE-2026-2654, PYSEC-2024-271, PYSEC-2026-89, or PYSEC-2025-183. Those advisories are already outside the locked versions. The remaining ignores are the unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406.
 
 ## [2.6.0]
