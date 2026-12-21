@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Agent reactivation** — `POST /asap/agent/reactivate` no longer widens an existing grant. The route grants the host's `default_capabilities` again by name. Before, that replaced a grant with constraints, a denied or pending grant, and a grant with an `expires_at` with an active grant without limits. Those grants now stay as they are. A default without a grant, or with a plain active grant, is granted as before, and grants outside the defaults are still denied.
 - **WebAuthn gate on escalation** — `POST /asap/agent/request-capability` now applies `FreshSessionConfig.require_webauthn_for`. If a request names a listed capability that needs approval, the route answers 400 with the same `detail` as `POST /asap/agent/register`, and no grant changes. Before, the route started an approval without a WebAuthn proof. The route accepts no `webauthn` object. To get such a capability, register a new agent with the proof. Servers that do not set `require_webauthn_for` see no change.
 
+### Fixed
+
+- **Default registry URL** — `DEFAULT_REGISTRY_URL` is now `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The old default answered 404, so `discover_from_registry()`, `MarketClient()`, `asap-mcp-server`, and `create_asap_tools_router()` failed without a registry URL. Code that passes its own URL, or sets `ASAP_REGISTRY_URL` for the MCP server, sees no change. The `@asap-protocol/client` package on npm keeps the old default, so pass `registryUrl` there.
+
 ### Changed
 
 - **Dependencies** — GitHub Actions group and `apps/web` npm production/development groups refreshed. The `vite` override is `8.1.7` (GHSA-p4f5-76q4-ffq7). The production `semver` lock is 7.8.6 (GHSA-rfgr-cjwv-66j6). The `filelock` override is `>=4.3.0`. CI ignores unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406 until a patched wheel ships.
