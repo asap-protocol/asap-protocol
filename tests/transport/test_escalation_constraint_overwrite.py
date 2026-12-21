@@ -413,3 +413,50 @@ class TestEscalationConstraintOverwrite:
         assert await app.state.identity_approval_store.get(aid) is None
         assert registry.check_grant(aid, "file:read", {"path": "/etc"}).allowed is False
         assert registry.get_grants(aid)[0].constraints == _PATH_TMP
+
+
+@pytest.mark.filterwarnings("ignore:EdDSA is deprecated:UserWarning")
+class TestReactivateGrantLimits:
+    """Reactivation re-grants the host defaults by name; it must not widen a limited grant."""
+
+    @pytest.mark.parametrize(
+        "limits",
+        [
+            pytest.param({"constraints": _PATH_TMP}, id="constrained"),
+            pytest.param({"status": "denied", "reason": "operator denied"}, id="denied"),
+            pytest.param({"status": "pending"}, id="pending"),
+            pytest.param({"expires_at": datetime(2026, 1, 1, tzinfo=timezone.utc)}, id="expired"),
+            pytest.param({"expires_at": datetime(2999, 1, 1, tzinfo=timezone.utc)}, id="expiring"),
+        ],
+    )
+    async def test_limited_default_grant_is_unchanged(
+        self,
+        sample_manifest: Manifest,
+        isolated_rate_limiter: ASAPRateLimiter | None,
+        limits: dict[str, Any],
+    ) -> None:
+        (
+            _app,
+            client,
+            agent_store,
+            _hosts,
+            registry,
+            aid,
+            host_sk,
+            _agent_sk,
+        ) = await _prepare_file_read_agent(sample_manifest, isolated_rate_limiter)
+        sess = await agent_store.get(aid)
+        assert sess is not None
+        await agent_store.save(sess.model_copy(update={"status": "expired"}))
+        before = registry.grant(aid, "file:read", granted_by="operator", **limits)
+
+        host_jwt = create_host_jwt(host_sk, aud=_HOST_JWT_AUDIENCE, ttl_seconds=120)
+        r = client.post(
+            "/asap/agent/reactivate",
+            headers={"Authorization": f"Bearer {host_jwt}"},
+            json={"agent_id": aid},
+        )
+
+        assert r.status_code == 200
+        assert r.json()["status"] == "active"
+        assert registry.get_grants(aid) == [before]

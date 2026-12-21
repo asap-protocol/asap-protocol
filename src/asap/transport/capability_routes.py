@@ -20,6 +20,7 @@ from asap.auth.capabilities import (
     CapabilityGrant,
     CapabilityRegistry,
     GrantCheckResult,
+    auto_grant_would_replace_existing_grant,
     check_capability_grant,
 )
 from asap.auth.external_verifier import ExternalTokenVerifier
@@ -386,21 +387,21 @@ async def _handle_agent_reactivate(request: Request) -> JSONResponse:
             content={"detail": "agent public key changed concurrently"},
         )
 
-    # Capability decay: reset grants to host defaults
+    # Capability decay: deny the grants outside the host defaults
     registry = _registry(request)
-    existing_grants = registry.get_grants(body.agent_id)
+    existing_by_name = {g.capability: g for g in registry.get_grants(body.agent_id)}
     default_caps = host.default_capabilities or []
-
-    # Clear all current grants and re-grant only host defaults
-    for g in existing_grants:
+    for cap_name in existing_by_name.keys() - set(default_caps):
         registry.grant(
             body.agent_id,
-            g.capability,
+            cap_name,
             status="denied",
             reason="capability decayed on reactivation",
         )
     for cap_name in default_caps:
-        registry.grant(body.agent_id, cap_name, granted_by=host.host_id)
+        # Defaults are name-only: a re-grant would drop constraints, a denial, or an expiry.
+        if not auto_grant_would_replace_existing_grant(existing_by_name.get(cap_name), None):
+            registry.grant(body.agent_id, cap_name, granted_by=host.host_id)
 
     grants = registry.get_grants(body.agent_id)
 
