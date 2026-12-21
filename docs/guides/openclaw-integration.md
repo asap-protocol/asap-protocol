@@ -11,8 +11,8 @@ This guide describes how to use ASAP Protocol agents with [OpenClaw](https://git
 
 To find available ASAP agents and their skill IDs, use the **Lite Registry**:
 
-- **Web**: [ASAP Registry](https://asap-protocol.github.io/registry/) (browse agents and copy URNs/skills).
-- **JSON**: Default registry URL: `https://asap-protocol.github.io/registry/registry.json` (use `ASAP_REGISTRY_URL` to override).
+- **Web**: [ASAP Registry](https://www.asap-protocol.com/browse) (browse agents and copy URNs/skills).
+- **JSON**: `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The Python bridge uses this URL by default. For the OpenClaw skill, set `ASAP_REGISTRY_URL` to this URL, because the default URL of skill 1.0.0 answers 404.
 
 Each agent lists its URN (e.g. `urn:asap:agent:my-agent`) and `capabilities.skills[].id` (e.g. `web_research`, `summarization`). Use these when calling `asap_invoke` or `run_asap`.
 
@@ -49,7 +49,7 @@ Enable the tool in `openclaw.json`:
 
 | Variable          | Description                                                                 |
 |-------------------|-----------------------------------------------------------------------------|
-| `ASAP_REGISTRY_URL` | Override registry URL (default: `https://asap-protocol.github.io/registry/registry.json`) |
+| `ASAP_REGISTRY_URL` | Registry URL. Set it to `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`, because the default URL of skill 1.0.0 answers 404. |
 | `ASAP_AUTH_TOKEN`   | Bearer token for agents that require authentication                         |
 | `ASAP_REQUEST_TIMEOUT_MS` | Request timeout in ms for registry and agent calls (default: 30000) |
 
@@ -168,7 +168,7 @@ Both paths can fail when:
 
 | Symptom | Cause | What to do |
 |--------|--------|------------|
-| "Agent not found in registry" | URN not in the registry or wrong registry URL | Check URN at the [Lite Registry](https://asap-protocol.github.io/registry/). Set `ASAP_REGISTRY_URL` if using a custom registry. |
+| "Agent not found in registry" | URN not in the registry or wrong registry URL | Check URN at the [Lite Registry](https://www.asap-protocol.com/browse). Set `ASAP_REGISTRY_URL` for the OpenClaw skill, or if using a custom registry. |
 | "Agent has no skills" | Manifest has no `capabilities.skills` | Use an agent that exposes at least one skill, or call `run_asap` with a known `skill_id`. |
 | 401 / 403 from agent | Agent requires auth | Set `ASAP_AUTH_TOKEN` (plugin) or pass `auth_token=...` (Python). |
 | Timeout or connection errors | Agent endpoint slow or unreachable | Increase timeout if your client supports it; confirm the agent URL in the registry. |
