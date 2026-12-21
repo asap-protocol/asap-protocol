@@ -190,13 +190,12 @@ product/strategy/
 product/private/
 product/private-roadmap/
 product/prd/private/
-engineering/code-review/private/
+engineering/code-review/
 # Tactical PRDs outside private/ (patch train); single-digit and double-digit patch (e.g. v2.3.10)
 product/prd/prd-v2.3.[1-9]-*.md
 product/prd/prd-v2.3.[1-9][0-9]-*.md
 engineering/private/
-engineering/tasks/private/
-engineering/tasks/v2.3.[1-9]*/
+engineering/tasks/
 node_modules/
 # Next.js build output (examples and apps)
 .next/

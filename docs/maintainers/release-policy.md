@@ -63,8 +63,6 @@ Status docs carry only three things: the **current version**, the **next train**
 | `README.md` | Public landing page |
 | `product/README.md` | Product folder index |
 | `product/prd/README.md` | PRD folder index |
-| `product/checkpoints.md` | Post-release documentation checkpoints |
-| `engineering/tasks/README.md` | Sprint folder index |
 | `docs/index.md` | Docs site home |
 
 When you cut a release, update the version line in each status doc. Write the history in the CHANGELOG only.

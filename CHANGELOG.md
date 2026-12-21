@@ -814,16 +814,13 @@ changes.
 ### Deferred (not in v2.5.0)
 
 - **`hide_unauthorized_tools` / `tools/list` filtering** (MCP-MAP-004) — no
-  standard JWT carriage on stdio `tools/list` today; see
-  [design lock](engineering/tasks/v2.5.0/design-lock-mcp-auth-bridge.md).
+  standard JWT carriage on stdio `tools/list` today.
 - **`initialize` session-token handshake** (PRD §4.3 SHOULD) — clients pass JWT
   on each protected `tools/call` in v2.5.0.
 
 ### TypeScript
 
-- **`@asap-protocol/mcp-auth` deferred** — MCP-TS-001..003 (HTTP/SSE Bearer middleware) are SHOULD-scope; v2.5.0 ships the Python stdio bridge as the release gate. Rationale and checklist:
-  [typescript-mcp-auth-spike.md](engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md);
-  [backlog](engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md).
+- **`@asap-protocol/mcp-auth` deferred** — MCP-TS-001..003 (HTTP/SSE Bearer middleware) are SHOULD-scope; v2.5.0 ships the Python stdio bridge as the release gate.
   **Note:** git tag **`v2.5.0.1`** was used for **`asap-compliance` 1.3.0** only; the npm middleware targets a **future patch** (TBD tag, e.g. `v2.5.0.2`).
   Existing `@asap-protocol/*` npm packages remain at **2.4.1** until that publish.
 

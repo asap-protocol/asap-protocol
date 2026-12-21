@@ -37,7 +37,7 @@ Today MCP has no standard auth story for per-agent, scoped tool access. ASAP alr
 | 1 | Python auth middleware for `MCPServer` | `asap.adapters.mcp.auth_middleware` | ✅ Shipped (S1; refined PR #234) |
 | 2 | Tool → capability mapping + grant enforcement | `asap.adapters.mcp.capability_map` | ✅ Shipped (S2; unified metadata PR #234) |
 | 3 | Discovery: well-known manifest alongside MCP | docs + optional `MCPAuthConfig.manifest_url` | ✅ Shipped (S3 docs; S4 compliance) |
-| 4 | TypeScript middleware (SHOULD) | `@asap-protocol/mcp-auth` | ⏸ **Deferred** — npm patch TBD ([spike](../../engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md); tag `v2.5.0.1` = compliance only) |
+| 4 | TypeScript middleware (SHOULD) | `@asap-protocol/mcp-auth` | ⏸ **Deferred** — npm patch TBD (spike; tag `v2.5.0.1` = compliance only) |
 | 5 | Reference server + compliance tests | `examples/mcp_auth_bridge/server.py`, harness cases | ✅ Shipped (S3 example; S4 `mcp-auth-bridge` profile) |
 | 6 | Integration guide | `docs/adapters/mcp-auth-bridge.md` | ✅ Shipped (S3) |
 
@@ -279,7 +279,6 @@ def default_jwt_extractor(params: CallToolRequestParams) -> str | None:
 
 ## 7. Engineering tasks
 
-> **Sprint index:** [tasks-v2.5.0-roadmap.md](../../engineering/tasks/v2.5.0/tasks-v2.5.0-roadmap.md)  
 > Parent tasks **1.0–5.0** and sprint sub-tasks **S0–S5** are defined.
 
 | Sprint | Goal | Task file |
@@ -299,7 +298,7 @@ def default_jwt_extractor(params: CallToolRequestParams) -> str | None:
 - [x] Docs published; `AGENTS.md` knowledge map references MCP Auth Bridge (S3)
 - [x] No breaking change to unprotected `MCPServer` usage (opt-in `protect_server`)
 - [x] Version bump `2.5.0` + CHANGELOG `[2.5.0]` with TypeScript defer (npm patch TBD; tag `v2.5.0.1` = compliance only) — [PR #235](https://github.com/adriannoes/asap-protocol/pull/235)
-- [x] `release/2.5.0` → `main`, tags `v2.5.0` + `v2.5.0.1`, PyPI publish — [release-checklist.md](../../engineering/tasks/v2.5.0/release-checklist.md)
+- [x] `release/2.5.0` → `main`, tags `v2.5.0` + `v2.5.0.1`, PyPI publish — release-checklist.md
 
 ---
 
@@ -343,7 +342,6 @@ def default_jwt_extractor(params: CallToolRequestParams) -> str | None:
 ## 11. Related documents
 
 - **Train index**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md)
-- **Execution**: [`engineering/tasks/v2.5.0/tasks-v2.5.0-roadmap.md`](../../engineering/tasks/v2.5.0/tasks-v2.5.0-roadmap.md)
 - **ADR envelope MCP**: `product/decision-records/02-protocol.md` (Question 5)
 - **Existing MCP guide**: [docs/mcp-integration.md](../../docs/mcp-integration.md)
 - **Agent JWT**: `src/asap/auth/agent_jwt.py`
@@ -358,6 +356,6 @@ def default_jwt_extractor(params: CallToolRequestParams) -> str | None:
 | 2026-03-20 | 0.1.0 | Original scope in `prd-v2.4-adoption.md` §4.1 |
 | 2026-04-17 | 0.2.0 | Promoted to P1 in Spec & Interop rescope |
 | 2026-06-22 | 1.0.0 | **Rescoped to v2.5.0**; full architecture, API, task breakdown; split from formal spec (→ v2.5.3) |
-| 2026-06-22 | 1.1.0 | Parent tasks 1.0–5.0 in [tasks-v2.5.0-roadmap.md](../../engineering/tasks/v2.5.0/tasks-v2.5.0-roadmap.md) |
+| 2026-06-22 | 1.1.0 | Parent tasks 1.0–5.0 in tasks-v2.5.0-roadmap.md |
 | 2026-06-24 | 1.2.0 | Aligned task plan with repo APIs, canonical docs/example paths, grant registry config, and compliance/doc gaps |
-| 2026-06-24 | 1.4.0 | **SHIPPED** — tags `v2.5.0` + `v2.5.0.1`; [release-checklist.md](../../engineering/tasks/v2.5.0/release-checklist.md); v2.5.1 unblocked |
+| 2026-06-24 | 1.4.0 | **SHIPPED** — tags `v2.5.0` + `v2.5.0.1`; release-checklist.md; v2.5.1 unblocked |

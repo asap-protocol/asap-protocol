@@ -9,7 +9,6 @@
 > **Parent train**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md)
 > **Predecessor**: [prd-v2.5.3-adapter-lab-ii.md](./prd-v2.5.3-adapter-lab-ii.md)
 > **Successor**: [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md)
-> **Tasks**: [engineering/tasks/v2.5.4/](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadmap.md)
 >
 > **Migration note**: Formerly `product/prd/private/prd-v2.3.3-distribution-loop.md` (v2.3.3), then `prd-v2.5.2-distribution-loop.md`. v2.5.2 was reassigned to the security follow-up patch (2026-07-08).
 
@@ -126,8 +125,8 @@ Lab II and prior trains already shipped much of the distribution surface. v2.5.4
 
 - [x] DIST-001 … DIST-003, DIST-005, DIST-006 green
 - [x] DIST-004 green **or** explicit maintainer deferral recorded on the roadmap (SHOULD) — satisfied; secrets gap documented
-- [x] [docs-review-checklist](../../engineering/tasks/v2.5.4/docs-review-checklist.md) signed for shipped surface
-- [x] [release-checklist](../../engineering/tasks/v2.5.4/release-checklist.md) §§1–6 complete (merge → tag → publish → handoff)
+- [x] docs-review-checklist signed for shipped surface
+- [x] release-checklist §§1–6 complete (merge → tag → publish → handoff)
 - [x] Public copy free of private GTM / pricing / fundraising
 
 ---
@@ -140,7 +139,7 @@ Lab II and prior trains already shipped much of the distribution surface. v2.5.4
 | Scaffold generator / `create-asap` CLI | Post–v2.5.4 if demanded |
 | Public live metrics dashboard UI | Explicitly out (D4) |
 | New MkDocs analytics plugin | Out; use GitHub + site CTR proxies |
-| `@asap-protocol/mcp-auth` npm package | [v2.5.0 backlog](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md) |
+| `@asap-protocol/mcp-auth` npm package | v2.5.0 backlog |
 | Pricing, paid timing, fundraising, private GTM | Local `product/strategy/` only |
 | Formal Spec / A2A bridge | [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md) |
 | Fourth starter (workflow connector) | Optional follow-up; Lab II example already public |
@@ -158,8 +157,6 @@ Lab II and prior trains already shipped much of the distribution surface. v2.5.4
 | S4 | Telemetry operations | DIST-004 |
 | S5 | Release v2.5.4 | DoD / D5 |
 
-See [tasks-v2.5.4-roadmap.md](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadmap.md).
-
 ---
 
 ## 11. Handoff inputs for v2.5.5 (Formal Spec)
@@ -175,11 +172,11 @@ See [tasks-v2.5.4-roadmap.md](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadma
 | MCP Auth starter | `examples/starters/mcp-auth-bridge/` | SPEC-009 narrative + COMPAT |
 | Metric proxies (optional) | `docs/maintainers/telemetry.md` + DIST-004 | Adoption evidence only; not Spec MUST |
 | OOS inherited (do not pull into Spec as Dist debt) | `create-asap` CLI, public metrics UI, Design System Revamp, fourth workflow starter, pricing/GTM | Stay deferred |
-| Still backlog (not Dist, not Spec MUST) | `@asap-protocol/mcp-auth` npm — [v2.5.0 backlog](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md) | npm patch TBD |
+| Still backlog (not Dist, not Spec MUST) | `@asap-protocol/mcp-auth` npm — v2.5.0 backlog | npm patch TBD |
 | TSOA `@asap-protocol/openapi` | Conditional P3 on [prd-v2.5.5](./prd-v2.5.5-formal-spec-interop.md) §3.5 | Defer unless demand at Spec kickoff |
 
 **Successor PRD:** [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md)
-**Economy (later):** [prd-v3.0-economy.md](./prd-v3.0-economy.md) — Dist metrics are candidate proxies for launch triggers; no pricing copy in Dist.
+**Economy (later):** Dist metrics are candidate proxies for launch triggers; no pricing copy in Dist.
 
 ---
 

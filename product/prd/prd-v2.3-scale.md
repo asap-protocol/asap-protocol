@@ -18,7 +18,7 @@
 | **S2** | `@asap-protocol/client` package, adapters, `apps/example-nextjs`, publish workflow |
 | **S3** | `POST /registry/agents`, harness gating, bot PR + auto-merge docs/workflows |
 | **S4** | Capability escalation route + clients; ASAP `WWW-Authenticate` challenge middleware + TS recognition |
-| **S5** | Version **2.3.0**, CHANGELOG, migration, marketing/docs refresh; **PyPI / tag / Docker / GitHub Release** via [engineering/tasks/v2.3.0/release-checklist.md](../../engineering/tasks/v2.3.0/release-checklist.md); **npm registry** `@asap-protocol/client@2.3.0` **2026-05-13** (see checklist §4.3 + [S0 unblock](../../engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md)) |
+| **S5** | Version **2.3.0**, CHANGELOG, migration, marketing/docs refresh; **PyPI / tag / Docker / GitHub Release**; **npm registry** `@asap-protocol/client@2.3.0` **2026-05-13** |
 
 ---
 
@@ -367,10 +367,6 @@ Patch releases must remain additive: no wire-protocol breaking changes, no new p
 - **Shipped v2.4.0**: [prd-v2.4.0-edge-ai-discovery.md](./prd-v2.4.0-edge-ai-discovery.md)
 - **Shipped v2.4.1**: [prd-v2.4.1-security-hardening.md](./prd-v2.4.1-security-hardening.md)
 - **Next train (v2.5.x)**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md) — MCP Auth Bridge (v2.5.0), quality/security patches (v2.5.1–2), adoption (v2.5.3–4), formal spec (v2.5.5)
-
-### Engineering execution
-
-- **v2.3.0 sprint index**: [tasks-v2.3.0-adoption-multiplier.md](../../engineering/tasks/v2.3.0/tasks-v2.3.0-adoption-multiplier.md)
 
 ### Strategy narrative (`product/strategy/`)
 

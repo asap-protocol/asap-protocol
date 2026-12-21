@@ -243,11 +243,9 @@ Before announcing v2.0.0:
 
 ## 9. Related Documents
 
-- **Tasks**: [tasks-v2.0.0-roadmap.md](../../engineering/tasks/v2.0.0/tasks-v2.0.0-roadmap.md)
 - **Deferred scope / pivots**: [05-product-strategy.md](../decision-records/05-product-strategy.md)
-- **Marketplace narrative**: This PRD (above); economy layer — [prd-v3.0-economy.md](./prd-v3.0-economy.md)
+- **Marketplace narrative**: This PRD (above)
 - **v1.3 PRD**: [prd-v1.3-roadmap.md](./prd-v1.3-roadmap.md)
-- **Usage Foundation**: [v2.0-marketplace-usage-foundation.md](../../engineering/tasks/v2.0.0/v2.0-marketplace-usage-foundation.md) — Storage, control model, evolution path for central dashboard
 
 ---
 

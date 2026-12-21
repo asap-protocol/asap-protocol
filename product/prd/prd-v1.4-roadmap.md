@@ -89,4 +89,3 @@ While v1.3.0 delivered new features (SLA, Metering), v1.4.0 acts as a "stability
 ## 6. Related Documents
 
 - **Roadmap**: [roadmap-to-marketplace.md](./prd-v2.0-roadmap.md)
-- **v1.4 Roadmap**: [tasks-v1.4.0-roadmap.md](../../engineering/tasks/v1.4.0/tasks-v1.4.0-roadmap.md)

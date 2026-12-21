@@ -1,8 +1,8 @@
 # ShellClaw registry example (structured hardware, v2.4)
 
-Reference for Sprint S1 edge-AI capability advertising. **Do not** add this entry to the live [`registry.json`](../../registry.json) until ShellClaw opens a registration PR.
+Reference for edge-AI capability advertising. **Do not** add this entry to the live [`registry.json`](../../registry.json) until ShellClaw opens a registration PR.
 
-Canonical values match [`engineering/tasks/v2.4.0/sprint-S1-edge-ai-capabilities.md`](../../engineering/tasks/v2.4.0/sprint-S1-edge-ai-capabilities.md) and:
+Canonical values match these fixtures:
 
 - Registry fixture: [`tests/fixtures/registry/shellclaw-v1.0-entry.json`](../../tests/fixtures/registry/shellclaw-v1.0-entry.json)
 - Manifest fixtures: [`tests/fixtures/manifests/shellclaw-jetson-v1.0.json`](../../tests/fixtures/manifests/shellclaw-jetson-v1.0.json), [`shellclaw-rpi-v1.1.json`](../../tests/fixtures/manifests/shellclaw-rpi-v1.1.json)

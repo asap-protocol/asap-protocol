@@ -194,7 +194,7 @@ The [agentic marketplace](https://asap-protocol.com/) and Lite Registry are live
 
 - **v2.6.0 Interop** adds signed A2A v1.0 Agent Cards, grants for external OAuth 2.1 access tokens, and `@asap-protocol/mcp-auth` for HTTP MCP servers. See the [interoperability guide](docs/guides/interoperability.md).
 - **v2.7.0 Spec profile** is next. The RFC 2119 profile will cover ASAP identity, capability grants, approvals, lifecycle, and errors. Each MUST will map to an `asap-compliance` check. See the [Spec profile PRD](product/prd/prd-spec-profile.md).
-- **Economy** proceeds when the triggers in its [PRD](product/prd/prd-v3.0-economy.md) are met.
+- **Economy** is a separate product track. It starts only when adoption triggers are met.
 
 See the [roadmap](product/prd/prd-roadmap.md), [release policy](docs/maintainers/release-policy.md), [integration support tiers](docs/integrations/support-tiers.md), and [ADR index](https://github.com/asap-protocol/asap-protocol/blob/main/product/decision-records/README.md).
 

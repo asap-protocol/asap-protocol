@@ -49,7 +49,6 @@ For coverage and pre-push gates, see [`.cursor/README.md`](.cursor/README.md#can
 - **Vision & Roadmap**: Public train index [`product/prd/prd-roadmap.md`](product/prd/prd-roadmap.md); ADRs and PRDs (`product/decision-records/`, `product/prd/`). Narrative vision files under `product/strategy/` are **local-only** (ignored on the remote); when present, start at `product/strategy/roadmap.md`.
 - **Feature Specs (PRDs)**: `product/prd/`
 - **Arch Decisions (ADRs)**: `product/decision-records/`
-- **Documentation checkpoints** (post-release PRD follow-up): `product/checkpoints.md`
 - **Tech Stack**: `engineering/architecture/tech-stack-decisions.md`
 - **MCP Auth Bridge**: `asap.mcp.auth` (`protect_server`, `MCPAuthConfig`) — [docs/adapters/mcp-auth-bridge.md](docs/adapters/mcp-auth-bridge.md)
 
@@ -57,7 +56,6 @@ For coverage and pre-push gates, see [`.cursor/README.md`](.cursor/README.md#can
 - **Current work** is v2.6.0 Interop release preparation. See the [Interop PRD](product/prd/prd-interop.md) and [interoperability guide](docs/guides/interoperability.md).
 - The v2.5.x feature train closed at **2.5.11**. The [changelog](CHANGELOG.md) records the 2.5.12 maintenance changes. After v2.7.0, a decision gate reviews adoption data. See the [roadmap](product/prd/prd-roadmap.md).
 - **Release policy & support tiers**: [docs/maintainers/release-policy.md](docs/maintainers/release-policy.md) (planned scope ships only in x.Y.0; patches are unplanned maintenance) · [docs/integrations/support-tiers.md](docs/integrations/support-tiers.md).
-- **Code Reviews**: `engineering/code-review/`
 
 ## Organization
 

@@ -426,7 +426,7 @@ The `examples/a2h-approval/example.py` runs against a mock A2H Gateway (httpx mo
 | `httpx` | Existing | Already in `[project.dependencies]` — used for A2H API calls |
 | `pydantic` | Existing | Already in `[project.dependencies]` — used for A2H models |
 | A2H Gateway (external) | Runtime | Any A2H-compliant gateway (Twilio demo or third-party) |
-| v2.2.0 tech debt cleared | Internal | [tasks-v2.2.0-tech-debt.md](../../engineering/tasks/v2.2.0/tasks-v2.2.0-tech-debt.md) |
+| v2.2.0 tech debt cleared | Internal | tasks-v2.2.0-tech-debt.md |
 
 ---
 

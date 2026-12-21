@@ -16,10 +16,8 @@
 - **Dev-only env JWT fallback.** Suitable for a single-agent local demo.
 - **Not** production Host/Agent JWT minting or multi-tenant isolation.
 - **NAT OAuth2 / Keycloak / `mcp_oauth2` ≠ ASAP Agent JWT + capability grants.** Do not wire Keycloak for this example.
-- Streamable-http / HTTP MCP Auth Bridge is **out of scope** here — see [backlog-mcp-auth-typescript.md](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md).
+- Streamable-http / HTTP MCP Auth Bridge is **out of scope** here. See the [HTTP gap](#http--streamable-http-gap).
 - `asap_mcp_server.py` routes ASAP structlog to **stderr** before `run_stdio`. With `ASAP_AGENT_JWT` set, auth log lines would otherwise land on **stdout** and corrupt MCP JSON-RPC (breaks NAT `mcp_client` / ASAP `MCPClient`).
-
-Research decision: [research-nemo-agent-toolkit.md](../../engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md) §10.3.
 
 ## Prerequisites
 
@@ -123,7 +121,7 @@ Smoke covers the auth_required case. Grant denial semantics: [docs/adapters/mcp-
 
 ## HTTP / streamable-http gap
 
-ASAP `protect_server` is **stdio Mode A**. NAT OAuth examples use **streamable-http**. Bridging those requires HTTP MCP auth support; see [engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md).
+ASAP `protect_server` is **stdio Mode A**. NAT OAuth examples use **streamable-http**. Bridging those requires HTTP MCP auth support in Python, which ASAP does not ship. See the [MCP Auth Bridge guide](../../docs/adapters/mcp-auth-bridge.md#http-mcp-servers-in-typescript).
 
 ## Related
 

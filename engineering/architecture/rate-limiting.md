@@ -366,9 +366,6 @@ Applied `.cursor/rules/testing-rate-limiting.mdc` and verified rate limit handli
 
 ### Related Documents
 - `.cursor/rules/testing-rate-limiting.mdc` - Enforceable rule and quick reference (canonical pattern and critical rules)
-- `engineering/tasks/v0.5.0/tasks-v0.5.0-s2-detailed.md` - Initial rate limiting implementation
-- `engineering/tasks/v0.5.0/tasks-v0.5.0-s2.5-detailed.md` - Problem resolution
-- `engineering/tasks/v1.0.0/upstream-slowapi-deprecation.md` - slowapi deprecation warning
 
 ### Test Fixtures
 - `tests/transport/conftest.py` - Isolation fixtures (isolated_limiter_factory, replace_global_limiter, NoRateLimitTestBase)
@@ -390,8 +387,6 @@ DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for r
 **Status**: Tracked in slowapi PR #246 (open)
 **Workaround**: pytest filter in `pyproject.toml`
 **Action**: Bump dependency when fix is released
-
-See: `engineering/tasks/v1.0.0/upstream-slowapi-deprecation.md`
 
 ---
 
