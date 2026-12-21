@@ -207,7 +207,6 @@ v1.3 depends on interfaces and infrastructure from v1.1.0:
 
 ## 9. Related Documents
 
-- **Tasks**: [tasks-v1.3.0-roadmap.md](../../engineering/tasks/v1.3.0/tasks-v1.3.0-roadmap.md)
 - **Next Version (v1.4 PRD)**: [prd-v1.4-roadmap.md](./prd-v1.4-roadmap.md)
 - **Deferred Backlog**: [deferred-backlog.md](../decision-records/05-product-strategy.md)
 - **Roadmap**: [roadmap-to-marketplace.md](./prd-v2.0-roadmap.md)

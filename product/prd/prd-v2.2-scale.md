@@ -182,7 +182,6 @@ The Registry API Backend **leaves the public repo** and becomes private infrastr
 
 - **Deferred Backlog (original scope)**: [deferred-backlog.md](../decision-records/05-product-strategy.md) §1, §2, §3
 - **Previous Version**: [prd-v2.1-ecosystem.md](./prd-v2.1-ecosystem.md)
-- **Next Version**: [prd-v3.0-economy.md](./prd-v3.0-economy.md)
 - **Vision**: [prd-v2.0-roadmap.md](./prd-v2.0-roadmap.md)
 - **Roadmap**: [roadmap-to-marketplace.md](./prd-v2.0-roadmap.md)
 

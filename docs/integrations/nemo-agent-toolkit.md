@@ -32,7 +32,7 @@ NeMo Agent Toolkit (formerly AgentIQ / AIQ) is a **framework-agnostic conductor*
 | Auth on protected examples | OAuth2 + Keycloak (user JWT, scopes, JWKS) | Host/Agent JWT + `CapabilityRegistry` grants |
 | Discovery | A2A Agent Card `/.well-known/agent-card.json` | ASAP manifest / Lite Registry / well-known |
 
-Upstream docs: [docs.nvidia.com/nemo/agent-toolkit](https://docs.nvidia.com/nemo/agent-toolkit/latest/). Spike map: [`research-nemo-agent-toolkit.md`](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md).
+Upstream docs: [docs.nvidia.com/nemo/agent-toolkit](https://docs.nvidia.com/nemo/agent-toolkit/latest/).
 
 ## A2A vs MCP vs ASAP
 
@@ -73,8 +73,6 @@ These models are **complementary**, not interchangeable. Do not wire Keycloak as
 | **streamable-http** / **SSE** | **No** — the Python bridge covers stdio only. `@asap-protocol/mcp-auth` (v2.6.0) protects Streamable HTTP MCP servers written in TypeScript, not NAT's Python MCP servers. HTTP+SSE is not supported |
 
 See [MCP Auth Bridge: HTTP MCP servers in TypeScript](../adapters/mcp-auth-bridge.md#http-mcp-servers-in-typescript). Do not invent a Python HTTP protect path for NAT.
-
-Full matrices: [research note §10](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md#10-spike-gap-analysis-2026-07-13).
 
 ## Requirements
 
@@ -135,7 +133,6 @@ NAT’s NIM / CUDA LLM path is **out of band** for this interop guide. For edge 
 
 ## Related
 
-- Spike map: [`engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md`](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md)
 - Runnable Path A: [`examples/nemo_agent_toolkit_asap/`](https://github.com/asap-protocol/asap-protocol/tree/main/examples/nemo_agent_toolkit_asap)
 - [MCP Auth Bridge](../adapters/mcp-auth-bridge.md) (Mode A `protect_server`) · [MCP integration](../mcp-integration.md) (Mode B envelopes)
 - [Automation connector security](../guides/automation-connector-security.md) — Mode A vs Mode B; env JWT fallback is **dev-only**
@@ -161,4 +158,4 @@ Upstream encourages provider-owned packages ([third-party plugins](https://docs.
 
 **CI matrix sketch (post–v2.5.3):** Python **3.11–3.13** × pinned `nvidia-nat==1.8.0` (joint Path A examples stay on **3.13** only). Optional extra — must not become a required ASAP core dep.
 
-**Explicit out of ship for v2.5.3:** do **not** publish `nemo-agent-toolkit-asap`, register `nat.plugins.asap`, or claim a Public Plugin API integration in this release. Path C remains a feasibility note until Path A is promoted and maintainership is decided. Checklist: [research note §6](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md#6-third-party-plugin-feasibility-checklist-spike).
+**Explicit out of ship for v2.5.3:** do **not** publish `nemo-agent-toolkit-asap`, register `nat.plugins.asap`, or claim a Public Plugin API integration in this release. Path C remains a feasibility note until Path A is promoted and maintainership is decided.

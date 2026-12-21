@@ -32,7 +32,7 @@ Use `asap.mcp.MCPServer` when a host application starts your process and speaks 
 
 **Opt-in migration (MCP-DOC-004):** Unprotected `MCPServer` usage remains fully valid. Protection is explicit: call `protect_server` only when you want JWT + grant checks on `tools/call`. Existing deployments do not need to change until operators opt in.
 
-**Deferred in v2.5.0:** An MCP `initialize` session-token handshake (negotiating a token once at connect instead of per-call `_meta`) is **not shipped** in this release — see [design lock §3](../engineering/tasks/v2.5.0/design-lock-mcp-auth-bridge.md). Clients must pass the Agent JWT on each protected `tools/call` via `_meta.asap_agent_jwt` until a future release adds session tokens.
+**Deferred in v2.5.0:** An MCP `initialize` session-token handshake (negotiating a token once at connect instead of per-call `_meta`) is **not shipped** in this release. Clients must pass the Agent JWT on each protected `tools/call` via `_meta.asap_agent_jwt` until a future release adds session tokens.
 
 ### Mode B: MCP inside ASAP envelopes
 

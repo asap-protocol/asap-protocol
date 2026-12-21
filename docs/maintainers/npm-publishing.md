@@ -5,7 +5,6 @@ Maintainer guide for scoped package bootstrap, Trusted Publishing (OIDC), and re
 ## Maintainer cross-links
 
 - **GitHub org cutover**: [github-organization.md](./github-organization.md) — Trusted Publisher owner/repo, secrets, Pages, GHCR after transfer to `asap-protocol`.
-- **Release checklist (npm gate)**: [engineering/tasks/v2.3.0/release-checklist.md](../../engineering/tasks/v2.3.0/release-checklist.md) — §**4.3** (verify install after publish).
 - **Hotfix runbook**: [hotfix.md](./hotfix.md) — a patch of one package from its own tag, branching, cherry-pick, emergency publish.
 - **Sprint notes (historical)**: [engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md](../../engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md) — first-publish / OIDC troubleshooting narrative.
 

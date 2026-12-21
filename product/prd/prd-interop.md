@@ -4,12 +4,11 @@
 >
 > **Version**: 2.6.0 (target minor)
 > **Status**: PLANNED — **next** product train. Kickoff after Phase 0 Reset ([prd-roadmap.md §2](./prd-roadmap.md#2-roadmap)). Decisions D1–D9 are **TBD at kickoff**.
-> **Created**: 2026-11-18 — split from `prd-v2.5.5-formal-spec-interop.md` §3.4 (now [prd-spec-profile.md](./prd-spec-profile.md)) and the v2.5.0 [`@asap-protocol/mcp-auth` backlog](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md)
+> **Created**: 2026-11-18 — split from `prd-v2.5.5-formal-spec-interop.md` §3.4 (now [prd-spec-profile.md](./prd-spec-profile.md)) and the v2.5.0 `@asap-protocol/mcp-auth` backlog
 > **Last Updated**: 2026-11-18
 > **Parent**: [prd-roadmap.md](./prd-roadmap.md)
 > **Predecessor**: [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) (last planned v2.5.x train; library line closed at **2.5.11**)
 > **Successor**: [prd-spec-profile.md](./prd-spec-profile.md) (v2.7.0)
-> **Tasks**: create `engineering/tasks/v2.6.0/` at kickoff
 
 ---
 
@@ -47,7 +46,7 @@ The spec profile (v2.7.0) will describe these layers. They ship first so the spe
 | Agent Card → manifest mapping | [docs/migration.md — Agent Card to Manifest](../../docs/migration.md#agent-card-to-manifest); docs-only sketch in [docs/integrations/nemo-agent-toolkit.md](../../docs/integrations/nemo-agent-toolkit.md) (Lab II) | No runtime or gateway bridge; no reverse mapping; no signed-card verification |
 | External OAuth / OIDC validation | `asap.auth.oidc` (discovery), `asap.auth.jwks` (JWKS signature validation, key rotation), `asap.auth.introspection` (RFC 7662 for opaque tokens), `asap.auth.middleware` | No mapping from an external token to an ASAP agent session and grants |
 | MCP auth (Python) | `asap.mcp.auth` stdio bridge (v2.5.0): `_meta.asap_agent_jwt`, error codes `asap:auth_required`, `asap:invalid_token`, `asap:capability_denied`, `asap:constraint_violation` | No HTTP transport; no TypeScript package |
-| TypeScript packages | `@asap-protocol/client` 2.4.1 mints Host/Agent JWTs ([spike §2.3](../../engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md)) | No public `verifyAgentJwt()`; no `packages/typescript/mcp-auth/` |
+| TypeScript packages | `@asap-protocol/client` 2.4.1 mints Host/Agent JWTs | No public `verifyAgentJwt()`; no `packages/typescript/mcp-auth/` |
 | npm publish CI | `.github/workflows/publish-typescript.yml` | Triggers only on `v2.3.*` / `v2.4.*` tags and three packages |
 | Compliance | `asap-compliance` validators: handshake, schema, state, SLA, MCP auth (stdio) | No checks for the A2A bridge, external tokens, or HTTP MCP |
 
@@ -98,7 +97,7 @@ v2.5.1 deprecated six import paths and promised to remove them in v2.6.0. Source
 
 | ID | Deprecated path | Replacement | Priority | Acceptance (falsifiable) |
 |----|-----------------|-------------|----------|--------------------------|
-| **HK-001** | `asap.cli._compat` ([#275](https://github.com/asap-protocol/asap-protocol/issues/275); [task file](../../engineering/tasks/deferred/issue-275-cli-compat-removal-v2.6.0.md)) | `asap.cli.schemas`, `asap.schemas`, or `asap.cli.repl` | MUST | `src/asap/cli/_compat.py` deleted; zero in-repo hits for `asap.cli._compat` |
+| **HK-001** | `asap.cli._compat` ([#275](https://github.com/asap-protocol/asap-protocol/issues/275)) | `asap.cli.schemas`, `asap.schemas`, or `asap.cli.repl` | MUST | `src/asap/cli/_compat.py` deleted; zero in-repo hits for `asap.cli._compat` |
 | **HK-002** | `asap.transport.websocket` | `asap.transport.ws` | MUST | `src/asap/transport/websocket.py` deleted; zero in-repo imports of the old path |
 | **HK-003** | `asap.adapters.mcp` | `asap.mcp.auth` | MUST | `src/asap/adapters/mcp/` shim deleted; zero in-repo imports; MCP Auth Bridge guide and support-tiers row no longer mention the legacy path |
 | **HK-004** | `RemoteFatalRPCError` / `RemoteRecoverableRPCError` | `RemoteRPCError` + `is_recoverable` | MUST | Both classes removed from `asap.errors`; no code imports or raises them |
@@ -179,7 +178,7 @@ Run the [security review skill](../../.cursor/skills/security-review/SKILL.md) o
 | Formal spec text | [prd-spec-profile.md](./prd-spec-profile.md) (v2.7.0) |
 | Capability-aware introspection endpoint (INTRO-*) | [prd-spec-profile.md](./prd-spec-profile.md) §3.2 |
 | `@asap-protocol/openapi` (TSOA) | Default defer in [prd-spec-profile.md](./prd-spec-profile.md) §3.5 |
-| Payments, AP2, settlement | Economy product track ([prd-v3.0-economy.md](./prd-v3.0-economy.md)) |
+| Payments, AP2, settlement | Economy product track |
 | gRPC binding, federated registry, schema negotiation runtime | [prd-roadmap.md §6](./prd-roadmap.md#6-non-goals-all-tracks-unless-a-track-prd-says-otherwise) |
 | Promoting Tier 3 integrations | Promotion gate in [support-tiers.md](../../docs/integrations/support-tiers.md#promotion-and-demotion) |
 | Pricing, GTM, adoption numbers in public copy | Never in public files |
@@ -213,7 +212,7 @@ v2.6.0 ships only when **one A2A↔ASAP flow and one MCP-HTTP↔ASAP flow work e
 
 ## 11. Definition of Done
 
-- [ ] D1–D9 locked in §5; status → READY FOR KICKOFF; `engineering/tasks/v2.6.0/` created
+- [ ] D1–D9 locked in §5; status → READY FOR KICKOFF
 - [ ] §6 external spec items confirmed; versions recorded in the guide
 - [ ] COMPAT-001, COMPAT-002, COMPAT-005, COMPAT-006 green
 - [ ] MCP-TS-001..003 green; `@asap-protocol/mcp-auth` published on npm
@@ -246,8 +245,6 @@ v2.6.0 ships only when **one A2A↔ASAP flow and one MCP-HTTP↔ASAP flow work e
 - **Train index**: [prd-roadmap.md](./prd-roadmap.md)
 - **Spec profile (successor, v2.7.0)**: [prd-spec-profile.md](./prd-spec-profile.md)
 - **MCP Auth Bridge (v2.5.0)**: [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md)
-- **`@asap-protocol/mcp-auth` backlog and spike**: [backlog](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md) · [spike](../../engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md)
-- **#275 task file**: [issue-275-cli-compat-removal-v2.6.0.md](../../engineering/tasks/deferred/issue-275-cli-compat-removal-v2.6.0.md)
 - **Release policy**: [docs/maintainers/release-policy.md](../../docs/maintainers/release-policy.md)
 - **Existing mapping docs**: [docs/migration.md](../../docs/migration.md#agent-card-to-manifest) · [NeMo Agent Toolkit guide](../../docs/integrations/nemo-agent-toolkit.md) · [MCP Auth Bridge guide](../../docs/adapters/mcp-auth-bridge.md)
 - **Historical source**: [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md) (redirect stub)
