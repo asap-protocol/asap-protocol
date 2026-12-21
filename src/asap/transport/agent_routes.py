@@ -157,7 +157,7 @@ async def _approval_webauthn_response(
     *,
     agent_controls_browser: bool,
 ) -> JSONResponse | None:
-    """Reject registration when WebAuthn is required but missing or invalid."""
+    """Reject registration or escalation when WebAuthn is required but missing or invalid."""
     cfg = _identity_fresh_session_config(request)
     result = await check_webauthn_for_approval_path(
         requested_names,
