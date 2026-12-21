@@ -2,7 +2,7 @@
 
 Index of PRDs. **Shipped** releases have retrospective PRDs. **Planned** work is indexed in [prd-roadmap.md](./prd-roadmap.md). New PRDs are named by track, not by version; the target version is in each PRD header.
 
-The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library release and the [changelog](../../CHANGELOG.md) for release history.
+The current source version is **v2.6.1**, a maintenance patch of v2.6.0 Interop. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library release and the [changelog](../../CHANGELOG.md) for release history.
 
 > **Deprecated redirect:** [prd-v2.4-adoption.md](./prd-v2.4-adoption.md) — do not use for new tasks.
 
@@ -13,7 +13,7 @@ The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is nex
 | Track | File | Status |
 |-------|------|--------|
 | **Roadmap** (train index) | [prd-roadmap.md](./prd-roadmap.md) | Index — living |
-| **v2.6.0 Interop** | [prd-interop.md](./prd-interop.md) | **Current source version** |
+| **v2.6.0 Interop** | [prd-interop.md](./prd-interop.md) | **Current source version** (2.6.1) |
 | **v2.7.0 Spec profile** | [prd-spec-profile.md](./prd-spec-profile.md) | **Next** |
 | **Economy** — product track | *(private)* | Vision draft (trigger-gated; not library v3.0.0) |
 

@@ -1106,6 +1106,36 @@ Scope: [prd-v2.5.4-distribution-loop.md](../product/prd/prd-v2.5.4-distribution-
 
 ---
 
+### Upgrading from v2.6.0 to v2.6.1
+
+**v2.6.1** is a maintenance patch for the Python package. It fixes two
+authorization checks and the default registry URL. The wire protocol, the
+manifest schema, and the package requirements are the same as in v2.6.0.
+
+#### Behavior changes (v2.6.1)
+
+| Change | Who is affected | What to do |
+|--------|-----------------|------------|
+| **Reactivation keeps grant limits.** `POST /asap/agent/reactivate` grants the host's `default_capabilities` again. It now skips a default whose existing grant has constraints, is denied or pending, or has an `expires_at`. That grant stays as it is. Before, the route replaced it with an active grant without limits. | Hosts that reactivate an agent and expect every default to be active again. A default with a denied or expired grant stays unusable after reactivation. A default with constraints keeps them. | To give the agent more than its current grant, call `POST /asap/agent/request-capability` and approve the request. |
+| **Escalation applies the WebAuthn gate.** `POST /asap/agent/request-capability` answers 400 with `webauthn object required for high-risk capabilities` when a requested capability is in `FreshSessionConfig.require_webauthn_for` and needs approval. No grant in the request changes. Before, the route started an approval without a WebAuthn proof. | Servers that set `require_webauthn_for`, and agents that ask such a server for a listed capability after registration. | Register a new agent for that capability, with the `webauthn` object in the register body. The escalation route accepts no `webauthn` object. Send a request for unlisted capabilities separately. |
+| **Default registry URL.** `DEFAULT_REGISTRY_URL` is `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The old default answered 404. | Code that calls `discover_from_registry()`, `MarketClient()`, or `create_asap_tools_router()` without a registry URL, and `asap-mcp-server` without `ASAP_REGISTRY_URL`. | No action. If you have an allowlist for outbound hosts, add `raw.githubusercontent.com`. |
+
+The capability registry keeps grants in memory. If v2.6.0 or earlier
+reactivated an agent in the running process, that process can hold widened
+grants. The restart for the upgrade clears them. If you restore grants from your
+own storage, compare them with the grants that you issued.
+
+#### Upgrade steps (v2.6.1)
+
+1. When [PyPI](https://pypi.org/project/asap-protocol/#history) lists 2.6.1, install it with
+   `pip install 'asap-protocol==2.6.1'` or `uv add 'asap-protocol==2.6.1'`.
+2. Compare your deployment with each row of the table above.
+3. Restart each server process that uses the package.
+
+The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 have no new version.
+
+---
+
 ### Upgrading from v2.5.x to v2.6.0
 
 **v2.6.0 (Interop)** makes ASAP's identity and capability grants work with

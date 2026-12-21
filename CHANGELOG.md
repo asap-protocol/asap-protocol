@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-21
+
+**Security and correctness patch.** Two authorization fixes in the Python reference implementation, and a working default registry URL. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v260-to-v261).
+
 ### Security
 
 - **Agent reactivation** — `POST /asap/agent/reactivate` no longer widens an existing grant. The route grants the host's `default_capabilities` again by name. Before, that replaced a grant with constraints, a denied or pending grant, and a grant with an `expires_at` with an active grant without limits. Those grants now stay as they are. A default without a grant, or with a plain active grant, is granted as before, and grants outside the defaults are still denied.
