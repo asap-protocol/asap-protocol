@@ -24,7 +24,11 @@ export type ToolCallbackWithArgs = (args: never, ctx: ServerContext) => ReturnTy
  * `ctx` only. Write that callback with its `ctx` parameter.
  */
 export interface ProtectTool {
-  <Callback extends ToolCallbackWithArgs = never>(name: string, callback: NoInfer<Callback>): Callback;
+  // Args, not the whole callback: since SDK 2.5, registerTool expects a union of callback types, which TypeScript cannot infer.
+  <Args = never>(
+    name: string,
+    callback: [Args] extends [never] ? never : (args: NoInfer<Args>, ctx: ServerContext) => ReturnType<ToolCallback>,
+  ): (args: Args, ctx: ServerContext) => ReturnType<ToolCallback>;
   <Callback extends ToolCallbackWithArgs>(name: string, callback: Callback): Callback;
   (name: string, callback: ToolCallback): ToolCallback;
 }

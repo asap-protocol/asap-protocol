@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
 import { createAgent, createHost, MemoryStorage, type AgentContext } from "@asap-protocol/client";
-import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { createMcpHandler, McpServer, type ServerContext } from "@modelcontextprotocol/server";
+import { beforeAll, beforeEach, describe, expect, expectTypeOf, it } from "vitest";
 import * as z from "zod";
 
 import { createMcpAuthMiddleware, staticAgentGrants, type McpAuthMiddleware } from "../src/index.js";
@@ -63,6 +63,30 @@ async function callProtectedTool(capabilities: string[], action: string, authori
 }
 
 describe("protectTool behind createMcpHandler (grant errors are tool results, MCP-TS-002)", () => {
+  // `pnpm typecheck` checks these types; the test run does not.
+  it("takes the callback parameter types from registerTool", () => {
+    const auth = middleware();
+    const server = () => new McpServer({ name: "mcp-auth-types-test", version: "0.0.0" });
+
+    server().registerTool(
+      PROTECTED_TOOL,
+      { inputSchema: z.object({ action: z.string() }) },
+      auth.protectTool(PROTECTED_TOOL, async (args, ctx) => {
+        expectTypeOf(args).toEqualTypeOf<{ action: string }>();
+        expectTypeOf(ctx).toEqualTypeOf<ServerContext>();
+        return { content: [] };
+      }),
+    );
+    server().registerTool(
+      PROTECTED_TOOL,
+      {},
+      auth.protectTool(PROTECTED_TOOL, async (ctx) => {
+        expectTypeOf(ctx).toEqualTypeOf<ServerContext>();
+        return { content: [] };
+      }),
+    );
+  });
+
   it("runs a granted call with the parsed arguments", async () => {
     const result = await callProtectedTool([CAPABILITY], "deploy");
 

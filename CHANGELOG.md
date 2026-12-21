@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Default registry URL** — `DEFAULT_REGISTRY_URL` is now `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The old default answered 404, so `discover_from_registry()`, `MarketClient()`, `asap-mcp-server`, and `create_asap_tools_router()` failed without a registry URL. Code that passes its own URL, or sets `ASAP_REGISTRY_URL` for the MCP server, sees no change. The `@asap-protocol/client` package on npm keeps the old default, so pass `registryUrl` there.
+- **`@asap-protocol/mcp-auth` types** — `protectTool` takes the callback arguments from `inputSchema` again with `@modelcontextprotocol/server` 2.5.0 and later. Before, an inline callback did not compile with those versions. SDK 2.4 still works, and the runtime code does not change.
 
 ### Changed
 
