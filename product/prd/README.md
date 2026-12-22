@@ -2,7 +2,7 @@
 
 Index of PRDs. **Shipped** releases have retrospective PRDs. **Planned** work is indexed in [prd-roadmap.md](./prd-roadmap.md). New PRDs are named by track, not by version; the target version is in each PRD header.
 
-The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library release and the [changelog](../../CHANGELOG.md) for release history.
+The current source version is **v2.6.1**, a maintenance patch of v2.6.0 Interop. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library release and the [changelog](../../CHANGELOG.md) for release history.
 
 > **Deprecated redirect:** [prd-v2.4-adoption.md](./prd-v2.4-adoption.md) — do not use for new tasks.
 
@@ -13,9 +13,9 @@ The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is nex
 | Track | File | Status |
 |-------|------|--------|
 | **Roadmap** (train index) | [prd-roadmap.md](./prd-roadmap.md) | Index — living |
-| **v2.6.0 Interop** | [prd-interop.md](./prd-interop.md) | **Current source version** |
+| **v2.6.0 Interop** | [prd-interop.md](./prd-interop.md) | **Current source version** (2.6.1) |
 | **v2.7.0 Spec profile** | [prd-spec-profile.md](./prd-spec-profile.md) | **Next** |
-| **Economy** — product track | [prd-v3.0-economy.md](./prd-v3.0-economy.md) | Vision draft (trigger-gated; not library v3.0.0) |
+| **Economy** — product track | *(private)* | Vision draft (trigger-gated; not library v3.0.0) |
 
 ---
 
@@ -24,8 +24,8 @@ The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is nex
 | Version | File | Shipped |
 |---------|------|---------|
 | v2.5.5 and later v2.5.x patches | [Changelog](../../CHANGELOG.md) | See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for publication dates. |
-| v2.5.4 | [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) · [tasks](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadmap.md) | 2026-07-18 — tag [`v2.5.4`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.4) |
-| v2.5.3 | [prd-v2.5.3-adapter-lab-ii.md](./prd-v2.5.3-adapter-lab-ii.md) · [tasks](../../engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md) | 2026-07-16 — tag [`v2.5.3`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.3) |
+| v2.5.4 | [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) | 2026-07-18 — tag [`v2.5.4`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.4) |
+| v2.5.3 | [prd-v2.5.3-adapter-lab-ii.md](./prd-v2.5.3-adapter-lab-ii.md) | 2026-07-16 — tag [`v2.5.3`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.3) |
 | v2.5.2 | [prd-v2.5.2-security-follow-up.md](./prd-v2.5.2-security-follow-up.md) | 2026-07-08 |
 | v2.5.1 | *(code quality patch — no public PRD; see `engineering/tasks/private/v2.5.1/`)* | 2026-06-26 |
 | v2.5.0 | [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md) | 2026-06-24 |
@@ -65,16 +65,9 @@ The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is nex
 | [prd-cross-platform-integration-asap.md](./prd-cross-platform-integration-asap.md) | Web app |
 | [prd-cross-platform-integration-agentic.md](./prd-cross-platform-integration-agentic.md) | External repo |
 | [prd-design-system-revamp.md](./prd-design-system-revamp.md) | UI/UX |
-| [prd-review-schedule.md](./prd-review-schedule.md) | Legacy process (v0.5–v1.0) |
 
 ---
 
 ## v1.x archive
 
 `prd-v1-roadmap.md`, `prd-v1.1-roadmap.md`, `prd-v1.2-roadmap.md`, `prd-v1.3-roadmap.md`, `prd-v1.4-roadmap.md`
-
----
-
-## Task folders
-
-See [engineering/tasks/README.md](../../engineering/tasks/README.md).

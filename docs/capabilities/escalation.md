@@ -9,6 +9,7 @@ Long-running agents sometimes need **additional capabilities** after registratio
    - **Inside defaults**, and either no existing grant or an identical active grant (same constraints and no `expires_at`) → grant is applied immediately (`active` in the registry). An identical re-request does not rewrite the registry row.
    - **Inside defaults**, but the request would clear, weaken, or otherwise replace an existing grant (constraints, status, or a host-imposed `expires_at`) → treated as needing consent (same approval path as non-default names).
    - **Outside defaults** → an `ApprovalObject` is created (`pending`) using the configured approval method.
+   - **Listed in `require_webauthn_for`** and in need of approval → the server refuses the whole request with 400, and no grant changes. This route accepts no `webauthn` object. To get the capability, register a new agent with a WebAuthn proof. See [Self-authorization prevention](../security/self-authorization-prevention.md).
 3. The human approves (or denies) via the same UX as registration.
 4. The operator (or automation) polls `GET /asap/agent/status` with a **Host JWT**; when the escalation approval is `approved`, the server applies the new grants and clears the escalation approval record. The agent session remains **active** throughout.
 

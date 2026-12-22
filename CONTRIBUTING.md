@@ -88,11 +88,11 @@ Dependabot automatically creates pull requests for dependency updates. Here's ho
 
 ### Types of Updates
 
-1. **Security Updates**: Automatically created when vulnerabilities are detected
+1. **Security fixes**: Maintainers open fixes after reviewing Dependabot alerts.
    - These are **high priority** and should be reviewed promptly
    - **Security**: See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
-2. **Version Updates**: Created monthly for non-security dependency updates
+2. **Version updates**: Dependabot opens monthly PRs against `development`.
    - These can be reviewed during regular maintenance windows
    - Focus on patch and minor updates first
 

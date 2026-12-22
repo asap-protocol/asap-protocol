@@ -9,7 +9,6 @@
 > **Parent train**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md)
 > **Predecessor**: [prd-v2.5.2-security-follow-up.md](./prd-v2.5.2-security-follow-up.md)
 > **Successor**: [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) (✅ shipped 2026-07-18) → next [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md)
-> **Tasks**: [engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md](../../engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md)
 >
 > **Migration note**: Formerly `product/prd/private/prd-v2.3.2-enterprise-workflow-adapters.md` (v2.3.2), then `prd-v2.5.1-adapter-lab-ii.md`. v2.5.1 was consumed by the code quality patch (2026-06-26); this work slipped again when v2.5.2 absorbed the security follow-up train.
 
@@ -35,7 +34,7 @@ This release is not “support every enterprise stack.” It ships **one** solid
 | **D4** | **Zapier / Make** = research note only (P2). No partnership chase in this release. |
 | **D5** | **`@asap-protocol/mcp-auth` is out of scope** (npm patch TBD). LAB2-006 = Python Auth Bridge patterns when an example exposes MCP. |
 | **D6** | No protocol fork. No new public methods on `src/asap/transport/{server,client}.py` (existing Lab I CI lint still applies). |
-| **D7** | **NVIDIA NeMo Agent Toolkit** (`nvidia-nat`, ex-AgentIQ) is a **planned Lab II spike (S1c)** — not demand-gated like D2. Default **go**. Position ASAP as identity/capability **complement** to NAT’s native A2A + MCP (do not claim A2A replacement). Pin upstream at spike start (map: [research-nemo-agent-toolkit.md](../../engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md)). Third-party NAT plugin package (`nemo-agent-toolkit-asap`) is **out of ship**; Path A MCP bridge demo preferred; Path B Agent Card → Manifest docs always. |
+| **D7** | **NVIDIA NeMo Agent Toolkit** (`nvidia-nat`, ex-AgentIQ) is a **planned Lab II spike (S1c)** — not demand-gated like D2. Default **go**. Position ASAP as identity/capability **complement** to NAT’s native A2A + MCP (do not claim A2A replacement). Pin upstream at spike start (map: research-nemo-agent-toolkit.md). Third-party NAT plugin package (`nemo-agent-toolkit-asap`) is **out of ship**; Path A MCP bridge demo preferred; Path B Agent Card → Manifest docs always. |
 
 ---
 
@@ -56,8 +55,6 @@ This release is not “support every enterprise stack.” It ships **one** solid
 
 > **Decision (2026-06-24, S4 spike):** Ship `@asap-protocol/mcp-auth` in a **future npm patch** (TBD git tag — **not** tag `v2.5.0.1`, which published **`asap-compliance` 1.3.0** only), **not** in v2.5.0 and **not** as part of Adapter Lab II scope.
 >
-> **Spike:** [typescript-mcp-auth-spike.md](../../engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md)
-> **Backlog:** [backlog-mcp-auth-typescript.md](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md)
 > **Source requirements:** [prd-v2.5.0-mcp-auth-bridge.md §5.4](./prd-v2.5.0-mcp-auth-bridge.md#54-typescript-should) (MCP-TS-001..003)
 
 ### 4.1 Rationale
@@ -129,7 +126,7 @@ LAB2-005 must write this down before release (short decision note under `enginee
 
 | Item | Where it lives |
 |------|----------------|
-| `@asap-protocol/mcp-auth` | [backlog-mcp-auth-typescript.md](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md) |
+| `@asap-protocol/mcp-auth` | backlog-mcp-auth-typescript.md |
 | Distribution Loop (homepage hero rewrite, templates pack) | [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) |
 | Formal Spec / A2A runtime bridge | [prd-v2.5.5-formal-spec-interop.md](./prd-v2.5.5-formal-spec-interop.md) |
 | `nemo-agent-toolkit-asap` third-party NAT plugin publish | Post–v2.5.3 (S1c Path C feasibility only) |
@@ -140,13 +137,10 @@ LAB2-005 must write this down before release (short decision note under `enginee
 
 ## 10. Related documents
 
-- **Tasks**: [tasks-v2.5.3-roadmap.md](../../engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md)
-- **Docs review**: [docs-review-checklist.md](../../engineering/tasks/v2.5.3/docs-review-checklist.md)
 - **v2.3.1 Adapter Lab I (shipped)**: `product/prd/private/prd-v2.3.1-adapter-lab.md`
 - **Adoption foundation**: [prd-v2.3-scale.md](./prd-v2.3-scale.md)
 - **Security baseline**: [prd-v2.5.2-security-follow-up.md](./prd-v2.5.2-security-follow-up.md)
 - **MCP Auth Bridge**: [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md)
-- **NAT research map**: [research-nemo-agent-toolkit.md](../../engineering/tasks/v2.5.3/research-nemo-agent-toolkit.md)
 - **Strategy hub (local)**: [roadmap.md](../strategy/roadmap.md)
 
 ---

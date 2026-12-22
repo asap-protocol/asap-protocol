@@ -523,6 +523,22 @@ class TestDeriveRegistryHardwareFields:
 class TestDiscoverFromRegistry:
     """discover_from_registry fetches and parses from URL."""
 
+    async def test_default_url_is_the_registry_file_of_this_repo(self) -> None:
+        """No argument: fetch the registry.json on ``main``, which must parse."""
+        registry_json = (Path(__file__).parents[2] / "registry.json").read_bytes()
+        seen: list[str] = []
+
+        def serve_repo_registry(request: httpx.Request) -> httpx.Response:
+            seen.append(str(request.url))
+            return httpx.Response(status_code=200, content=registry_json)
+
+        reg = await discover_from_registry(transport=httpx.MockTransport(serve_repo_registry))
+
+        assert seen == [
+            "https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json"
+        ]
+        assert reg.agents
+
     @pytest.mark.asyncio
     async def test_fetches_and_parses_from_mock_url(self) -> None:
         """discover_from_registry returns parsed LiteRegistry from mock URL."""

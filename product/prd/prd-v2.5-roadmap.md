@@ -45,8 +45,8 @@ Between **v2.4.1** (security patch) and **v3.0** (economy), the project needs a 
 | **v2.5.0** | MCP Auth Bridge | ASAP Agent JWT + capabilities em MCP `tools/call` | [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md) | **✅ Shipped** 2026-06-24 — tag [`v2.5.0`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.0) |
 | **v2.5.1** | Code quality patch | Code-quality audit S0–S3 + P0 correctness/security fixes | *(execution: `engineering/tasks/private/v2.5.1/`)* | **✅ Shipped** 2026-06-26 — tag [`v2.5.1`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.1) |
 | **v2.5.2** | Security & correctness follow-up | #209 (operator auth, `extra="forbid"`, Redis JTI, web rate limits) + CR #245–#249 + registry fixes | [prd-v2.5.2-security-follow-up.md](./prd-v2.5.2-security-follow-up.md) | **✅ Shipped** 2026-07-08 — tag [`v2.5.2`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.2) |
-| **v2.5.3** | Adapter Lab II | Enterprise/workflow adapters (ex v2.3.2) | [prd-v2.5.3-adapter-lab-ii.md](./prd-v2.5.3-adapter-lab-ii.md) | **✅ Shipped** 2026-07-16 — tag [`v2.5.3`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.3) · [tasks](../../engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md) |
-| **v2.5.4** | Distribution Loop | Homepage, starters, métricas (ex v2.3.3) | [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) · [tasks](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadmap.md) | **✅ Shipped** 2026-07-18 — tag [`v2.5.4`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.4) |
+| **v2.5.3** | Adapter Lab II | Enterprise/workflow adapters (ex v2.3.2) | [prd-v2.5.3-adapter-lab-ii.md](./prd-v2.5.3-adapter-lab-ii.md) | **✅ Shipped** 2026-07-16 — tag [`v2.5.3`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.3) |
+| **v2.5.4** | Distribution Loop | Homepage, starters, métricas (ex v2.3.3) | [prd-v2.5.4-distribution-loop.md](./prd-v2.5.4-distribution-loop.md) | **✅ Shipped** 2026-07-18 — tag [`v2.5.4`](https://github.com/adriannoes/asap-protocol/releases/tag/v2.5.4) |
 | **v2.5.5–v2.5.11** | — | **Maintenance patches 2.5.5–2.5.11 — see CHANGELOG.** Security fixes, dependency floors, regression tests. No planned PRD scope; none shipped Formal Spec | [`CHANGELOG.md`](../../CHANGELOG.md) `[2.5.5]`…`[2.5.11]` | **✅ Shipped** 2026-09-11 → 2026-11-09 — [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases) |
 | *(next)* | — | Planned scope after 2.5.x | See [prd-roadmap.md](./prd-roadmap.md) — Interop **v2.6.0**, then Spec profile **v2.7.0** | Moved off this train 2026-11-18 |
 
@@ -112,8 +112,6 @@ Current positioning (A2A v1.0 + MCP authorization + OAuth): [prd-roadmap.md §4]
 - **Shipped v2.4.1**: [prd-v2.4.1-security-hardening.md](./prd-v2.4.1-security-hardening.md)
 - **Adoption foundation**: [prd-v2.3-scale.md](./prd-v2.3-scale.md)
 - **Legacy redirect**: [prd-v2.4-adoption.md](./prd-v2.4-adoption.md)
-- **Tasks**: [engineering/tasks/README.md](../../engineering/tasks/README.md)
-- **Economy (product track)**: [prd-v3.0-economy.md](./prd-v3.0-economy.md)
 
 ---
 
@@ -126,10 +124,10 @@ Current positioning (A2A v1.0 + MCP authorization + OAuth): [prd-roadmap.md §4]
 | 2026-07-18 | **v2.5.4 shipped** — tag `v2.5.4`; PyPI 2.5.4; next → Formal Spec **v2.5.5** |
 | 2026-07-18 | v2.5.4 status → **Active** (tasks ACTIVE; S0–S2 producer done) |
 | 2026-07-18 | Parked/orphan owners table; Dist→Spec→Economy handoff pointer; v2.5.5 soft-block clarified |
-| 2026-07-18 | v2.5.4 tasks pack created — [tasks-v2.5.4-roadmap.md](../../engineering/tasks/v2.5.4/tasks-v2.5.4-roadmap.md); PRD D1–D5 locked |
+| 2026-07-18 | v2.5.4 tasks pack created — tasks-v2.5.4-roadmap.md; PRD D1–D5 locked |
 | 2026-07-08 | Rescope: v2.5.2 = security follow-up; Adapter Lab II → v2.5.3; Distribution Loop → v2.5.4; Formal Spec → v2.5.5; document v2.5.1 as quality patch |
 | 2026-07-08 | **v2.5.2 shipped** — tag `v2.5.2`; PyPI 2.5.2; umbrella #209 closed |
-| 2026-07-11 | v2.5.3 status → Ready for kickoff; linked [tasks-v2.5.3-roadmap.md](../../engineering/tasks/v2.5.3/tasks-v2.5.3-roadmap.md) |
+| 2026-07-11 | v2.5.3 status → Ready for kickoff; linked tasks-v2.5.3-roadmap.md |
 | 2026-07-16 | **v2.5.3 shipped** — tag `v2.5.3`; PyPI 2.5.3; v2.5.4 → Ready for kickoff |
 | 2026-06-22 | Creation; tasks 1.0–5.0 added to sprint index |
 | 2026-06-24 | Sprint sub-tasks S0–S5 finalized; v2.5.0 marked ready for implementation |

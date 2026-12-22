@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-21
+
+**Security and correctness patch.** Two authorization fixes in the Python reference implementation, and a working default registry URL. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v260-to-v261).
+
+### Security
+
+- **Agent reactivation** — `POST /asap/agent/reactivate` no longer widens an existing grant. The route grants the host's `default_capabilities` again by name. Before, that replaced a grant with constraints, a denied or pending grant, and a grant with an `expires_at` with an active grant without limits. Those grants now stay as they are. A default without a grant, or with a plain active grant, is granted as before, and grants outside the defaults are still denied.
+- **WebAuthn gate on escalation** — `POST /asap/agent/request-capability` now applies `FreshSessionConfig.require_webauthn_for`. If a request names a listed capability that needs approval, the route answers 400 with the same `detail` as `POST /asap/agent/register`, and no grant changes. Before, the route started an approval without a WebAuthn proof. The route accepts no `webauthn` object. To get such a capability, register a new agent with the proof. Servers that do not set `require_webauthn_for` see no change.
+
+### Fixed
+
+- **Default registry URL** — `DEFAULT_REGISTRY_URL` is now `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The old default answered 404, so `discover_from_registry()`, `MarketClient()`, `asap-mcp-server`, and `create_asap_tools_router()` failed without a registry URL. Code that passes its own URL, or sets `ASAP_REGISTRY_URL` for the MCP server, sees no change. The `@asap-protocol/client` package on npm keeps the old default, so pass `registryUrl` there.
+- **`@asap-protocol/mcp-auth` types** — `protectTool` takes the callback arguments from `inputSchema` again with `@modelcontextprotocol/server` 2.5.0 and later. Before, an inline callback did not compile with those versions. SDK 2.4 still works, and the runtime code does not change.
+
+### Changed
+
+- **Dependencies** — GitHub Actions group and `apps/web` npm production/development groups refreshed. The `vite` override is `8.1.7` (GHSA-p4f5-76q4-ffq7). The production `semver` lock is 7.8.6 (GHSA-rfgr-cjwv-66j6). The dev-only `parse5` lock is 8.1.1 (GHSA-wp8c-jm64-5g84). The `filelock` override is `>=4.3.0`. CI ignores unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406 until a patched wheel ships.
+- **pip-audit ignores** ([#306](https://github.com/asap-protocol/asap-protocol/issues/306)) — CI no longer ignores CVE-2026-4539, CVE-2026-4963, CVE-2026-2654, PYSEC-2024-271, PYSEC-2026-89, or PYSEC-2025-183. Those advisories are already outside the locked versions. The remaining ignores are the unfixed `orjson` advisories PYSEC-2026-4403, PYSEC-2026-4405, and PYSEC-2026-4406.
+
 ## [2.6.0]
 
 ASAP Interop connects A2A v1.0 Agent Cards and HTTP MCP servers to ASAP identity and capability grants. Servers can sign Agent Cards, map OAuth 2.1 access tokens to grants, and test both integrations with the new compliance profiles.
@@ -809,16 +828,13 @@ changes.
 ### Deferred (not in v2.5.0)
 
 - **`hide_unauthorized_tools` / `tools/list` filtering** (MCP-MAP-004) — no
-  standard JWT carriage on stdio `tools/list` today; see
-  [design lock](engineering/tasks/v2.5.0/design-lock-mcp-auth-bridge.md).
+  standard JWT carriage on stdio `tools/list` today.
 - **`initialize` session-token handshake** (PRD §4.3 SHOULD) — clients pass JWT
   on each protected `tools/call` in v2.5.0.
 
 ### TypeScript
 
-- **`@asap-protocol/mcp-auth` deferred** — MCP-TS-001..003 (HTTP/SSE Bearer middleware) are SHOULD-scope; v2.5.0 ships the Python stdio bridge as the release gate. Rationale and checklist:
-  [typescript-mcp-auth-spike.md](engineering/tasks/v2.5.0/typescript-mcp-auth-spike.md);
-  [backlog](engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md).
+- **`@asap-protocol/mcp-auth` deferred** — MCP-TS-001..003 (HTTP/SSE Bearer middleware) are SHOULD-scope; v2.5.0 ships the Python stdio bridge as the release gate.
   **Note:** git tag **`v2.5.0.1`** was used for **`asap-compliance` 1.3.0** only; the npm middleware targets a **future patch** (TBD tag, e.g. `v2.5.0.2`).
   Existing `@asap-protocol/*` npm packages remain at **2.4.1** until that publish.
 

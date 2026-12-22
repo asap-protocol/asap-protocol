@@ -34,7 +34,11 @@ set on the app. Applies to registration that requires approval and to
 `GET /asap/agent/status` polling while approval is **pending**.
 
 **SELF-002.** `FreshSessionConfig.require_webauthn_for` lists capability names
-that require a `webauthn` object in the register JSON body. Verifier is
+that require a `webauthn` object in the register JSON body. The list applies
+only when a request needs approval. An active host that asks only for its
+`default_capabilities` needs no approval, and therefore no proof.
+`POST /asap/agent/request-capability` accepts no `webauthn` object, so it
+refuses a listed capability that needs approval with 400. Verifier is
 pluggable (`identity_webauthn_verifier`). With
 `pip install 'asap-protocol[webauthn]'` and `ASAP_WEBAUTHN_RP_ID` plus
 `ASAP_WEBAUTHN_ORIGIN`, the default verifier performs real ceremonies

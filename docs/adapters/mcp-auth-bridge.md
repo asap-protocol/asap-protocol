@@ -16,7 +16,7 @@ The `asap.mcp.auth` package adds **opt-in** Agent JWT and capability enforcement
 
 **Default behavior:** Unprotected `MCPServer` usage remains valid. Protection is explicit (MCP-DOC-004).
 
-**Out of scope (v2.5.0):** An `initialize` session-token handshake is **deferred** per the [design lock](../../engineering/tasks/v2.5.0/design-lock-mcp-auth-bridge.md) — not shipped in this release. Clients must pass the Agent JWT on each protected `tools/call` via `_meta.asap_agent_jwt`.
+**Out of scope (v2.5.0):** An `initialize` session-token handshake is **deferred** — not shipped in this release. Clients must pass the Agent JWT on each protected `tools/call` via `_meta.asap_agent_jwt`.
 
 For MCP-over-ASAP envelopes (Mode B), see [MCP integration](../mcp-integration.md).
 
@@ -762,5 +762,4 @@ pnpm --filter example-mcp-auth-http test
 - [Security](../security.md) — Agent JWT, Host/Agent identity
 - [Self-authorization prevention](../security/self-authorization-prevention.md) — grants and approval flows
 - [Transport](../transport.md) — manifest discovery, `create_app`
-- [Design lock: MCP Auth Bridge](../../engineering/tasks/v2.5.0/design-lock-mcp-auth-bridge.md) — hook strategy, deferred features
 - [PRD v2.5.0 MCP Auth Bridge](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-v2.5.0-mcp-auth-bridge.md) — MCP-AUTH-* / MCP-DISC-* requirements

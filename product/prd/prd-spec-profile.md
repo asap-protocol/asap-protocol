@@ -8,8 +8,7 @@
 > **Last Updated**: 2026-11-18
 > **Parent**: [prd-roadmap.md](./prd-roadmap.md)
 > **Predecessor**: [prd-interop.md](./prd-interop.md) (v2.6.0)
-> **Successor**: decision gate in [prd-roadmap.md §2](./prd-roadmap.md#2-roadmap). Economy is a separate product track ([prd-v3.0-economy.md](./prd-v3.0-economy.md)).
-> **Tasks**: create `engineering/tasks/v2.7.0/` at kickoff
+> **Successor**: decision gate in [prd-roadmap.md §2](./prd-roadmap.md#2-roadmap). Economy is a separate product track.
 
 ---
 
@@ -148,7 +147,6 @@ v2.7.0 ships when the **spec is published and compliance covers 100% of MUST sta
 - **MCP Auth Bridge**: [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md)
 - **Security follow-up**: [prd-v2.5.2-security-follow-up.md](./prd-v2.5.2-security-follow-up.md)
 - **Closed v2.5.x train**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md)
-- **Economy (product track, trigger-gated)**: [prd-v3.0-economy.md](./prd-v3.0-economy.md)
 - **Legacy**: [prd-v2.4-adoption.md](./prd-v2.4-adoption.md)
 
 ---

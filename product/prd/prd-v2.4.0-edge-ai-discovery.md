@@ -50,7 +50,6 @@ v2.4.0 delivered **structured edge-AI capability advertising** on signed manifes
 
 ## 4. Related Documents
 
-- **Execution**: [`engineering/tasks/v2.4.0/tasks-v2.4.0-roadmap.md`](../../engineering/tasks/v2.4.0/tasks-v2.4.0-roadmap.md)
 - **CHANGELOG**: [`CHANGELOG.md`](../../CHANGELOG.md#240---2026-05-24)
 - **Next patch**: [prd-v2.4.1-security-hardening.md](./prd-v2.4.1-security-hardening.md)
 - **Next train**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md) → [prd-v2.5.0-mcp-auth-bridge.md](./prd-v2.5.0-mcp-auth-bridge.md)

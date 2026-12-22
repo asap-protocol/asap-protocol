@@ -20,8 +20,10 @@ from asap.models.entities import Manifest, VerificationStatus
 from asap.models.validators import validate_agent_urn
 from asap.models.types import AgentURN
 
-# Default URL for the official Lite Registry (GitHub Pages).
-DEFAULT_REGISTRY_URL: str = "https://asap-protocol.github.io/registry/registry.json"
+# Default URL for the official Lite Registry (registry.json on the main branch).
+DEFAULT_REGISTRY_URL: str = (
+    "https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json"
+)
 # Default cache TTL in seconds (15 minutes).
 DEFAULT_REGISTRY_TTL_SECONDS: int = 900
 
@@ -168,7 +170,7 @@ async def discover_from_registry(
     per URL for ttl_seconds (default 15 minutes).
 
     Args:
-        registry_url: URL to registry.json (default: official GitHub Pages URL).
+        registry_url: URL to registry.json (default: the official Lite Registry).
         ttl_seconds: How long to cache the result in seconds (default: 900).
         transport: Optional httpx transport for tests (e.g. MockTransport).
 

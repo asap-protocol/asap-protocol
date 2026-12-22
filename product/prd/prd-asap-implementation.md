@@ -334,5 +334,3 @@ schemas/
 | M5: Polish | Docs, examples, packaging | 1 day |
 
 **Total estimated effort**: ~7 days
-
-> **Note**: See [SPRINT_PLAN.md](../../engineering/tasks/v1.0.0/tasks-v1.0.0-roadmap.md) for detailed task breakdown.

@@ -9,7 +9,7 @@
 
 **Quick Info**: [Latest release](https://github.com/asap-protocol/asap-protocol/releases/latest) · PyPI [`asap-protocol`](https://pypi.org/project/asap-protocol/) | `Apache 2.0` | `Python 3.13+` | [Documentation](docs/index.md) | [Changelog](CHANGELOG.md)
 
-This source tree contains **v2.6.0 Interop**. Check [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases), [PyPI](https://pypi.org/project/asap-protocol/#history), and [npm](https://www.npmjs.com/package/@asap-protocol/client) for published versions.
+This source tree contains **v2.6.1**, a maintenance patch of v2.6.0 Interop. Check [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases), [PyPI](https://pypi.org/project/asap-protocol/#history), and [npm](https://www.npmjs.com/package/@asap-protocol/client) for published versions.
 
 > 📦 **Install** — [`asap-protocol` on PyPI](https://pypi.org/project/asap-protocol/) (Python) · [`@asap-protocol/client` on npm](https://www.npmjs.com/package/@asap-protocol/client) (TypeScript)
 
@@ -87,7 +87,7 @@ npm install @asap-protocol/mastra@2.4.1 @asap-protocol/client @mastra/core zod
 npm install @asap-protocol/openai-agents@2.4.1 @asap-protocol/client @openai/agents zod
 ```
 
-See the [v2.6.0 upgrade guide](docs/migration.md#upgrading-from-v25x-to-v260) for Interop upgrade steps. The [v2.5.12 upgrade guide](docs/migration.md#upgrading-from-v2511-to-v2512) covers the 2.5.12 maintenance changes. Start a project with [Build for agents](docs/guides/build-for-agents.md) or the [starter examples](examples/starters/README.md).
+See the [v2.6.0 upgrade guide](docs/migration.md#upgrading-from-v25x-to-v260) for Interop upgrade steps. The [v2.6.1 upgrade guide](docs/migration.md#upgrading-from-v260-to-v261) covers the 2.6.1 maintenance changes. The [v2.5.12 upgrade guide](docs/migration.md#upgrading-from-v2511-to-v2512) covers the 2.5.12 maintenance changes. Start a project with [Build for agents](docs/guides/build-for-agents.md) or the [starter examples](examples/starters/README.md).
 
 ## Quick Start
 
@@ -194,7 +194,7 @@ The [agentic marketplace](https://asap-protocol.com/) and Lite Registry are live
 
 - **v2.6.0 Interop** adds signed A2A v1.0 Agent Cards, grants for external OAuth 2.1 access tokens, and `@asap-protocol/mcp-auth` for HTTP MCP servers. See the [interoperability guide](docs/guides/interoperability.md).
 - **v2.7.0 Spec profile** is next. The RFC 2119 profile will cover ASAP identity, capability grants, approvals, lifecycle, and errors. Each MUST will map to an `asap-compliance` check. See the [Spec profile PRD](product/prd/prd-spec-profile.md).
-- **Economy** proceeds when the triggers in its [PRD](product/prd/prd-v3.0-economy.md) are met.
+- **Economy** is a separate product track. It starts only when adoption triggers are met.
 
 See the [roadmap](product/prd/prd-roadmap.md), [release policy](docs/maintainers/release-policy.md), [integration support tiers](docs/integrations/support-tiers.md), and [ADR index](https://github.com/asap-protocol/asap-protocol/blob/main/product/decision-records/README.md).
 

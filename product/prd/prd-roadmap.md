@@ -31,11 +31,11 @@ The reset fixes this:
 
 | Phase | Version | Track / PRD | Scope | Exit criteria | Status |
 |-------|---------|-------------|-------|---------------|--------|
-| **Phase 0 reset** | Maintenance patches under the release policy | [CP-8](../checkpoints.md#cp-8-roadmap-reset-2026-11-18) | Close the v2.5 feature train. Publish the release policy and integration support tiers (§3). Restore weekly adoption telemetry ([runbook](../../docs/maintainers/telemetry.md)). Triage automated regression-test PRs. Find one to three external design partners. | Collect the telemetry baseline and publish the policy and tiers. | Checkpoint from 2026-11-18 |
+| **Phase 0 reset** | Maintenance patches under the release policy | — | Close the v2.5 feature train. Publish the release policy and integration support tiers (§3). Restore weekly adoption telemetry ([runbook](../../docs/maintainers/telemetry.md)). Triage automated regression-test PRs. Find one to three external design partners. | Collect the telemetry baseline and publish the policy and tiers. | Checkpoint from 2026-11-18 |
 | **Interop** | **v2.6.0** | [prd-interop.md](./prd-interop.md) | **P1** Map A2A v1.0 Agent Cards and ASAP manifests. Verify signed cards (COMPAT-005/006). **P1** Map external OAuth 2.1 access tokens to ASAP grants (COMPAT-001/002). **P1** Add `@asap-protocol/mcp-auth` for HTTP MCP servers (MCP-TS-001..003). **P2** Add a discovery bridge (COMPAT-003). **MUST** Document interoperability (COMPAT-004). Remove the six import paths deprecated in v2.5.1, including `asap.cli._compat` ([#275](https://github.com/asap-protocol/asap-protocol/issues/275), HK-001..HK-007). | Run one A2A flow and one HTTP MCP flow end to end. Use the compliance harness for both flows. | **Current source version** |
 | **Spec profile** | **v2.7.0** | [prd-spec-profile.md](./prd-spec-profile.md) | Define an RFC 2119 profile for ASAP identity, grants, approvals, lifecycle, and errors on A2A, MCP, and OAuth. Cover security and privacy (PRIV-*) and capability-aware introspection (INTRO-*). Keep TSOA (`@asap-protocol/openapi`) deferred by default. | Publish the spec and cover each MUST with an `asap-compliance` check. | **Next** |
 | **Decision gate** | — | this file | Review adoption data after v2.6.0 and v2.7.0, then decide the v3 direction | Decision recorded | After v2.7.0 |
-| **Economy** | product track (not library v3.0.0) | [prd-v3.0-economy.md](./prd-v3.0-economy.md) | Stays a trigger-gated VISION DRAFT. Open question: evaluate interop with the A2A AP2 payments extension before building a separate settlement layer or clearing house. | Triggers unchanged | VISION DRAFT |
+| **Economy** | product track (not library v3.0.0) | *(private)* | Stays a trigger-gated VISION DRAFT. Open question: evaluate interop with the A2A AP2 payments extension before building a separate settlement layer or clearing house. | Triggers unchanged | VISION DRAFT |
 
 **Why Interop comes before Spec:** the spec profile describes how ASAP layers on A2A and MCP. If the bridges ship first, the spec documents shipped behavior. If the spec comes first, it risks rework.
 
@@ -112,8 +112,8 @@ Carried over from [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md) §2 "Parked / orp
 
 | Item | Owner | Rule |
 |------|-------|------|
-| `@asap-protocol/mcp-auth` (npm, HTTP MCP servers) | [prd-interop.md](./prd-interop.md) — MCP-TS-001..003 | **P1** in v2.6.0 (was the [v2.5.0 backlog](../../engineering/tasks/v2.5.0/backlog-mcp-auth-typescript.md)) |
-| Remove `asap.cli._compat` ([#275](https://github.com/asap-protocol/asap-protocol/issues/275)) and five other paths deprecated in v2.5.1 | [prd-interop.md](./prd-interop.md) (HK-001..HK-007) | The v2.6.0 source tree removes these paths. See the [#275 task file](../../engineering/tasks/deferred/issue-275-cli-compat-removal-v2.6.0.md). |
+| `@asap-protocol/mcp-auth` (npm, HTTP MCP servers) | [prd-interop.md](./prd-interop.md) — MCP-TS-001..003 | **P1** in v2.6.0 (was in the v2.5.0 backlog) |
+| Remove `asap.cli._compat` ([#275](https://github.com/asap-protocol/asap-protocol/issues/275)) and five other paths deprecated in v2.5.1 | [prd-interop.md](./prd-interop.md) (HK-001..HK-007) | The v2.6.0 source tree removes these paths. |
 | `@asap-protocol/openapi` (TSOA) | [prd-spec-profile.md](./prd-spec-profile.md) §3.5 | **Default defer** unless there is demand at Spec kickoff |
 | Fourth starter (workflow) | Optional | Lab II `examples/workflow_asap_connector/` is already public |
 | Registry API (PostgreSQL) | Trigger: 500 agents / IssueOps bottleneck | Deferred; not a silent prerequisite of any track |
@@ -145,10 +145,8 @@ Carried over from [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md) §2 "Parked / orp
 - **Telemetry runbook**: [docs/maintainers/telemetry.md](../../docs/maintainers/telemetry.md)
 - **Interop (v2.6.0)**: [prd-interop.md](./prd-interop.md)
 - **Spec profile (v2.7.0)**: [prd-spec-profile.md](./prd-spec-profile.md)
-- **Economy (product track)**: [prd-v3.0-economy.md](./prd-v3.0-economy.md)
 - **Closed v2.5.x train**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md)
 - **PRD index**: [README.md](./README.md)
-- **Tasks**: [engineering/tasks/README.md](../../engineering/tasks/README.md)
 - **Architecture decisions**: [product/decision-records/](../decision-records/README.md)
 
 ---

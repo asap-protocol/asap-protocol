@@ -22,6 +22,7 @@ from asap.auth.identity import HostIdentity
 from asap.models.base import ASAPBaseModel
 from asap.observability import get_logger
 from asap.transport.agent_routes import (
+    _approval_webauthn_response,
     apply_capability_specs_to_registry,
     background_a2h_resolve,
     parse_capability_registration_body,
@@ -126,6 +127,15 @@ async def _handle_request_capability(
     host_id = host.host_id
     agent_id = agent.agent_id
 
+    # The body has no ``webauthn`` field, so a gated capability is refused here,
+    # before the auto-grants below change anything.
+    need_names = [str(s.get("name", "")) for s in needs_specs if isinstance(s.get("name"), str)]
+    webauthn_err = await _approval_webauthn_response(
+        request, {}, need_names, host_id, agent_controls_browser=False
+    )
+    if webauthn_err is not None:
+        return webauthn_err
+
     grant_payloads: list[dict[str, Any]] = apply_capability_specs_to_registry(
         registry,
         agent_id,
@@ -155,7 +165,6 @@ async def _handle_request_capability(
             content={"detail": "approval store not configured"},
         )
 
-    need_names = [str(s.get("name", "")) for s in needs_specs if isinstance(s.get("name"), str)]
     host_supports_ciba = bool(getattr(request.app.state, "identity_host_supports_ciba", True))
     method = select_approval_method(host, agent, host_supports_ciba=host_supports_ciba)
     if method == "ciba":

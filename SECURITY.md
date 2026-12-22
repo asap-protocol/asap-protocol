@@ -71,11 +71,7 @@ Thank you for helping keep the ASAP Protocol secure!
 
 ## Security Update Policy
 
-We use [Dependabot](https://docs.github.com/en/code-security/dependabot) to automatically monitor dependencies for security vulnerabilities and create pull requests with fixes.
-
-### Automatic Security Updates
-
-Dependabot automatically creates pull requests for security updates when vulnerabilities are detected in our dependencies. These updates are independent of our monthly version update schedule and are created immediately upon detection.
+Dependabot reports vulnerable dependencies on the default branch, `main`. Maintainers review the alerts and open fixes. Automatic security pull requests are disabled.
 
 ### Response Times by Severity
 
@@ -97,7 +93,7 @@ We aim to review and merge security updates according to the following target ti
 ### Monitoring
 
 We continuously monitor dependencies using:
-- **Dependabot**: Automated security updates and alerts
+- [Dependabot alerts](https://github.com/asap-protocol/asap-protocol/security/dependabot) report vulnerable dependencies on the default branch.
 - **pip-audit**: Integrated into CI pipeline for vulnerability scanning (Python)
 - **npm audit**: `security (web)` for `apps/web/`. Protect main requires that check. A real advisory fails it and blocks merge to `main`.
 - **GitHub Security Advisories**: Public database of known vulnerabilities
@@ -120,7 +116,7 @@ npx --no-install audit-ci --config audit-ci.jsonc  # lockfile binary (audit-ci 7
 
 ```json
 "overrides": {
-  "sharp": "^0.35.5",
+  "sharp": "$sharp",
   "source-map-js": "^1.2.2",
   "fast-uri": "^3.1.9",
   "nanoid": "^3.3.18",
@@ -135,7 +131,9 @@ npx --no-install audit-ci --config audit-ci.jsonc  # lockfile binary (audit-ci 7
 }
 ```
 
-The `sharp` override forces Next's nested `sharp` up to `>=0.35.4` (GHSA-rgj7-g3m4-5g8c / libheif). Keep the direct `sharp` dependency aligned. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.6**, the first 8.1 release that clears **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch that advisory at 8.2.4 and 8.3.3; this repo stays on the 8.1 patch the lock already resolved.
+The `$sharp` override uses the direct dependency range for Next's nested copy. The direct range starts above 0.35.4, the fix for GHSA-rgj7-g3m4-5g8c in libheif. **16.4.3** is the October 2026 security line (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr; first patched in 16.4.1). Do not stay on 16.3.x. Nested `"next": { "postcss": "..." }` is unnecessary on 16.4.3 (Next already declares PostCSS 8.5.23+). The `fflate` override addresses **CVE-2026-45820**; `baseline-browser-mapping` addresses **CVE-2026-45819**. The `vite` override pins **8.1.7**, the first 8.1 release that clears **GHSA-p4f5-76q4-ffq7** (vulnerable range `>=8.0.0 <8.1.7`). That pin also stays above **GHSA-587h-7wmj-h5pm** (vulnerable range `>=8.0.0 <=8.1.5`). Vite is a Vitest devDependency. Later minors patch GHSA-p4f5-76q4-ffq7 at 8.2.5 and 8.3.7; this repo stays on the 8.1 patch line.
+
+**GHSA-rfgr-cjwv-66j6 (semver)**: production `npm audit --omit=dev` fails on `semver` 7.8.5 (range `>=7.0.0 <7.8.6`). The production copy is nested under `sharp`, whose range `^7.8.5` still allows the vulnerable release. The lock resolves 7.8.6. Dev copies of `semver` 6.x resolve 6.3.2.
 
 **GHSA-mrhx-c7xc-m3w5 (zod)**: `security (web)` fails on `zod` before 4.6.6. Production `zod` is `^4.6.7`. The shadcn CLI at 3.8.5 nested Zod 3.25.76, and `audit-ci` flags that copy on the full graph. `shadcn` 4.22.1 depends on Zod 4 and hoists the patched package. Do not force Zod 4 onto shadcn 3: that CLI calls `ZodObject.deepPartial`, which Zod 4 removed.
 
@@ -155,7 +153,7 @@ CI audits the locked environment with all Python extras installed. The CrewAI ex
 
 The LlamaIndex extra sets minimum versions for Banks, NLTK, and TinyTag in the wheel metadata. To run the same audit locally, use these commands.
 
-`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln CVE-2026-4539 --ignore-vuln CVE-2026-4963 --ignore-vuln CVE-2026-2654 --ignore-vuln PYSEC-2024-271 --ignore-vuln PYSEC-2026-89 --ignore-vuln PYSEC-2025-183` (matches CI).
+`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (matches CI).
 
 Security floors live in `tool.uv.override-dependencies` (with per-CVE comments in `pyproject.toml`) so lock refreshes cannot regress them; recent additions: `mkdocs-material>=9.7.7` (PYSEC-2026-3864 / CVE-2026-73295), `pymdown-extensions>=11.0.1` (CVE-2026-61632), `pyasn1>=0.6.5` (CVE-2026-119194 / CVE-2026-119195 / CVE-2026-119196 / CVE-2026-119197), `aiohttp>=3.14.4,<4` (CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5), `certifi>=2026.10.19` (PYSEC-2026-4320), `pillow>=13.0.0` (Pillow 12.3.0 advisories fixed in 13.0.0), `mcp>=1.30.0,<2` (CVE-2026-59951), `opentelemetry-api>=1.45.2` (CVE-2026-126360 / CVE-2026-114603), `h2>=4.4.1` (PYSEC-2026-3628), and `brotli>=1.2.1` (PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35).
 
@@ -165,7 +163,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35 (brotli)**: Resolved by raising the pin to `brotli>=1.2.1` (direct dependency, `[dev]` extra, and override; prior lock 1.2.0). 1.2.0 is vulnerable to an out-of-bounds write in the decoder. Do not add a `pip-audit` ignore for these advisories.
 
-**CVE-2026-4539 (Pygments)**: CI uses `--ignore-vuln CVE-2026-4539` until a patched `pygments` release on PyPI resolves the advisory (`tool.uv.override-dependencies` prefers `pygments>=2.20.0` when resolvable).
+**CVE-2026-4539 (Pygments)**: Resolved via override (`pygments>=2.20.0`; lock 2.20.0). 2.20.0 is the first release that fixes the AdlLexer ReDoS. Do not add a `pip-audit` ignore for this advisory.
 
 **PYSEC-2026-161 (starlette, FastAPI stack)**: Resolved by requiring `fastapi>=0.136.1`, which pulls `starlette>=1.0.1` (Host header path validation). **CVE-2026-54282 / CVE-2026-54283** require `starlette>=1.3.1` via `tool.uv.override-dependencies`. Do not add a `pip-audit` ignore for these advisories.
 
@@ -179,7 +177,9 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-114605 (dnspython)**: Resolved via override (`dnspython>=2.9.0`; lock 2.9.2). Transitive, for example through email-validator.
 
-**CVE-2026-112910 / CVE-2026-112909 (filelock)**: Resolved via override (`filelock>=4.2.1`; lock 4.2.10). Transitive, for example through huggingface-hub and cachecontrol. 4.2.10 is a major bump from 3.20.3. No module under `src/`, `tests/`, `examples/`, or `scripts/` imports `FileLock`. The floor is override-only.
+**CVE-2026-112910 / CVE-2026-112909 (filelock)**: The prior override floor was `filelock>=4.2.1` (lock 4.2.10). Transitive, for example through huggingface-hub and cachecontrol. 4.2.10 is a major bump from 3.20.3. No module under `src/`, `tests/`, `examples/`, or `scripts/` imports `FileLock`. The floor is override-only.
+
+**GHSA-v72p-9mx4-gh3c and related December 2026 filelock advisories**: Resolved via override (`filelock>=4.3.0`). pip-audit reports GHSA-386w-3w6q-9c53 as fixed in 4.2.12; 4.3.0 is the first release that clears the rest of that batch.
 
 **CVE-2026-114613 (msgpack)**: Resolved via override (`msgpack>=1.2.3`; lock 1.2.4). The prior floor `>=1.2.1` covered GHSA-6v7p-g79w-8964. Transitive, for example through locust and cache stacks.
 
@@ -195,17 +195,19 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-46678 / PYSEC-2026-3692 / PYSEC-2026-3693 (pydantic-ai, optional `[pydanticai]` extra)**: Resolved via `[pydanticai]` extra floor `pydantic-ai>=1.106.0,<2` (prior floor `>=1.99.0`; 1.102.0 in lock as of 2026-06).
 
-**CVE-2026-4963 / CVE-2026-2654 (smolagents, optional `[smolagents]` extra)**: OSV reports these against current PyPI releases with **no `fix_versions`/`fixed` range** yet. CI ignores them until Hugging Face publishes patched `smolagents` wheels; remove the flags when `pip-audit` is clean without them. The reference package does not import smolagents unless that extra is installed.
+**CVE-2026-4963 / CVE-2026-2654 (smolagents, optional `[smolagents]` extra)**: OSV last-affected versions are `1.25.0.dev0` and `1.24.0`. The lock is `smolagents` 1.25.0, which `pip-audit` does not report. Do not add a `pip-audit` ignore for these advisories. The reference package does not import smolagents unless that extra is installed.
+
+**PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406 (orjson, transitive via langsmith)**: OSV lists `last_affected` **3.13.0**, and **3.13.0** is the latest release on PyPI. CI ignores these until a patched wheel ships; remove the flags when `pip-audit` is clean without them.
 
 **CVE-2026-45409 (idna)**. The constraint `idna>=3.15` fixes a denial of service in `idna.encode()` and lets HTTP clients require a newer version.
 
 **CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=10.21.3`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
 
-**PYSEC-2026-89 (markdown, mkdocs stack)**: CI uses `--ignore-vuln PYSEC-2026-89` while OSV still lists **3.10.2** (latest on PyPI as of 2026-05) with no fixed release; override pins `markdown>=3.10.2`. Remove the flag when `pip-audit` passes without it.
+**PYSEC-2026-89 (markdown, mkdocs stack)**: Resolved in **3.8.1**. The lock is `markdown` 3.10.2, and the override pins `markdown>=3.10.2`. Do not add a `pip-audit` ignore for this advisory.
 
 **PYSEC-2026-3864 / CVE-2026-73295 (mkdocs-material)**: Resolved via `[docs]` extra floor and override (`mkdocs-material>=9.7.7`) — DOM XSS in the optional `search.suggest` feature (`mkdocs.yml` enables it). Bumping the wheel does **not** patch GitHub Pages until the docs site is rebuilt and published (the `Docs` workflow on `main`).
 
-**PYSEC-2025-183 (pyjwt, transitive via `[mcp]`)**: CI uses `--ignore-vuln PYSEC-2025-183` — advisory is **disputed by the supplier** (minimum key length is application-defined); override already pins `pyjwt>=2.12.0,<3` for CVE-2026-32597.
+**PYSEC-2025-183 (pyjwt, transitive via `[mcp]`)**: Last affected version is **2.10.1**. The lock is `pyjwt` 2.15.1, and the override pins `pyjwt>=2.14.0,<3`. The advisory remains disputed by the supplier (minimum key length is application-defined). Do not add a `pip-audit` ignore for this advisory.
 
 **CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5 (aiohttp)**: Resolved via override (`aiohttp>=3.14.4,<4`; lock 3.14.5). The prior floor `>=3.14.3` covered PYSEC-2026-3545/3546/3547. aiohttp 3.14.5 pulls `yarl>=1.23`; the lock is `yarl` 1.25.1.
 
@@ -213,7 +215,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-52869 / CVE-2026-52870 / CVE-2026-59950 / CVE-2026-59951 (mcp, optional `[mcp]` extra)**: Resolved by `mcp>=1.30.0,<2` (extra and override; lock 1.30.0). **CVE-2026-59951** is also fixed in `mcp>=2.2.0`, but 2.x replaces `mcp.server.fastmcp` with a migration shim and depends on `httpx2`. `asap-mcp-server` imports `FastMCP` from `mcp.server.fastmcp`, which 1.30.0 still provides. Do not drop the `<2` cap to clear this advisory.
 
-**PYSEC-2024-271 (flask-cors, transitive via `locust` in dev/benchmarks)**: CI uses `--ignore-vuln PYSEC-2024-271` — log-injection when debug logging is enabled; **6.0.2 is latest on PyPI** with no fixed release listed. Not on the runtime agent-server path.
+**PYSEC-2024-271 (flask-cors, transitive via `locust` in dev/benchmarks)**: Resolved in **4.0.1**. The lock is `flask-cors` 6.0.2. Not on the runtime agent-server path. Do not add a `pip-audit` ignore for this advisory.
 
 **pip**: `tool.uv.override-dependencies` requires `pip>=26.2` so **PYSEC-2026-3721** (and earlier **CVE-2026-3219** / **PYSEC-2026-196**) no longer require a `pip-audit` ignore.
 
@@ -221,7 +223,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **GHSA-7xgj-8392-5q4r (fastmcp)**: Resolved via override (`fastmcp>=3.4.10,<4`). `pydantic-ai` pulls FastMCP through the `fastmcp` extra on `pydantic-ai-slim`. 3.4.10 backports authorization of transformed components. Stay on 3.x; 4.x is a separate line. Do not add a `pip-audit` ignore for this advisory.
 
-If you install `[crewai]` or `[llamaindex]`, run `pip-audit` separately on that environment and expect possible advisories until upstream publishes patched releases. Integration tests for those extras still run in CI with the full dependency tree.
+CI audits `[crewai]` and `[llamaindex]` with the rest of `--all-extras`. As of 2026-12-21, `pip-audit` reports no findings from those graphs beyond the ignored `orjson` advisories.
 
 **Optional `[telemetry]` extra**: Weekly PyPI stats use `pypistats`, declared under `[telemetry]` in `pyproject.toml` so default installs avoid that dependency graph. The composite `.github/actions/setup-python` step runs `uv sync --frozen --all-extras --dev`, which installs `[telemetry]` for workflows that use it (including the weekly telemetry job). When auditing **without** `--all-extras`, refresh an environment that includes telemetry before judging related CVEs:
 
@@ -229,11 +231,11 @@ If you install `[crewai]` or `[llamaindex]`, run `pip-audit` separately on that 
 
 ### Version Update Schedule
 
-- **Security Updates**: Automatic and immediate (no schedule)
-- **Version Updates**: Monthly checks for non-security updates. This project relies on [Dependabot](.github/dependabot.yml) to monitor and bump dependency versions.
+- Maintainers triage security alerts as they arrive.
+- Monthly version PRs target `development`. The site uses one group for minor and patch updates across production and development dependencies. GitHub reads the [Dependabot configuration](.github/dependabot.yml) from `main`.
 - **Releases**: Merged dependency floors ship in at most one maintenance patch per month. An advisory exploitable through ASAP's shipped code paths ships now, through the hotfix path. See the [release and versioning policy](docs/maintainers/release-policy.md).
 
-For more information on reviewing Dependabot PRs, see [CONTRIBUTING.md](../CONTRIBUTING.md#reviewing-dependabot-prs).
+For more information on reviewing Dependabot PRs, see [CONTRIBUTING.md](CONTRIBUTING.md#reviewing-dependabot-prs).
 
 ## Dependency policy
 

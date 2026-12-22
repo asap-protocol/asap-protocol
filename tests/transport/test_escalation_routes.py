@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from asap.auth.agent_jwt import JwtVerifyResult, create_agent_jwt
 from asap.auth.capabilities import CapabilityDefinition
 from asap.auth.identity import AgentStore, HostStore, jwk_thumbprint_sha256
+from asap.auth.self_auth import FreshSessionConfig
 from tests.crypto.jwk_helpers import ed25519_public_jwk
 from tests.transport.test_capability_routes import (
     _HOST_JWT_AUDIENCE,
@@ -574,3 +575,68 @@ class TestEscalationRoutesErrorsAndBranches:
         )
         assert r.status_code == 401
         assert r.json()["detail"] == "Invalid agent token"
+
+
+@pytest.mark.filterwarnings("ignore:EdDSA is deprecated:UserWarning")
+class TestEscalationWebAuthnGate:
+    """``require_webauthn_for`` applies to escalation, not only to registration."""
+
+    @pytest.mark.parametrize(
+        ("host_defaults", "status_code", "detail", "granted"),
+        [
+            pytest.param(
+                ["file:write"],
+                400,
+                "webauthn object required for high-risk capabilities",
+                [],
+                id="needs-approval",
+            ),
+            pytest.param(
+                ["file:write", "admin:config"],
+                200,
+                None,
+                ["file:write", "admin:config"],
+                id="host-default",
+            ),
+        ],
+    )
+    async def test_gated_capability_without_proof(
+        self,
+        sample_manifest: Manifest,
+        isolated_rate_limiter: ASAPRateLimiter | None,
+        host_defaults: list[str],
+        status_code: int,
+        detail: str | None,
+        granted: list[str],
+    ) -> None:
+        """Refused before any grant changes; a host default needs no approval, so no proof."""
+        caps = [
+            CapabilityDefinition(name="file:write", description="w"),
+            CapabilityDefinition(name="admin:config", description="a"),
+        ]
+        app, agent_store, host_store, registry = _setup(
+            sample_manifest, isolated_rate_limiter, capabilities=caps
+        )
+        app.state.identity_fresh_session_config = FreshSessionConfig(
+            require_webauthn_for=["admin:config"]
+        )
+        host_sk = Ed25519PrivateKey.generate()
+        agent_sk = Ed25519PrivateKey.generate()
+        client = TestClient(app)
+        aid = await _register_and_activate(client, app, agent_store, host_sk, agent_sk)
+        await _activate_host_with_defaults(
+            host_store, agent_store, aid, default_capabilities=host_defaults
+        )
+        # The approved registration stays in the store; drop it to see a new approval.
+        await app.state.identity_approval_store.remove(aid)
+
+        r = client.post(
+            "/asap/agent/request-capability",
+            headers={"Authorization": f"Bearer {_agent_token(agent_sk, host_sk, aid)}"},
+            json={"capabilities": [{"name": "file:write"}, {"name": "admin:config"}]},
+        )
+
+        assert r.status_code == status_code
+        assert r.json().get("detail") == detail
+        assert [g.capability for g in registry.get_grants(aid)] == granted
+        assert await app.state.identity_approval_store.get(aid) is None

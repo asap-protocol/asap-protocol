@@ -6,4 +6,4 @@
 > - **Interop** (A2A Agent Card bridge, external tokens, `@asap-protocol/mcp-auth` HTTP) → [prd-interop.md](./prd-interop.md) — target **v2.6.0**
 > - **Train index** → [prd-roadmap.md](./prd-roadmap.md)
 >
-> The old filename is kept so historical links in `CHANGELOG.md` and `engineering/tasks/v2.5.*` keep working. Library tag **v2.5.5** (2026-09-11) was a security patch and never shipped this scope.
+> The old filename is kept so historical links in `CHANGELOG.md` keep working. Library tag **v2.5.5** (2026-09-11) was a security patch and never shipped this scope.

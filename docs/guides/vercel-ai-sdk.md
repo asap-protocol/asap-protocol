@@ -182,5 +182,5 @@ Returns a JSON array of matching `RegistryEntry` objects.
 | Variable         | Description                          | Default                    |
 |------------------|--------------------------------------|----------------------------|
 | ASAP_BACKEND_URL | Python backend URL (frontend)        | http://localhost:8000      |
-| ASAP_REGISTRY_URL| Lite Registry URL (backend)           | Official GitHub Pages URL  |
+| ASAP_REGISTRY_URL| Lite Registry URL (backend)           | Official registry.json URL |
 | ASAP_AUTH_TOKEN  | Bearer token for agent endpoints     | -                         |
