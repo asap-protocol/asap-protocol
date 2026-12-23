@@ -1,11 +1,11 @@
 # ShellClaw registry example (structured hardware, v2.4)
 
-Reference for edge-AI capability advertising. **Do not** add this entry to the live [`registry.json`](../../registry.json) until ShellClaw opens a registration PR.
+Reference for edge-AI capability advertising. **Do not** add this entry to the live [`registry.json`](https://github.com/asap-protocol/asap-protocol/blob/main/registry.json) until ShellClaw opens a registration PR.
 
 Canonical values match these fixtures:
 
-- Registry fixture: [`tests/fixtures/registry/shellclaw-v1.0-entry.json`](../../tests/fixtures/registry/shellclaw-v1.0-entry.json)
-- Manifest fixtures: [`tests/fixtures/manifests/shellclaw-jetson-v1.0.json`](../../tests/fixtures/manifests/shellclaw-jetson-v1.0.json), [`shellclaw-rpi-v1.1.json`](../../tests/fixtures/manifests/shellclaw-rpi-v1.1.json)
+- Registry fixture: [`tests/fixtures/registry/shellclaw-v1.0-entry.json`](https://github.com/asap-protocol/asap-protocol/blob/main/tests/fixtures/registry/shellclaw-v1.0-entry.json)
+- Manifest fixtures: [`tests/fixtures/manifests/shellclaw-jetson-v1.0.json`](https://github.com/asap-protocol/asap-protocol/blob/main/tests/fixtures/manifests/shellclaw-jetson-v1.0.json), [`shellclaw-rpi-v1.1.json`](https://github.com/asap-protocol/asap-protocol/blob/main/tests/fixtures/manifests/shellclaw-rpi-v1.1.json)
 
 ## Jetson v1.0 — derived registry fields
 
@@ -39,7 +39,7 @@ Canonical values match these fixtures:
 
 ## Manifest `capabilities` (Jetson v1.0)
 
-See [`schemas/examples/shellclaw-jetson-capabilities.json`](../../schemas/examples/shellclaw-jetson-capabilities.json) for the capabilities-only snippet, or the full manifest fixture under `tests/fixtures/manifests/`.
+See [`schemas/examples/shellclaw-jetson-capabilities.json`](https://github.com/asap-protocol/asap-protocol/blob/main/schemas/examples/shellclaw-jetson-capabilities.json) for the capabilities-only snippet, or the full manifest fixture under `tests/fixtures/manifests/`.
 
 ## RPi v1.1 (docs-only)
 

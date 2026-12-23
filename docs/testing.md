@@ -17,7 +17,7 @@ uv run pytest tests/transport/integration/test_rate_limiting.py -v
 uv run pytest tests/transport/integration/test_rate_limiting.py::TestRateLimiting::test_requests_within_limit_succeed -v
 ```
 
-Fast loop, local floor, and the CI argv: [Canonical commands](../.cursor/README.md#canonical-commands).
+Fast loop, local floor, and the CI argv: [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands).
 
 > **Coverage and xdist:** Do not put `--cov` in pytest `addopts`; a partial run would be judged against the project-wide 85% floor. `serial_mcp` stays out of `-n auto`.
 
@@ -203,7 +203,7 @@ The ASAP Protocol test suite uses a **three-pronged approach** to ensure complet
 
 We use `pytest-xdist` to run tests in separate processes, providing complete isolation at the process level. This is the primary mechanism for preventing interference.
 
-**Usage**: use the fast loop in [Canonical commands](../.cursor/README.md#canonical-commands). Pass `-n 4` instead of `-n auto` when you want a fixed worker count. Keep `-m "not serial_mcp"` on any xdist run.
+**Usage**: use the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands). Pass `-n 4` instead of `-n auto` when you want a fixed worker count. Keep `-m "not serial_mcp"` on any xdist run.
 
 **Benefits**:
 - Complete process-level isolation
@@ -687,7 +687,7 @@ Fixtures ensure test isolation by:
 
 ### Parallel Execution
 
-Run tests in parallel with pytest-xdist via the [canonical commands](../.cursor/README.md#canonical-commands).
+Run tests in parallel with pytest-xdist via the [canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands).
 
 Do **not** add `--cov` to pytest `addopts`. A partial file run would fail the project-wide floor (see [CI Integration](#ci-integration)).
 
@@ -848,14 +848,14 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 
 **Solution**:
 1. Ensure tests use isolated fixtures (`isolated_limiter_factory`, `replace_global_limiter`)
-2. Run with pytest-xdist for process isolation, using the fast loop in [Canonical commands](../.cursor/README.md#canonical-commands)
+2. Run with pytest-xdist for process isolation, using the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands)
 3. Check that rate limiting tests are in `test_rate_limiting.py`
 4. Verify non-rate-limiting tests inherit from `NoRateLimitTestBase`
 
 ### Slow Test Execution
 
 **Solution**:
-1. Use the fast loop in [Canonical commands](../.cursor/README.md#canonical-commands)
+1. Use the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands)
 2. Run only relevant tests during development
 3. Use `pytest --lf` to run only failed tests from last run
 4. Use `pytest --ff` to run failed tests first, then others
@@ -864,6 +864,6 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 
 CI (`.github/workflows/ci.yml`) collects coverage in the test job. The parallel run excludes `serial_mcp`; a second in-process run appends that marker with `--cov-append`. The coverage job enforces the floor with `uv run coverage report --fail-under=85` and uploads the report.
 
-The argv is the CI block in [Canonical commands](../.cursor/README.md#canonical-commands). Local pre-push is the local floor in that same section.
+The argv is the CI block in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands). Local pre-push is the local floor in that same section.
 
 See `.github/workflows/ci.yml` for linting, formatting, type checking, and security steps.

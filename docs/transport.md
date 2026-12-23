@@ -102,7 +102,7 @@ Content-Type: application/json
 
 > **Note**: JSON-RPC errors always return HTTP 200. The error is in the response body.
 
-### GET `/.well-known/asap/manifest.json` - Discovery Endpoint
+### GET `/.well-known/asap/manifest.json` (discovery endpoint)
 
 Returns the agent's manifest describing its capabilities and endpoints.
 
@@ -392,7 +392,7 @@ app = create_app(manifest, registry)
 | `metering_storage` / `sla_storage` / `audit_store` | `None` | Mount the matching operator REST router when set |
 | `rate_limit` | env / built-in | Burst + sustained limits; pair with `ASAP_RATE_LIMIT_BACKEND` |
 
-Full operator and Redis wiring: [migration v2.5.2](migration.md#upgrading-from-v251)
+Full operator and Redis wiring: [migration v2.5.2](migration.md#upgrading-from-v251-to-v252)
 and [Security](security.md).
 
 ### Creating a Client
@@ -638,7 +638,7 @@ async def send_with_retry(envelope):
 
 ### Hardware and inference capabilities (v2.4+)
 
-Optional structured advertising for edge-AI and physical agents. Source of truth: [`schemas/entities/manifest.schema.json`](../schemas/entities/manifest.schema.json) (`HardwareCapability`, `InferenceCapability`, `LocalModelInfo`). Example: [`schemas/examples/shellclaw-jetson-capabilities.json`](../schemas/examples/shellclaw-jetson-capabilities.json).
+Optional structured advertising for edge-AI and physical agents. Source of truth: [`schemas/entities/manifest.schema.json`](https://github.com/asap-protocol/asap-protocol/blob/main/schemas/entities/manifest.schema.json) (`HardwareCapability`, `InferenceCapability`, `LocalModelInfo`). Example: [`schemas/examples/shellclaw-jetson-capabilities.json`](https://github.com/asap-protocol/asap-protocol/blob/main/schemas/examples/shellclaw-jetson-capabilities.json).
 
 When an agent registers in the Lite Registry, `hardware_class`, `inference_modes`, and `hardware_io` on `RegistryEntry` are **derived** from the signed manifest (IssueOps and [auto-registration](registry/auto-registration.md)); registrants should not duplicate these in the GitHub issue body.
 
@@ -753,4 +753,4 @@ curl -I http://localhost:8000/.well-known/asap/manifest.json
 - [Audit log](audit.md) - Hash-chained audit store and `/audit` export
 - [Observability](observability.md) - Logging and tracing
 - [API Reference](api-reference.md) - Complete API documentation
-- [Migration](migration.md#upgrading-from-v251) - v2.5.2 transport hardening
+- [Migration](migration.md#upgrading-from-v251-to-v252) - v2.5.2 transport hardening

@@ -346,7 +346,7 @@ Set `manifest_url` to the published document, for example `https://my-host.examp
 ### Registry cross-links
 
 - [Lite Registry auto-registration](../registry/auto-registration.md) — `POST /registry/agents` with `manifest_url`; compliance harness validates the signed manifest before listing.
-- [Transport — manifest discovery](../transport.md#get-well-knownasapmanifestjson---discovery-endpoint) — canonical `/.well-known/asap/manifest.json` shape and `Skill` fields.
+- [Transport — manifest discovery](../transport.md#get-well-knownasapmanifestjson-discovery-endpoint) — canonical `/.well-known/asap/manifest.json` shape and `Skill` fields.
 - [Registry verification review](../guides/registry-verification-review.md) — separate path for the **Verified** badge (not auto-merge).
 
 Listing `capabilities.mcp_tools` in the manifest helps clients discover which skills are exposed via native MCP versus pure A2A `task.request` handlers.
@@ -755,7 +755,7 @@ pnpm --filter example-mcp-auth-http test
 ## Related documentation
 
 - [Interoperability: A2A, MCP, and ASAP](../guides/interoperability.md) — the HTTP MCP flow next to the A2A flow, and where each path puts the four `asap:*` codes
-- [MCP Auth Bridge starter](../../examples/starters/mcp-auth-bridge/) — thin smoke wrapper (`examples/starters/mcp-auth-bridge/`)
+- [MCP Auth Bridge starter](https://github.com/asap-protocol/asap-protocol/tree/main/examples/starters/mcp-auth-bridge) — thin smoke wrapper (`examples/starters/mcp-auth-bridge/`)
 - [MCP integration](../mcp-integration.md) — Mode A vs Mode B, migration notes
 - [NeMo Agent Toolkit](../integrations/nemo-agent-toolkit.md) — experimental Path A demo using `protect_server`
 - [Automation connector security](../guides/automation-connector-security.md) — secrets, TLS, grants; Mode A vs Mode B for connectors

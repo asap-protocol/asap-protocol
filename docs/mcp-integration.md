@@ -22,7 +22,7 @@ ASAP supports two complementary ways to combine MCP with agent communication. Pi
 | **Wire** | MCP JSON-RPC over stdio (`MCPServer` / `MCPClient`) | ASAP `Envelope` with `payload_type` `mcp_tool_call` / `mcp_tool_result` |
 | **Typical use** | IDE hosts (Claude Desktop, Cursor) launch your server as a subprocess | A2A agents invoke MCP tools on a remote peer via HTTP/WebSocket |
 | **Auth (v2.5.0)** | Opt-in via [`asap.mcp.auth.protect_server`](adapters/mcp-auth-bridge.md) — Agent JWT + capability grants on each `tools/call` | Existing ASAP transport auth (Host/Agent JWT, capability grants on the HTTP server) |
-| **Reference** | [`examples/mcp_auth_bridge/`](../examples/mcp_auth_bridge/) | [`src/asap/examples/mcp_integration.py`](../src/asap/examples/mcp_integration.py) (`McpToolCall` / `mcp_tool_call`) |
+| **Reference** | [`examples/mcp_auth_bridge/`](https://github.com/asap-protocol/asap-protocol/tree/main/examples/mcp_auth_bridge) | [`src/asap/examples/mcp_integration.py`](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/mcp_integration.py) (`McpToolCall` / `mcp_tool_call`) |
 
 ### Mode A: native stdio MCP + Auth Bridge
 
@@ -137,7 +137,7 @@ The demo uses `MCPClient` to start `asap.mcp.server_runner` as a subprocess, per
 
 ## Protocol version
 
-This implementation follows **MCP 2025-11-25**. For a short reference of the types and messages used, see [mcp-specs.md](../engineering/references/mcp-specs.md) in the repo.
+This implementation follows **MCP 2025-11-25**. For a short reference of the types and messages used, see [mcp-specs.md](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/references/mcp-specs.md) in the repo.
 
 ## Related
 
