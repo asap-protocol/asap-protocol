@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`ResolvedAgent.run()` URL** — `run()` now posts to the `endpoints.http` URL of the registry entry. Before, it added `/asap` to a URL that already ends in `/asap`, so the request went to `/asap/asap` and got 404. When an entry has no `manifest` URL, `MarketClient.resolve()` now looks for the manifest at the agent root, not under `/asap`. An `endpoints.http` value without `/asap` works as before.
+
 ### Changed
 
 - **Dependencies** — The `docutils` override is `>=0.23.1` (CVE-2026-144963, CVE-2026-144966). The package reaches the lock through the optional `[pydanticai]` extra. CI ignores the unfixed `pillow` advisory GHSA-rr9w-vmjp-9cg9 until a patched release ships.

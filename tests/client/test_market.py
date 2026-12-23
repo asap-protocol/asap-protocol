@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Any
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -14,6 +15,7 @@ from asap.discovery.registry import LiteRegistry, RegistryEntry
 from asap.errors import AgentRevokedException, SignatureVerificationError
 from asap.models.entities import Capability, Endpoint, Manifest, Skill
 from asap.models.payloads import TaskResponse
+from asap.transport.client import ASAPClient, ASAPConnectionError
 
 # Minimal RegistryEntry and LiteRegistry for resolve tests.
 TEST_URN = "urn:asap:agent:test-agent"
@@ -518,8 +520,30 @@ def test_manifest_url_from_entry_requires_manifest_or_http_endpoint() -> None:
         _manifest_url_from_entry(bad_entry)
 
 
+@pytest.mark.asyncio
+async def test_run_posts_to_the_http_endpoint_of_the_registry_entry() -> None:
+    """``endpoints.http`` already ends in ``/asap``; the client must not add it again."""
+    posted_urls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        posted_urls.append(str(request.url))
+        return httpx.Response(404)
+
+    def client_with_mock_transport(base_url: str, **kwargs: Any) -> ASAPClient:
+        return ASAPClient(base_url, transport=httpx.MockTransport(handle), **kwargs)
+
+    agent = ResolvedAgent(manifest=_manifest(), entry=_registry_entry(), client=MarketClient())
+    with (
+        patch("asap.client.market.ASAPClient", side_effect=client_with_mock_transport),
+        pytest.raises(ASAPConnectionError),
+    ):
+        await agent.run({"conversation_id": "c", "skill_id": "echo", "input": {}})
+
+    assert posted_urls == [TEST_HTTP]
+
+
 def test_manifest_url_from_entry_derives_from_http_when_manifest_missing() -> None:
-    """When only ``http`` is set, the well-known manifest path is appended."""
+    """When only ``http`` is set, the well-known path replaces the ``/asap`` suffix."""
     from asap.client.market import _manifest_url_from_entry
     from asap.discovery.wellknown import WELLKNOWN_MANIFEST_PATH
 
@@ -532,7 +556,7 @@ def test_manifest_url_from_entry_derives_from_http_when_manifest_missing() -> No
         asap_version="0.1",
     )
     assert _manifest_url_from_entry(http_only) == (
-        "https://agent.example.com/asap" + WELLKNOWN_MANIFEST_PATH
+        "https://agent.example.com" + WELLKNOWN_MANIFEST_PATH
     )
 
 
