@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from asap.discovery.registry import (
     LiteRegistry,
     RegistryEntry,
+    agent_base_url,
     derive_registry_hardware_fields,
     discover_from_registry,
     find_by_hardware_class,
@@ -839,6 +840,22 @@ class TestFindById:
         """find_by_id returns None when no agent has that id."""
         reg = LiteRegistry.model_validate_json(VALID_REGISTRY_JSON)
         assert find_by_id(reg, "urn:asap:agent:nonexistent") is None
+
+
+@pytest.mark.parametrize(
+    ("asap_endpoint", "expected"),
+    [
+        ("https://agent.example/asap", "https://agent.example"),
+        ("https://agent.example/v1/asap/", "https://agent.example/v1"),
+        ("https://agent.example/v1", "https://agent.example/v1"),
+        ("http://asap", "http://asap"),
+        ("http://asap:8000/asap", "http://asap:8000"),
+    ],
+)
+def test_agent_base_url_removes_only_the_asap_path_segment(
+    asap_endpoint: str, expected: str
+) -> None:
+    assert agent_base_url(asap_endpoint) == expected
 
 
 class TestGenerateRegistryEntry:
