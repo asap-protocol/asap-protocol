@@ -597,7 +597,7 @@ v0.5.0 is a **security-hardened release** with zero breaking changes. All existi
 - See [Security Guide](security.md) for authentication setup
 - See [Transport Guide](transport.md) for retry configuration
 - Run compatibility tests: `tests/compatibility/test_v0_1_0_compatibility.py`
-- Guide for migrating from A2A, MCP, or older ASAP versions. See [CHANGELOG](../CHANGELOG.md) for version history.
+- Guide for migrating from A2A, MCP, or older ASAP versions. See [CHANGELOG](https://github.com/asap-protocol/asap-protocol/blob/main/CHANGELOG.md) for version history.
 
 ### Upgrading from v2.1.x to v2.2.0
 
@@ -857,7 +857,7 @@ IdP are unchanged.
 
 ### Upgrading from v2.5.1 to v2.5.2
 
-**v2.5.2** is a security & correctness follow-up ([PRD](../product/prd/prd-v2.5.2-security-follow-up.md)).
+**v2.5.2** is a security & correctness follow-up ([PRD](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-v2.5.2-security-follow-up.md)).
 It may include small CLI surface trims and tighter ingress validation (e.g. rejecting
 unknown `config` / `metadata` keys) without changing the JSON-RPC envelope wire format.
 
@@ -1072,7 +1072,7 @@ See also [Troubleshooting Guide](troubleshooting.md) and
 turns adoption surfaces into a repeatable loop: homepage routing, thin starters,
 Build for agents guide, and maintainer telemetry ops. There are **no breaking
 changes** for envelope, JWT, or capability grant semantics relative to v2.5.3.
-Scope: [prd-v2.5.4-distribution-loop.md](../product/prd/prd-v2.5.4-distribution-loop.md).
+Scope: [prd-v2.5.4-distribution-loop.md](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-v2.5.4-distribution-loop.md).
 
 #### What lands in v2.5.4
 
@@ -1721,7 +1721,7 @@ code changes.
 - **Dependencies**: Raised `fastapi` floor to `>=0.136.1` (pulls
   `starlette>=1.0.1`, resolves **PYSEC-2026-161**); bumped transitive pins for
   `langchain-core`, `langsmith`, `python-multipart`, `urllib3`, `pip`, and
-  `smolagents`. See [SECURITY.md](../SECURITY.md).
+  `smolagents`. See [SECURITY.md](https://github.com/asap-protocol/asap-protocol/blob/main/SECURITY.md).
 
 #### Upgrade steps
 

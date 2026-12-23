@@ -67,4 +67,4 @@ Without `--verify-chain`, the CLI still prints rows (which may be internally inc
 
 - [CLI reference](cli.md) — `audit export` option table and exit codes.
 - [Security — Operator REST APIs](security.md#operator-rest-apis-v252) — protect `/audit` with OAuth2.
-- [CHANGELOG](../CHANGELOG.md) — release notes when audit or CLI behaviour changes.
+- [CHANGELOG](https://github.com/asap-protocol/asap-protocol/blob/main/CHANGELOG.md) — release notes when audit or CLI behaviour changes.
