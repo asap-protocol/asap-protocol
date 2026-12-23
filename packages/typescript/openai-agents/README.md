@@ -16,7 +16,7 @@ Maps ASAP **capabilities** to OpenAI Agents **`tool()`** definitions (using **`e
 
 | Package | Range |
 |---------|-------|
-| `@asap-protocol/client` | `^2.3.0` |
+| `@asap-protocol/client` | `^2.4.0` |
 | `@openai/agents` | `^0.11.0` (patch drift tolerated; CI pins **`0.11.4`** + **`latest`**) |
 | `zod` | `^4.1.8` (aligned with `@openai/agents`; Zod 3 is not supported) |
 
@@ -52,4 +52,4 @@ await run(agent, "Echo hello via ASAP.");
 
 ## Status
 
-Pre-release **`0.0.0`** workspace package until publish workflow promotes a semver tag.
+Version `2.4.1` is on npm.

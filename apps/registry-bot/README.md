@@ -1,10 +1,10 @@
 # Registry Bot
 
-Lightweight **FastAPI** service for **Lite Registry auto-registration** (`POST /registry/agents`). It is meant to run **next to** the main `asap-protocol` package: install the monorepo root as an editable dependency so future `asap.registry.auto_registration` code is importable without duplicating transport wiring.
+Lightweight **FastAPI** service for **Lite Registry auto-registration** (`POST /registry/agents`). It is meant to run **next to** the main `asap-protocol` package: install the monorepo root as an editable dependency so that `asap.registry.auto_registration` is importable without duplicating transport wiring.
 
 ## When the handler is missing
 
-Until `asap.registry.auto_registration` ships in `src/asap/`, `POST /registry/agents` returns **503** with a JSON body explaining that the module is not available. `GET /health` always returns **200** for load balancers.
+If the installed `asap-protocol` has no `asap.registry.auto_registration` module, `POST /registry/agents` returns **503** with a JSON body explaining that the module is not available. `GET /health` always returns **200** for load balancers.
 
 ## Environment variables
 

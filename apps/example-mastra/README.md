@@ -4,7 +4,7 @@ Minimal **Next.js 16 (App Router)** app that chats through a Mastra **`Agent`** 
 
 ## Prerequisites
 
-- **Node 20** (same major as CI) or newer — `package.json` still permits **≥ 18**, but this example is exercised on Node **20**.
+- **Node 20** (same major as CI) or newer.
 - **pnpm** at the monorepo root.
 - **`uv`** plus this repository’s Python deps (Compliance Harness CLI).
 - A reachable **ASAP gateway** exposing your capabilities (`POST /asap/agent/register`, tool execution endpoints, **HTTPS** recommended for real tokens).

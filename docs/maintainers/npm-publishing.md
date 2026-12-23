@@ -18,6 +18,7 @@ Maintainer guide for scoped package bootstrap, Trusted Publishing (OIDC), and re
   | `mcp-auth-v<version>`, for example `mcp-auth-v0.1.0` | `@asap-protocol/mcp-auth` |
 
   The Python tag `v<version>` runs `release.yml` (PyPI and Docker) and publishes no npm package; its `v*` pattern does not match the npm tags. The `v2.3.*` and `v2.4.*` triggers are retired: they set one version on every package. `mastra` and `openai-agents` have no tag in v2.6.0 because they are not republished. To add a package, add an entry to `PACKAGES_BY_TAG_PREFIX` in the script, add its tag pattern to the workflow, and register the Trusted Publisher for it.
+
 - **Order**: bump `package.json` in a commit, merge it, then tag that commit and push the tag. Publish `client-v2.5.0` before `mcp-auth-v0.1.0`, because `mcp-auth` has the peer dependency `@asap-protocol/client` `^2.5.0`.
 - **Published dependency ranges**: `dependencies`, `peerDependencies`, and `optionalDependencies` must not hold a `workspace:` range, because `npm publish` does not rewrite it. The script refuses such a tag.
 - **Toolchain (GitHub-hosted)**: Trusted Publishing needs **npm CLI ≥ 11.5.1** and **Node.js ≥ 22.14** (see [npm: Trusted publishers](https://docs.npmjs.com/trusted-publishers/)). The workflow pins Node **22** and runs `npm install -g npm@11.5.1` before publish.

@@ -72,8 +72,8 @@ uv run python scripts/telemetry/collect_pypi.py -o /tmp/pypi.json
 **GitHub** (summary, traffic, referrers, **open `adapter-request` issues**):
 
 ```bash
-export TELEMETRY_GITHUB_TOKEN=…   # preferred; GITHUB_TOKEN also accepted by this script
-uv run python scripts/telemetry/collect_github.py -o /tmp/github.json
+export TELEMETRY_GITHUB_TOKEN=…   # without --token-env, the script reads GITHUB_TOKEN
+uv run python scripts/telemetry/collect_github.py --token-env TELEMETRY_GITHUB_TOKEN -o /tmp/github.json
 ```
 
 **Registry** (agent count + optional `--previous`):
