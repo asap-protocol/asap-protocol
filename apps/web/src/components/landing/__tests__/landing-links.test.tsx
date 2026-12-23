@@ -58,6 +58,24 @@ describe('Dist Loop landing link contract', () => {
     expect(badge).toHaveTextContent(`v${CURRENT_RELEASE_VERSION} ${CURRENT_RELEASE_TAGLINE}`);
   });
 
+  it('keeps the four hero destinations with a quieter marketplace pair', () => {
+    render(<HeroSection />);
+
+    expect(screen.getByRole('link', { name: /build for agents/i })).toHaveAttribute(
+      'data-cta',
+      'hero-build-for-agents'
+    );
+    expect(screen.getByRole('link', { name: /view starters/i })).toHaveAttribute(
+      'data-cta',
+      'hero-view-starters'
+    );
+    expect(screen.getByRole('link', { name: 'Explore Agents' })).toHaveAttribute('href', '/browse');
+    expect(screen.getByRole('link', { name: 'Register Agent' })).toHaveAttribute(
+      'href',
+      '/dashboard/register'
+    );
+  });
+
   it('links the Interop announcement to the guide, migration, changelog, and extension', () => {
     render(<WhatsNewRibbon />);
 

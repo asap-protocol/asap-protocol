@@ -1,5 +1,4 @@
 import { AnimatedText } from '@/components/ui/animated-text';
-import { Button } from '@/components/ui/button';
 import { BackgroundPaths } from '@/components/ui/background-paths';
 import { DistLoopPrimaryCtas } from '@/components/landing/DistLoopPrimaryCtas';
 import { HeroTerminal } from '@/components/landing/HeroTerminal';
@@ -8,6 +7,11 @@ import { HOMEPAGE_HERO_CTA_IDS } from '@/lib/telemetry/homepage-cta-ids';
 import { CURRENT_RELEASE_TAGLINE, CURRENT_RELEASE_VERSION } from '@/lib/landing/dist-loop-links';
 import { EXTERNAL_LINK_FOCUS_CLASS } from '@/components/links/opens-in-new-tab';
 import { cn } from '@/lib/utils';
+
+const MARKETPLACE_LINK_CLASS = cn(
+  'inline-flex min-h-10 items-center text-sm text-zinc-400 transition-colors hover:text-white',
+  EXTERNAL_LINK_FOCUS_CLASS
+);
 
 export function HeroSection() {
   return (
@@ -42,32 +46,32 @@ export function HeroSection() {
               />
             </div>
 
-            <div className="flex flex-col justify-center gap-4 min-[400px]:flex-row min-[400px]:flex-wrap lg:justify-start">
+            <div className="flex flex-col items-center gap-4 lg:items-start">
               <DistLoopPrimaryCtas
                 buildForAgentsCtaId={HOMEPAGE_HERO_CTA_IDS.buildForAgents}
                 viewStartersCtaId={HOMEPAGE_HERO_CTA_IDS.viewStarters}
-                className="contents"
+                startersVariant="outline"
+                className="w-full sm:w-auto lg:justify-start"
               />
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="w-full border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white min-[400px]:w-auto"
+              <nav
+                aria-label="Agent marketplace"
+                className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start"
               >
-                <Link href="/browse" data-cta={HOMEPAGE_HERO_CTA_IDS.exploreAgents}>
+                <Link
+                  href="/browse"
+                  data-cta={HOMEPAGE_HERO_CTA_IDS.exploreAgents}
+                  className={MARKETPLACE_LINK_CLASS}
+                >
                   Explore Agents
                 </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="w-full border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white min-[400px]:w-auto"
-              >
-                <Link href="/dashboard/register" data-cta={HOMEPAGE_HERO_CTA_IDS.registerAgent}>
+                <Link
+                  href="/dashboard/register"
+                  data-cta={HOMEPAGE_HERO_CTA_IDS.registerAgent}
+                  className={MARKETPLACE_LINK_CLASS}
+                >
                   Register Agent
                 </Link>
-              </Button>
+              </nav>
             </div>
           </div>
 

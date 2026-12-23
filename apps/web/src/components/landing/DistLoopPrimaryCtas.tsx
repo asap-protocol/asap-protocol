@@ -4,16 +4,17 @@ import { BUILD_FOR_AGENTS_GUIDE_URL, STARTERS_URL } from '@/lib/landing/dist-loo
 import { EXTERNAL_LINK_FOCUS_CLASS, OpensInNewTabHint } from '@/components/links/opens-in-new-tab';
 import { cn } from '@/lib/utils';
 
-const PRIMARY_BUTTON_CLASS = 'w-full bg-white text-black hover:bg-zinc-200 min-[400px]:w-auto';
+const PRIMARY_BUTTON_CLASS =
+  'w-full bg-white text-black shadow-none hover:bg-zinc-200 min-[400px]:w-auto';
 const OUTLINE_BUTTON_CLASS =
-  'w-full border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white min-[400px]:w-auto';
+  'w-full border-white/15 bg-transparent text-zinc-200 shadow-none hover:border-white/25 hover:bg-white/5 hover:text-white min-[400px]:w-auto';
 
 export type DistLoopPrimaryCtasProps = {
   /** Stable `data-cta` for the Build for agents guide link. */
   buildForAgentsCtaId: string;
   /** Stable `data-cta` for the starters tree link. */
   viewStartersCtaId: string;
-  /** How It Works uses outline for the secondary starters CTA; Hero keeps both primary. */
+  /** Outline keeps View starters secondary to the Build for agents primary CTA. */
   startersVariant?: 'default' | 'outline';
   className?: string;
 };
@@ -40,7 +41,7 @@ export function DistLoopPrimaryCtas({
   return (
     <div
       className={cn(
-        'flex flex-col justify-center gap-4 min-[400px]:flex-row min-[400px]:flex-wrap',
+        'flex flex-col justify-center gap-3 min-[400px]:flex-row min-[400px]:flex-wrap',
         className
       )}
     >
