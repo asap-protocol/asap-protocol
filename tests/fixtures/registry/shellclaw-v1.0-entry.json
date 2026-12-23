@@ -4,7 +4,7 @@
   "description": "The first C-native edge-AI-capable ASAP agent. Runs Phi-3-mini locally on NVIDIA Jetson Orin Nano Super via CUDA, exposes GPIO and I2C primitives on the 40-pin header as LLM-callable tools, and participates in the ASAP ecosystem with Ed25519-signed manifests.",
   "endpoints": {
     "http": "https://shellclaw.example.com/asap",
-    "manifest": "https://adriannoes.github.io/shellclaw/manifest.json"
+    "manifest": "https://asap-protocol.github.io/shellclaw/manifest.json"
   },
   "skills": ["assistant", "edge_briefing", "server_admin", "gpio_control"],
   "category": "Infrastructure",

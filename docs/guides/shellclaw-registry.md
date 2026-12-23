@@ -45,7 +45,7 @@ See [Browse and marketplace UI](#browse-and-marketplace-ui-spot-check) below for
 
 `endpoints.manifest` may point to a static URL such as:
 
-`https://adriannoes.github.io/shellclaw/manifest.json`
+`https://asap-protocol.github.io/shellclaw/manifest.json`
 
 The `/.well-known/asap/manifest.json` convention applies on the **agent’s own domain** when serving a live agent. It is **not required** on third-party static hosts (GitHub Pages often avoids dot-leading path segments).
 
@@ -88,7 +88,7 @@ Use the HTTPS URL where the **signed** manifest JSON is published. ShellClaw v1.
 ```json
 "endpoints": {
   "http": "https://shellclaw.example.com/asap",
-  "manifest": "https://adriannoes.github.io/shellclaw/manifest.json"
+  "manifest": "https://asap-protocol.github.io/shellclaw/manifest.json"
 }
 ```
 
@@ -115,7 +115,7 @@ Use `null` (or omit) for new self-signed listings. Verified badge promotion is a
   "description": "The first C-native edge-AI-capable ASAP agent. Runs Phi-3-mini locally on NVIDIA Jetson Orin Nano Super via CUDA, exposes GPIO and I2C primitives on the 40-pin header as LLM-callable tools, and participates in the ASAP ecosystem with Ed25519-signed manifests.",
   "endpoints": {
     "http": "https://shellclaw.example.com/asap",
-    "manifest": "https://adriannoes.github.io/shellclaw/manifest.json"
+    "manifest": "https://asap-protocol.github.io/shellclaw/manifest.json"
   },
   "skills": ["assistant", "edge_briefing", "server_admin", "gpio_control"],
   "category": "Infrastructure",

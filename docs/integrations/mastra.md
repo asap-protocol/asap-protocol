@@ -4,11 +4,7 @@
 
 Expose ASAP **capabilities** as [Mastra](https://mastra.ai/) tools backed by **`@asap-protocol/client`**, optionally wrap a Mastra **`Agent`** with sane defaults, and bridge ASAP **streaming** payloads to Mastra-style text chunks.
 
-**Stack:** **`@asap-protocol/mastra`** peers on **`@mastra/core@^1.5.0`**, **`@asap-protocol/client@^2.3.0`**, and **`zod@^3` or `zod@^4`** (Zod builds the Mastra tool `inputSchema` / `outputSchema` from capability JSON Schema).
-
-!!! note "Package status"
-
-    The adapter ships from the same monorepo as the TypeScript client. Until a maintainer publishes **`@asap-protocol/mastra`** to npm, install from **Git**, **Verdaccio**, or a **workspace `file:`/`workspace:*`** link.
+**Stack:** **`@asap-protocol/mastra`** peers on **`@mastra/core@^1.5.0`**, **`@asap-protocol/client@^2.4.0`**, and **`zod@^3` or `zod@^4`** (Zod builds the Mastra tool `inputSchema` / `outputSchema` from capability JSON Schema).
 
 ## Requirements
 
@@ -16,11 +12,11 @@ Expose ASAP **capabilities** as [Mastra](https://mastra.ai/) tools backed by **`
 |----------------|---------|
 | Node.js | **≥ 18** |
 | `@mastra/core` | **≥ 1.5.0** (CI also checks **`1.5.0`** and **`latest`**) |
-| `@asap-protocol/client` | **^2.3.0** |
+| `@asap-protocol/client` | **^2.4.0** |
 
 ## Installation
 
-Published (when available):
+From npm:
 
 ```bash
 npm install @asap-protocol/mastra @asap-protocol/client @mastra/core zod
