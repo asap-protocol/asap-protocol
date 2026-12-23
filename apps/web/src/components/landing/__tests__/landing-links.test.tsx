@@ -47,14 +47,14 @@ describe('Dist Loop landing link contract', () => {
     expect(starters).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('points the hero badge at the v2.6.0 Interop announcement', () => {
+  it('points the hero badge at the v2.6.1 Interop announcement', () => {
     render(<HeroSection />);
 
     const badge = screen.getByRole('link', {
-      name: /read the v2\.6\.0 interop announcement/i,
+      name: /read the v2\.6\.1 interop announcement/i,
     });
     expect(badge).toHaveAttribute('href', '#interop');
-    expect(badge).toHaveAttribute('data-cta', 'hero-release-260');
+    expect(badge).toHaveAttribute('data-cta', 'hero-release-261');
     expect(badge).toHaveTextContent(`v${CURRENT_RELEASE_VERSION} ${CURRENT_RELEASE_TAGLINE}`);
   });
 
@@ -62,7 +62,7 @@ describe('Dist Loop landing link contract', () => {
     render(<WhatsNewRibbon />);
 
     const ribbon = screen.getByRole('complementary', {
-      name: 'v2.6.0 Interop',
+      name: 'v2.6.1 Interop',
     });
 
     expect(ribbon).toHaveAttribute('id', 'interop');
@@ -72,8 +72,8 @@ describe('Dist Loop landing link contract', () => {
     const links = interopReleaseLinks();
     for (const [cta, href] of [
       ['docs-interop-260', links.guide],
-      ['docs-migration-260', links.migration],
-      ['release-changelog-260', links.changelog],
+      ['docs-migration-261', links.migration],
+      ['release-changelog-261', links.changelog],
     ] as const) {
       const link = linkByCta(ribbon, cta);
       expect(link).toHaveAttribute('href', href);
