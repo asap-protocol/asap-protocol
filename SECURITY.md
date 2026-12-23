@@ -141,7 +141,7 @@ The `$sharp` override uses the direct dependency range for Next's nested copy. T
 
 **GHSA-27r3-jxmh-p828 (body-parser)**: The advisory range is `>=2.0.0 <2.4.0`. This lock does not install `body-parser`, Express, or `@modelcontextprotocol/sdk`. `shadcn` 4.23.0 depends on `@modelcontextprotocol/server` `^2.3.1` (lock 2.4.0), and that package depends on `@modelcontextprotocol/core` and `zod` only. The previous lock installed `body-parser` 2.4.0 through Express 5.3.0 and `@modelcontextprotocol/sdk` 1.32.1 (`shadcn` 4.22.1). The override `body-parser` `^2.4.0` stays so a later refresh that brings the SDK back cannot install 2.3.0. Production `npm audit --omit=dev` does not see this package.
 
-**GHSA-3f7j-7jwc-fxfj (systeminformation)**: `audit-ci` fails on `systeminformation` before 5.33.16 (vulnerable range `< 5.33.16`). The only parent is `@dotenvx/dotenvx` 1.75.1, which still depends on `systeminformation` `^5.22.11`, so 5.33.15 still satisfies that parent. The lock resolves 5.33.19. The override `systeminformation` `^5.33.16` keeps the next refresh on the patched line. This copy is dev-only; production `npm audit --omit=dev` does not see it.
+**GHSA-3f7j-7jwc-fxfj (systeminformation)**: `audit-ci` fails on `systeminformation` before 5.33.16 (vulnerable range `< 5.33.16`). The only parent is `@dotenvx/dotenvx` 1.75.1, which still depends on `systeminformation` `^5.22.11`, so 5.33.15 still satisfies that parent. The lock resolves 5.33.28. The override `systeminformation` `^5.33.16` keeps the next refresh on the patched line. This copy is dev-only; production `npm audit --omit=dev` does not see it.
 
 **GHSA-xjj6-f33q-929c (undici)**: `audit-ci` fails on `undici` 7.30.0 (range `>=7.18.0 <7.30.1`). The same release also covers GHSA-4qv8-2p9j-2685 and GHSA-f72v-6w45-q472. The override `^7.29.0` still resolved 7.30.0. The floor is `^7.30.1`. This copy is dev-only; production `npm audit --omit=dev` does not see it.
 
@@ -205,7 +205,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **CVE-2026-45409 (idna)**. The constraint `idna>=3.15` fixes a denial of service in `idna.encode()` and lets HTTP clients require a newer version.
 
-**CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=10.21.3`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
+**CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=11.0.1`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
 
 **PYSEC-2026-89 (markdown, mkdocs stack)**: Resolved in **3.8.1**. The lock is `markdown` 3.10.2, and the override pins `markdown>=3.10.2`. Do not add a `pip-audit` ignore for this advisory.
 
@@ -250,8 +250,8 @@ We pin **upper bounds** on the security- and protocol-sensitive libraries listed
 | `cryptography` | `>=50.0.0,<51` | PYSEC-2026-3552 baseline (PKCS7); v47+ serialization API (Rust backend migration) |
 | `authlib` | `>=1.9.1,<2` | PYSEC-2026-4354–4360 / CVE-2026-96760 / CVE-2026-116672; v2 reworks JWS header policy |
 | `joserfc` | `>=1.7.6,<2` | CVE-2026-119283 / CVE-2026-119284; prior CVE-2026-48990 at >=1.6.7 |
-| `pyjwt` (override) | `>=2.12.0,<3` | CVE-2026-32597 baseline; v3 changes default `options` behavior for token introspection |
-| `webauthn` (optional extra) | `>=2.6,<3` | Assertion/attestation verification for SELF-002 |
+| `pyjwt` (override) | `>=2.14.0,<3` | PYSEC-2026-4140–4152 (prior: CVE-2026-32597 at `>=2.12.0`); v3 changes default `options` behavior for token introspection |
+| `webauthn` (optional extra) | `>=2.6,<4` | Assertion/attestation verification for SELF-002 |
 | `pydantic` | `>=2.12.5,<3` | Model validation contract across all payloads; v3 is a breaking rewrite |
 | `mcp` (optional extra + override) | `>=1.30.0,<2` | CVE-2026-59951 baseline; v2 replaces `mcp.server.fastmcp` and depends on `httpx2` |
 
