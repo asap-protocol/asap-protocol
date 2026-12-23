@@ -181,7 +181,7 @@ class TestRegistrySchemaValidation:
         assert entry.online_check is False
         assert entry.verification is None
         assert entry.endpoints["manifest"] == (
-            "https://adriannoes.github.io/shellclaw/manifest.json"
+            "https://asap-protocol.github.io/shellclaw/manifest.json"
         )
         assert "self-signed" not in entry.tags
         assert entry.hardware_class == "edge_accelerator"

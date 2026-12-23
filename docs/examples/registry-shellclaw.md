@@ -18,7 +18,7 @@ Canonical values match these fixtures:
   "description": "…",
   "endpoints": {
     "http": "https://shellclaw.example.com/asap",
-    "manifest": "https://adriannoes.github.io/shellclaw/manifest.json"
+    "manifest": "https://asap-protocol.github.io/shellclaw/manifest.json"
   },
   "skills": ["assistant", "edge_briefing", "server_admin", "gpio_control"],
   "category": "Infrastructure",
