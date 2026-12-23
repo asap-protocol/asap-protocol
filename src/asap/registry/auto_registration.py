@@ -8,7 +8,6 @@ import logging
 from collections.abc import Awaitable, Callable, MutableMapping
 from dataclasses import dataclass
 from typing import Any, Literal, cast
-from urllib.parse import urlparse, urlunparse
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -16,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 
 from asap.auth.middleware import OAuth2Claims
 from asap.auth.scopes import require_scope
-from asap.discovery.registry import RegistryEntry, generate_registry_entry
+from asap.discovery.registry import RegistryEntry, agent_base_url, generate_registry_entry
 from asap.discovery.validation import (
     ManifestValidationError,
     validate_signed_manifest_response,
@@ -95,14 +94,7 @@ def manifest_url_cache_key(manifest_url: str) -> str:
 
 def harness_base_url_from_manifest(manifest: Manifest) -> str:
     """Derive agent root URL for Compliance Harness from ``endpoints.asap``."""
-    u = urlparse(manifest.endpoints.asap)
-    path = u.path.rstrip("/")
-    if path.endswith("/asap"):
-        path = path[: -len("/asap")]
-    if not path:
-        path = "/"
-    base = urlunparse((u.scheme, u.netloc, path, "", "", "")).rstrip("/")
-    return base or f"{u.scheme}://{u.netloc}"
+    return agent_base_url(manifest.endpoints.asap)
 
 
 async def _registration_rate_limit(request: Request) -> None:
