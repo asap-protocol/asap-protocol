@@ -56,8 +56,17 @@ Re-install the **Codecov** GitHub App for the `asap-protocol` organization if up
 
 1. Repo → Settings → Pages
 2. Source: branch **`gh-pages`**, folder `/ (root)`
-3. Canonical URL: `https://asap-protocol.github.io/asap-protocol/`
-4. Push to `main` triggers `.github/workflows/docs.yml`
+3. Canonical URL: `https://docs.asap-protocol.com/`
+4. A push to `main` that changes the docs starts `.github/workflows/docs.yml`. Each deploy writes the custom domain to the `CNAME` file of `gh-pages`
+
+To set up the custom domain, do these steps in this order:
+
+1. In the organization settings, open Pages and verify `asap-protocol.com`. Then only this organization can use its subdomains on GitHub Pages.
+2. In the DNS zone of `asap-protocol.com` (Vercel), add a `CNAME` record from `docs` to `asap-protocol.github.io`.
+3. Push the workflow to `main`. The deploy sets the custom domain, and `asap-protocol.github.io/asap-protocol` redirects to it.
+4. When GitHub has issued the certificate, turn on "Enforce HTTPS" in the Pages settings of the repository.
+
+Do not deploy before step 2. Without the DNS record, the redirect goes to an address that does not answer, and the docs are offline.
 
 ### 5. GHCR
 
@@ -132,7 +141,7 @@ API note: with a Free org plan and typical `gh` scopes, some fields (`members_ca
 
 1. CI green on a PR under the org
 2. Tag dry-run / next release: PyPI + npm OIDC succeed
-3. Pages deploy reachable at `asap-protocol.github.io`
+3. Pages deploy reachable at `docs.asap-protocol.com`
 4. `docker pull ghcr.io/asap-protocol/asap-protocol:latest` (after next release image)
 5. Web IssueOps “Register agent” opens issues on `asap-protocol/asap-protocol`
 6. Rulesets list shows **Protect main** (and release tags); CODEOWNERS present under `.github/`

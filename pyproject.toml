@@ -127,7 +127,7 @@ telemetry = [
 
 [project.urls]
 Homepage = "https://github.com/asap-protocol/asap-protocol"
-Documentation = "https://asap-protocol.github.io/asap-protocol"
+Documentation = "https://docs.asap-protocol.com"
 Repository = "https://github.com/asap-protocol/asap-protocol"
 Issues = "https://github.com/asap-protocol/asap-protocol/issues"
 "PyPI" = "https://pypi.org/project/asap-protocol/"
