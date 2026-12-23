@@ -134,6 +134,14 @@ nav:
   - Error Codes: error-codes.md
   - Contributing: https://github.com/asap-protocol/asap-protocol/blob/main/CONTRIBUTING.md
 
+# `mkdocs build --strict` in CI fails on these.
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
 # Readable by URL and on GitHub, but not part of the menu.
 not_in_nav: |
   /maintainers/

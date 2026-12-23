@@ -1,7 +1,8 @@
 """Internal link checker for docs/.
 
-Verifies that relative links in docs/*.md point to existing files.
-Safe to run in CI; no network. Skips external URLs.
+Verifies that relative links in docs/*.md, and links to files of this repository
+on GitHub, point to existing files. Safe to run in CI; no network. Skips other
+external URLs.
 """
 
 from __future__ import annotations
@@ -14,7 +15,11 @@ import pytest
 # Pattern: [text](path), [text](path#anchor), [text](path "title"), [text](<path>)
 LINK_PATTERN = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 
-DOCS_ROOT = Path(__file__).resolve().parent.parent / "docs"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DOCS_ROOT = REPO_ROOT / "docs"
+REPO_URL_PATTERN = re.compile(
+    r"https://github\.com/asap-protocol/asap-protocol/(?:blob|tree)/main/([^\s#)\"'`>]+)"
+)
 
 
 def _normalize_href(raw: str) -> str:
@@ -109,6 +114,19 @@ def test_docs_internal_links_targets_exist(
             missing.append((from_file, href, resolved))
     assert not missing, "Internal doc links pointing to missing files:\n" + "\n".join(
         f"  {f.relative_to(DOCS_ROOT)} -> {href} (resolved: {r})" for f, href, r in missing
+    )
+
+
+def test_docs_github_links_targets_exist(docs_md_files: list[Path]) -> None:
+    """Every link to a file of this repository on GitHub names a file that exists."""
+    missing = [
+        f"  {md_file.relative_to(DOCS_ROOT)} -> {path}"
+        for md_file in docs_md_files
+        for path in REPO_URL_PATTERN.findall(md_file.read_text(encoding="utf-8"))
+        if not (REPO_ROOT / path).exists()
+    ]
+    assert not missing, "GitHub links to files that are not in the repository:\n" + "\n".join(
+        missing
     )
 
 

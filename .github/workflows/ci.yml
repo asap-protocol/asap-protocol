@@ -199,7 +199,7 @@ jobs:
         working-directory: asap-compliance
         run: uv run --project .. mypy --config-file ../pyproject.toml asap_compliance tests
       - name: Build docs
-        run: uv run mkdocs build
+        run: uv run mkdocs build --strict
 
   quality-web:
     name: quality (web)
