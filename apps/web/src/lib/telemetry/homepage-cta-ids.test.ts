@@ -106,6 +106,9 @@ describe('homepage-cta-ids Dist Loop extensions', () => {
       'docs-migration-260',
       'release-changelog-260',
       'hero-release-260',
+      'docs-migration-261',
+      'release-changelog-261',
+      'hero-release-261',
     ]);
   });
 });
