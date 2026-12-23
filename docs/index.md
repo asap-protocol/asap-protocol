@@ -6,7 +6,7 @@ These docs cover the **v2.6.1** source tree, a maintenance patch of v2.6.0 Inter
 
 Interop adds signed A2A v1.0 Agent Cards, grants for external OAuth 2.1 access tokens, and `@asap-protocol/mcp-auth` for HTTP MCP servers. See the [interoperability guide](guides/interoperability.md) and the [v2.6.0 upgrade guide](migration.md#upgrading-from-v25x-to-v260).
 
-The v2.5.x feature train closed at 2.5.11. The [v2.5.12 upgrade guide](migration.md#upgrading-from-v2511-to-v2512) covers the 2.5.12 maintenance changes. See the [changelog](https://github.com/asap-protocol/asap-protocol/blob/main/CHANGELOG.md) for release history.
+The v2.5.x feature train closed at 2.5.11. Version 2.5.12 was not published. Its [maintenance changes](migration.md#upgrading-from-v2511-to-v2512) ship in v2.6.0. See the [changelog](https://github.com/asap-protocol/asap-protocol/blob/main/CHANGELOG.md) for release history.
 
 The v2.5 feature releases include the following:
 
@@ -16,7 +16,7 @@ The v2.5 feature releases include the following:
 
 **v2.7.0 Spec profile** is next. The RFC 2119 profile will cover ASAP identity, capability grants, approvals, and lifecycle. See the [roadmap](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-roadmap.md).
 
-Upgrade: [v2.6.0 → v2.6.1](migration.md#upgrading-from-v260-to-v261) · [v2.5.x → v2.6.0](migration.md#upgrading-from-v25x-to-v260) · [v2.5.11 → v2.5.12](migration.md#upgrading-from-v2511-to-v2512) · [v2.5.10 → v2.5.11](migration.md#upgrading-from-v2510-to-v2511) · [v2.5.9 → v2.5.10](migration.md#upgrading-from-v259-to-v2510) · [v2.5.8 → v2.5.9](migration.md#upgrading-from-v258-to-v259) · [v2.5.7 → v2.5.8](migration.md#upgrading-from-v257-to-v258) · [v2.5.6 → v2.5.7](migration.md#upgrading-from-v256-to-v257) · [v2.5.5 → v2.5.6](migration.md#upgrading-from-v255-to-v256) · [v2.5.4 → v2.5.5](migration.md#upgrading-from-v254-to-v255) · [v2.5.3 → v2.5.4](migration.md#upgrading-from-v253-to-v254) · [v2.5.2 → v2.5.3](migration.md#upgrading-from-v252-to-v253) · [v2.5.1 → v2.5.2](migration.md#upgrading-from-v251-to-v252) · [v2.5.0 → v2.5.1](migration.md#upgrading-from-v250-to-v251) · [v2.4.1 → v2.5.0](migration.md#upgrading-from-v241-to-v250) · [v2.4.0 → v2.4.1](migration.md#upgrading-from-v240-to-v241).
+Upgrade: [v2.6.0 → v2.6.1](migration.md#upgrading-from-v260-to-v261) · [v2.5.x → v2.6.0](migration.md#upgrading-from-v25x-to-v260) · [v2.5.10 → v2.5.11](migration.md#upgrading-from-v2510-to-v2511) · [v2.5.9 → v2.5.10](migration.md#upgrading-from-v259-to-v2510) · [v2.5.8 → v2.5.9](migration.md#upgrading-from-v258-to-v259) · [v2.5.7 → v2.5.8](migration.md#upgrading-from-v257-to-v258) · [v2.5.6 → v2.5.7](migration.md#upgrading-from-v256-to-v257) · [v2.5.5 → v2.5.6](migration.md#upgrading-from-v255-to-v256) · [v2.5.4 → v2.5.5](migration.md#upgrading-from-v254-to-v255) · [v2.5.3 → v2.5.4](migration.md#upgrading-from-v253-to-v254) · [v2.5.2 → v2.5.3](migration.md#upgrading-from-v252-to-v253) · [v2.5.1 → v2.5.2](migration.md#upgrading-from-v251-to-v252) · [v2.5.0 → v2.5.1](migration.md#upgrading-from-v250-to-v251) · [v2.4.1 → v2.5.0](migration.md#upgrading-from-v241-to-v250) · [v2.4.0 → v2.4.1](migration.md#upgrading-from-v240-to-v241).
 
 ## Features
 
@@ -42,7 +42,7 @@ uv add asap-protocol
 pip install asap-protocol
 ```
 
-To pin a Python version, select a release from [PyPI](https://pypi.org/project/asap-protocol/#history). `asap-compliance` remains at 1.3.0. The TypeScript packages remain at 2.4.1.
+To pin a Python version, select a release from [PyPI](https://pypi.org/project/asap-protocol/#history). `asap-compliance` is at 1.4.0. The TypeScript packages on npm are at 2.4.1.
 
 ## Quick Start
 

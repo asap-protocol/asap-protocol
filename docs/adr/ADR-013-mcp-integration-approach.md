@@ -49,5 +49,5 @@ Examples in `asap.examples.mcp_integration`. Payload types for MCP tool invocati
 ## More Information
 
 * `asap.examples.mcp_integration`
-* [MCP specification](https://spec.modelcontextprotocol.io/)
+* [MCP specification](https://modelcontextprotocol.io/specification)
 * Payload types: mcp.tool_call, mcp.tool_result (or equivalent)

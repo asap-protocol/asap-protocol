@@ -68,15 +68,9 @@ Wire identity stores, register capabilities and grants, register MCP tools, then
 
 ```python
 import asyncio
-from datetime import datetime, timezone
 
 from asap.mcp.auth import MCPAuthConfig, protect_server
-from asap.auth.capabilities import (
-    CapabilityDefinition,
-    CapabilityGrant,
-    CapabilityRegistry,
-    GrantStatus,
-)
+from asap.auth.capabilities import CapabilityDefinition, CapabilityRegistry
 from asap.auth.identity import InMemoryAgentStore, InMemoryHostStore
 from asap.mcp.server import MCPServer
 
@@ -101,17 +95,7 @@ async def main() -> None:
             input_schema={"type": "object", "properties": {"action": {"type": "string"}}},
         )
     )
-    now = datetime.now(timezone.utc)
-    registry.grant(
-        CapabilityGrant(
-            grant_id="demo-grant",
-            agent_id="urn:asap:agent:demo",
-            capability="secure_action",
-            status=GrantStatus.ACTIVE,
-            created_at=now,
-            updated_at=now,
-        )
-    )
+    registry.grant("urn:asap:agent:demo", "secure_action")
 
     server = MCPServer()
     server.register_tool(
@@ -393,8 +377,21 @@ This adapter protects **native stdio `MCPServer`** (Mode A). MCP invoked inside 
 
 On Node.js 20.x, the package requires version 20.19.0 or later. It also supports Node.js 22.12.0 and later. It serves only MCP revision `2026-07-28`. It has two peer dependencies: `@modelcontextprotocol/server` 2.4.0 or a later 2.x release, and `@asap-protocol/client` 2.5.0 or a later 2.x release (it verifies Agent JWTs).
 
+`@asap-protocol/mcp-auth` is not on npm yet, and the `@asap-protocol/client` release on npm (2.4.1) is too old for it. Build both packages from source with pnpm:
+
 ```bash
-npm install @asap-protocol/mcp-auth @asap-protocol/client @modelcontextprotocol/server @modelcontextprotocol/node zod
+git clone https://github.com/asap-protocol/asap-protocol.git
+cd asap-protocol
+pnpm install
+pnpm --filter @asap-protocol/client run build
+pnpm --filter @asap-protocol/mcp-auth run build
+pnpm --filter @asap-protocol/client --filter @asap-protocol/mcp-auth exec pnpm pack --pack-destination /tmp/asap-packages
+```
+
+Then install the two archives in your project:
+
+```bash
+npm install /tmp/asap-packages/asap-protocol-client-2.5.0.tgz /tmp/asap-packages/asap-protocol-mcp-auth-0.1.0.tgz @modelcontextprotocol/server @modelcontextprotocol/node zod
 ```
 
 `@modelcontextprotocol/node` mounts the server on `node:http`. `zod` describes the tool inputs. The package version is `0.1.0`: its API can change in a `0.Y.0` release.
