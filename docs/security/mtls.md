@@ -34,6 +34,7 @@ openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
 ### Production
 
 Use your organization's PKI or a public CA. Ensure:
+
 - Server cert has correct SAN (Subject Alternative Name) for your hostname.
 - Client certs are issued by a CA the server trusts.
 - Keys are stored with restrictive permissions (e.g. `chmod 600`).
@@ -119,6 +120,7 @@ async with ASAPClient(
 ## WebSocket with mTLS
 
 Both HTTP and WebSocket transports support mTLS. When `mtls_config` is provided to `ASAPClient`, it applies to:
+
 - HTTP requests (POST /asap)
 - WebSocket connections (wss://)
 - Manifest fetches

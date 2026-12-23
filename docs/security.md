@@ -510,16 +510,20 @@ All production ASAP deployments must use TLS 1.2 or higher.
 The ASAP client validates server certificates by default:
 
 ```python
+import ssl
+
+import httpx
 from asap.transport.client import ASAPClient
 
 # Production: Certificate validation enabled (default)
 async with ASAPClient(base_url="https://agent.example.com") as client:
     response = await client.send(envelope)
 
-# Development only: Disable certificate validation (NOT FOR PRODUCTION)
+# Development with a self-signed certificate: trust that certificate only
+dev_tls = ssl.create_default_context(cafile="dev-ca.pem")
 async with ASAPClient(
     base_url="https://localhost:8443",
-    verify_ssl=False  # DANGER: Only for local development
+    transport=httpx.AsyncHTTPTransport(verify=dev_tls),
 ) as client:
     response = await client.send(envelope)
 ```
@@ -546,7 +550,7 @@ Rate limiting protects ASAP agents from denial-of-service (DoS) attacks by limit
 
 ### Default Configuration
 
-The default rate limit is **100 requests per minute** per sender. This can be configured via:
+The default rate limit is **10 requests per second and 100 requests per minute** per sender. This can be configured via:
 
 - **Environment variable**: `ASAP_RATE_LIMIT` (e.g., `"200/minute"`, `"10/second"`)
 - **Application parameter**: `rate_limit` parameter in `create_app()`
@@ -570,12 +574,14 @@ app = create_app(
 ### Rate Limit Format
 
 The rate limit string follows the format: `<number>/<unit>` where unit can be:
-- `second` or `sec`
-- `minute` or `min`
-- `hour` or `hr`
+
+- `second`
+- `minute`
+- `hour`
 - `day`
 
 Examples:
+
 - `"10/second;100/minute"` - Burst (10/s) + sustained (100/min) - **default**
 - `"100/minute"` - 100 requests per minute (no burst allowance)
 - `"10/second"` - 10 requests per second
@@ -600,17 +606,18 @@ When rate limit is exceeded, the server returns:
   "jsonrpc": "2.0",
   "id": "request-id",
   "error": {
-    "code": -32000,
+    "code": 429,
     "message": "Rate limit exceeded",
     "data": {
-      "error": "Rate limit exceeded: 100 per 1 minute",
-      "retry_after": 45
+      "retry_after": 45,
+      "limit": "100 per 1 minute"
     }
   }
 }
 ```
 
 The response includes:
+
 - **HTTP Status**: 429 (Too Many Requests)
 - **Retry-After Header**: Number of seconds until the rate limit resets
 - **JSON-RPC Error**: Standard error format with rate limit details
@@ -647,7 +654,7 @@ app = create_app(
 
 ### Testing Rate Limits
 
-To test rate limiting behavior:
+To test rate limiting behavior, start the server with `ASAP_RATE_LIMIT="100/minute"`. With the default limit, the eleventh request in one second already gets HTTP 429.
 
 ```python
 import asyncio
@@ -731,25 +738,19 @@ When a request exceeds the size limit, the server returns:
 
 ```json
 {
-  "jsonrpc": "2.0",
-  "id": "request-id",
-  "error": {
-    "code": -32000,
-    "message": "Request too large",
-    "data": {
-      "error": "Request size (15728640 bytes) exceeds maximum (10485760 bytes)"
-    }
-  }
+  "detail": "Request size (15728640 bytes) exceeds maximum (10485760 bytes)"
 }
 ```
 
 The response includes:
+
 - **HTTP Status**: 413 (Payload Too Large)
-- **JSON-RPC Error**: Standard error format with size details
+- **Body**: a `detail` string with both sizes. This is not a JSON-RPC error, because the server refuses the request before it parses the body
 
 ### Rationale
 
 The 10MB default limit balances:
+
 - **Functionality**: Allows large payloads for legitimate use cases (file uploads, batch operations)
 - **Security**: Prevents memory exhaustion from malicious oversized requests
 - **Performance**: Enables early rejection before full request processing
@@ -762,7 +763,6 @@ The 10MB default limit balances:
    - Real-time agents: `1MB or less`
 
 2. **Configure at Multiple Layers**:
-   - **ASGI Server**: Set `--limit-max-requests` in uvicorn/gunicorn
    - **Reverse Proxy**: Configure nginx/traefik with `client_max_body_size`
    - **Application**: Use `max_request_size` parameter
 
@@ -776,9 +776,6 @@ app = create_app(
     manifest,
     max_request_size=10 * 1024 * 1024  # 10MB
 )
-
-# Run with uvicorn size limit
-# uvicorn app:app --limit-max-requests 10485760  # 10MB
 ```
 
 ```nginx
@@ -837,7 +834,7 @@ def test_size_limit():
     )
     
     assert response.status_code == 413
-    assert "exceeds maximum" in response.json()["error"]["data"]["error"]
+    assert "exceeds maximum" in response.json()["detail"]
 ```
 
 ---
@@ -909,7 +906,7 @@ def good_handler(envelope: Envelope, manifest: Manifest) -> Envelope:
 `FilePart` validates `uri` to block path traversal and risky `file://` usage:
 
 - Rejects URIs containing `../` (path traversal).
-- Rejects `file://` URIs that are not explicitly allowed (e.g. allowlisted base path).
+- Rejects every `file://` URI.
 - Allows `asap://`, `https://`, and `data:` URIs when they meet format checks.
 
 See `src/asap/models/parts.py` for the implementation. Use `FilePart` for any user-supplied file reference so validation is applied consistently.
@@ -1087,9 +1084,9 @@ class RedisNonceStore:
         self.redis = redis_client
 
     def check_and_mark(self, nonce: str, ttl_seconds: int) -> bool:
-        """Atomically claim the nonce. Returns True if it was unused (now claimed), False if already seen."""
-        # SETNX returns 1 when the key was set (first sighting) and 0 when it already existed.
-        return bool(self.redis.set(f"nonce:{nonce}", "1", nx=True, ex=ttl_seconds))
+        """Atomically claim the nonce. Returns True if it was already used, False if it was newly marked."""
+        # SET NX returns True when it creates the key (first use) and None when the key exists.
+        return not self.redis.set(f"nonce:{nonce}", "1", nx=True, ex=ttl_seconds)
 
 # Use custom store
 redis_client = redis.Redis(host='localhost', port=6379, db=0)
@@ -1251,7 +1248,7 @@ async with ASAPClient("http://localhost:8000") as client:
 try:
     client = ASAPClient("http://api.example.com")
 except ValueError as e:
-    # Error: "HTTPS is required for non-localhost connections..."
+    print(e)  # "HTTPS is required for non-localhost connections..."
 ```
 
 #### Override for Development
