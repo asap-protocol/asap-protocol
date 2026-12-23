@@ -17,10 +17,9 @@ Running stress tests:
 
 2. Run stress test in another terminal:
    ```bash
-   # Step-load stress test (recommended):
+   # Ramp-up stress test (recommended): 50 new users per second, up to 500
    uv run locust -f benchmarks/stress_test.py --headless \
-       -u 500 -r 50 -t 5m --host http://localhost:8000 \
-       --step-load --step-users 50 --step-time 30s
+       -u 500 -r 50 -t 5m --host http://localhost:8000
 
    # Spike test (sudden high load):
    uv run locust -f benchmarks/stress_test.py --headless \

@@ -33,7 +33,7 @@ For projects **`asap-protocol`** and **`asap-compliance`** on [pypi.org](https:/
 
 ### 2. npm Trusted Publishers
 
-For `@asap-protocol/client`, `@asap-protocol/mastra`, `@asap-protocol/openai-agents`:
+For `@asap-protocol/client` and `@asap-protocol/mcp-auth`, the two packages that the workflow publishes:
 
 1. Package → Settings → Trusted Publisher
 2. Repository: `asap-protocol/asap-protocol`
