@@ -127,13 +127,24 @@ This way, Claude or Gemini can “see” your ASAP-backed tools and call them; y
 
 ## Demo
 
-A minimal demo that starts the built-in demo server (echo tool) and calls it:
+This script starts the built-in demo server (`asap.mcp.server_runner`, with one `echo` tool) as a subprocess, lists its tools, and calls `echo`:
 
-```bash
-PYTHONPATH=src uv run python examples/mcp_demo.py
+```python
+import asyncio
+import sys
+
+from asap.mcp import MCPClient
+
+
+async def main() -> None:
+    async with MCPClient([sys.executable, "-m", "asap.mcp.server_runner"]) as client:
+        print([tool.name for tool in await client.list_tools()])
+        result = await client.call_tool("echo", {"message": "hello"})
+        print(result.content)
+
+
+asyncio.run(main())
 ```
-
-The demo uses `MCPClient` to start `asap.mcp.server_runner` as a subprocess, performs initialize, lists tools, and calls the `echo` tool.
 
 ## Protocol version
 

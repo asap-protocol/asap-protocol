@@ -47,6 +47,7 @@ Tests are organized into three categories based on their scope and dependencies:
 ### Unit Tests (`tests/transport/unit/`)
 
 Unit tests validate isolated components without external dependencies. These tests:
+
 - Test individual classes or functions in isolation
 - Have no HTTP dependencies
 - Have no rate limiting dependencies
@@ -58,6 +59,7 @@ Unit tests validate isolated components without external dependencies. These tes
 ### Integration Tests (`tests/transport/integration/`)
 
 Integration tests validate component interactions within the transport layer. These tests:
+
 - Test interactions between multiple components (e.g., server, middleware, handlers)
 - May use HTTP clients (`TestClient`)
 - Are organized by feature area:
@@ -72,6 +74,7 @@ Integration tests validate component interactions within the transport layer. Th
 ### E2E Tests (`tests/transport/e2e/`)
 
 End-to-end tests validate the full agent flow using real agent implementations. These tests:
+
 - Test complete workflows from request to response
 - Use the full stack (server, handlers, state management)
 - Validate cross-component behavior
@@ -82,6 +85,7 @@ End-to-end tests validate the full agent flow using real agent implementations. 
 **Linking unit and integration:** E2E tests can reuse the same app (e.g. `create_app(manifest)`) with `httpx.ASGITransport(app=app)` so that `ASAPClient` talks to the real server over HTTP. For example, `TestManifestDiscovery::test_asap_client_get_manifest_against_app_and_cache` asserts that `get_manifest()` fetches from `/.well-known/asap/manifest.json` and that the manifest cache is used on the second call, connecting the unit tests in `tests/transport/test_client.py` (cache hit/miss) with the real endpoint.
 
 **Future integration opportunities:**
+
 - **MCP:** An integration test that runs the MCP server (e.g. in-process `run_stdio` or subprocess) and the MCP client, then calls `list_tools` and `call_tool`, would bridge the unit tests in `tests/mcp/` with a full round-trip.
 - **Snapshot store:** If handlers or workflows start using `InMemorySnapshotStore`, an integration test that saves and deletes snapshots and asserts store state would align with the snapshot unit tests (e.g. `test_delete_last_version_cleans_up_task`).
 - **Trace parser and logs:** A test that triggers a request, captures structured log output, and runs `parse_trace_from_lines()` (or `extract_trace_ids`) on it would ensure the observability log format stays compatible with the trace parser.
@@ -117,6 +121,7 @@ uv run pytest tests/chaos/ -v --tb=long
 #### Network Partition (`test_network_partition.py`)
 
 Simulates network-level failures:
+
 - Complete connection failures (server unreachable)
 - Connection timeouts (server unresponsive)
 - Intermittent failures (flaky networks)
@@ -127,6 +132,7 @@ Simulates network-level failures:
 #### Server Crashes (`test_crashes.py`)
 
 Simulates server-side failures:
+
 - Server crash during request (connection reset)
 - HTTP 502 Bad Gateway (proxy/load balancer issues)
 - HTTP 503 Service Unavailable (server restarting)
@@ -138,6 +144,7 @@ Simulates server-side failures:
 #### Message Reliability (`test_message_reliability.py`)
 
 Simulates message-level issues:
+
 - Message loss (timeout, no response)
 - Message duplication (idempotency testing)
 - Out-of-order delivery
@@ -148,6 +155,7 @@ Simulates message-level issues:
 #### Clock Skew (`test_clock_skew.py`)
 
 Simulates clock synchronization issues:
+
 - Past timestamps (stale messages, replay attacks)
 - Future timestamps (sender clock ahead)
 - Timezone handling (UTC, positive/negative offsets)
@@ -206,6 +214,7 @@ We use `pytest-xdist` to run tests in separate processes, providing complete iso
 **Usage**: use the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands). Pass `-n 4` instead of `-n auto` when you want a fixed worker count. Keep `-m "not serial_mcp"` on any xdist run.
 
 **Benefits**:
+
 - Complete process-level isolation
 - No shared state between test processes
 - Faster execution on multi-core systems
@@ -223,7 +232,7 @@ The `slowapi.Limiter` library maintains global state that persists across tests,
 - Code may reference the module-level limiter directly
 - Internal state persists even with different storage URIs
 
-**Solution**: Our fixtures replace the limiter at the **module level** in both `asap.transport.middleware` and `asap.transport.server`, ensuring complete isolation even when code uses the global limiter directly.
+**Solution**: Our fixtures replace the limiter at the **module level** in `asap.transport.middleware`, ensuring complete isolation even when code uses the global limiter directly.
 
 **Example**:
 ```python
@@ -263,12 +272,14 @@ class TestMyFeature(NoRateLimitTestBase):
 ```
 
 **What it does**:
+
 - Automatically disables rate limiting for all tests in the class
 - Replaces module-level limiters with a no-limit limiter
 - Prevents interference from rate limiting tests
 - No need to manually configure rate limiting
 
 **When to use**:
+
 - Tests that don't test rate limiting functionality
 - Tests that need to make many requests without hitting limits
 - Integration tests that test other features (size validation, thread pools, etc.)
@@ -291,12 +302,10 @@ def test_rate_limit_exceeded(
     # Create isolated limiter with specific limits
     limiter = isolated_limiter_factory(["2/minute"])
 
-    # Replace global limiter in both modules
+    # Replace the global limiter
     import asap.transport.middleware as middleware_module
-    import asap.transport.server as server_module
 
     monkeypatch.setattr(middleware_module, "limiter", limiter)
-    monkeypatch.setattr(server_module, "limiter", limiter)
 
     # Create app with rate limiting
     app = create_app(rate_limit_manifest, rate_limit="2/minute")
@@ -381,12 +390,10 @@ class TestMyRateLimitFeature:
         # Create isolated limiter
         limiter = isolated_limiter_factory(["10/minute"])
         
-        # Aggressive monkeypatch - replace in BOTH modules
+        # Aggressive monkeypatch - replace the module-level limiter
         import asap.transport.middleware as middleware_module
-        import asap.transport.server as server_module
         
         monkeypatch.setattr(middleware_module, "limiter", limiter)
-        monkeypatch.setattr(server_module, "limiter", limiter)
         
         # Create app
         app = create_app(manifest, rate_limit="10/minute")
@@ -410,6 +417,7 @@ class TestMyRateLimitFeature:
 ### What are Fixtures?
 
 Fixtures are pytest's way of providing test dependencies. They:
+
 - Set up test data or objects
 - Provide reusable test components
 - Ensure proper cleanup after tests
@@ -678,6 +686,7 @@ Using `mock_agent`, `assert_envelope_valid`, `assert_task_completed`, and `asser
 ### How Fixtures Provide Test Isolation
 
 Fixtures ensure test isolation by:
+
 1. **Creating fresh instances**: Each test gets its own instances of fixtures
 2. **Using unique identifiers**: UUIDs and unique storage URIs prevent state sharing
 3. **Replacing global state**: Monkeypatch fixtures replace module-level state
@@ -692,6 +701,7 @@ Run tests in parallel with pytest-xdist via the [canonical commands](https://git
 Do **not** add `--cov` to pytest `addopts`. A partial file run would fail the project-wide floor (see [CI Integration](#ci-integration)).
 
 **Benefits**:
+
 - Faster execution on multi-core systems
 - Complete process-level isolation
 - Automatic worker count based on CPU cores
@@ -829,6 +839,7 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 **Symptom**: Tests fail with "429 Too Many Requests" even when not testing rate limiting.
 
 **Solution**:
+
 1. Inherit from `NoRateLimitTestBase`:
    ```python
    class TestMyFeature(NoRateLimitTestBase):
@@ -847,6 +858,7 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 **Symptom**: Tests pass individually but fail when run together.
 
 **Solution**:
+
 1. Ensure tests use isolated fixtures (`isolated_limiter_factory`, `replace_global_limiter`)
 2. Run with pytest-xdist for process isolation, using the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands)
 3. Check that rate limiting tests are in `test_rate_limiting.py`
@@ -855,6 +867,7 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 ### Slow Test Execution
 
 **Solution**:
+
 1. Use the fast loop in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands)
 2. Run only relevant tests during development
 3. Use `pytest --lf` to run only failed tests from last run
