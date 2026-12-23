@@ -6,8 +6,7 @@ Maintainer guide for shipping an urgent fix outside the planned releases. Since 
 
 - **When to release at all** (minor vs maintenance patch vs hotfix): [release-policy.md](./release-policy.md)
 - **npm publish (normal + emergency)**: [npm-publishing.md](./npm-publishing.md)
-- **Release checklist (v2.3.1)**: [engineering/tasks/private/v2.3.1/release-checklist.md](../../engineering/tasks/private/v2.3.1/release-checklist.md) — §4.0 rollback points here
-- **Publish CI**: [.github/workflows/publish-typescript.yml](../../.github/workflows/publish-typescript.yml) — tags `client-v*` / `mcp-auth-v*` (npm); [.github/workflows/release.yml](../../.github/workflows/release.yml) — tags `v*` (PyPI and Docker)
+- **Publish CI**: [.github/workflows/publish-typescript.yml](https://github.com/asap-protocol/asap-protocol/blob/main/.github/workflows/publish-typescript.yml) — tags `client-v*` / `mcp-auth-v*` (npm); [.github/workflows/release.yml](https://github.com/asap-protocol/asap-protocol/blob/main/.github/workflows/release.yml) — tags `v*` (PyPI and Docker)
 
 ## § Decision: hotfix now vs wait for next minor
 
@@ -54,7 +53,7 @@ A package with no tag prefix yet (`mastra`, `openai-agents`) needs one before it
    git checkout -b hotfix/client-2.5.1 client-v2.5.0
    ```
 
-3. Implement the minimal fix; run the same gates as release (see [release-checklist.md](../../engineering/tasks/private/v2.3.1/release-checklist.md) §1): `pnpm test`, `pnpm typecheck`, `pnpm lint`, and adapter compliance if touched.
+3. Implement the minimal fix; run the same gates as release: `pnpm test`, `pnpm typecheck`, `pnpm lint`, and adapter compliance if touched.
 
 4. Bump the version per § Version scheme, in the affected package only. Check the tag before you push it: `python3 scripts/npm_publish_target.py client-v2.5.1` must print the package, or it names the mismatch.
 
@@ -105,7 +104,7 @@ npm view @asap-protocol/client dist-tags
 
 If Trusted Publishing fails during a hotfix window:
 
-1. Follow [npm-publishing.md § Emergency manual publish](./npm-publishing.md#-emergency-manual-publish-oidc-broken) using **`NPM_TOKEN_EMERGENCY`** (never commit the token).
+1. Follow [Emergency manual publish in npm-publishing.md](./npm-publishing.md#emergency-manual-publish-oidc-broken) using **`NPM_TOKEN_EMERGENCY`** (never commit the token).
 2. Use the dist-tag the workflow would choose: `--tag rc` for a prerelease, otherwise the default `latest`:
 
    ```bash

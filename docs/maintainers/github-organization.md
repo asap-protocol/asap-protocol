@@ -81,7 +81,7 @@ This points the local remote at the organization repository.
 
 ### CODEOWNERS
 
-File: [`.github/CODEOWNERS`](../../.github/CODEOWNERS)
+File: [`.github/CODEOWNERS`](https://github.com/asap-protocol/asap-protocol/blob/main/.github/CODEOWNERS)
 
 - Default owner for the whole repo: **`@adriannoes`**
 - Critical paths are listed explicitly (`.github/`, `src/`, `apps/web/`, `packages/`, `helm/`, `k8s/`) with the same owner

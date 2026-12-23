@@ -11,10 +11,10 @@ CI enforces a frozen baseline of **public function and method names** on the tra
 
 ## Enforcement
 
-- **Script**: [`scripts/lint_no_transport_growth.py`](../../scripts/lint_no_transport_growth.py) — parses AST only (no imports from ASAP).
-- **Baseline snapshot**: [`scripts/_transport_baseline_v2.5.1.json`](../../scripts/_transport_baseline_v2.5.1.json) — frozen at **v2.5.1** (supersedes the v2.3.0 baseline, which measured the pre-decomposition `client.py` file).
-- **Workflow**: GitHub Actions job **`lint transport growth (D4)`** in [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
-- **Tests**: [`tests/scripts/test_lint_no_transport_growth.py`](../../tests/scripts/test_lint_no_transport_growth.py) covers the package-aggregation path.
+- **Script**: [`scripts/lint_no_transport_growth.py`](https://github.com/asap-protocol/asap-protocol/blob/main/scripts/lint_no_transport_growth.py) — parses AST only (no imports from ASAP).
+- **Baseline snapshot**: [`scripts/_transport_baseline_v2.5.1.json`](https://github.com/asap-protocol/asap-protocol/blob/main/scripts/_transport_baseline_v2.5.1.json) — frozen at **v2.5.1** (supersedes the v2.3.0 baseline, which measured the pre-decomposition `client.py` file).
+- **Workflow**: GitHub Actions job **`lint transport growth (D4)`** in [`.github/workflows/ci.yml`](https://github.com/asap-protocol/asap-protocol/blob/main/.github/workflows/ci.yml).
+- **Tests**: [`tests/scripts/test_lint_no_transport_growth.py`](https://github.com/asap-protocol/asap-protocol/blob/main/tests/scripts/test_lint_no_transport_growth.py) covers the package-aggregation path.
 
 Adding any **new public symbol** (names not starting with `_`; excludes nested defs inside functions) to the server module or to any module in the client package **breaks CI**. Removing symbols is allowed.
 

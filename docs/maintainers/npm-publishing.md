@@ -6,11 +6,10 @@ Maintainer guide for scoped package bootstrap, Trusted Publishing (OIDC), and re
 
 - **GitHub org cutover**: [github-organization.md](./github-organization.md) — Trusted Publisher owner/repo, secrets, Pages, GHCR after transfer to `asap-protocol`.
 - **Hotfix runbook**: [hotfix.md](./hotfix.md) — a patch of one package from its own tag, branching, cherry-pick, emergency publish.
-- **Sprint notes (historical)**: [engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md](../../engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md) — first-publish / OIDC troubleshooting narrative.
 
 ## Normal path (after bootstrap)
 
-- **Tags (one per package)**: since v2.6.0, each package publishes from its own tag. [.github/workflows/publish-typescript.yml](../../.github/workflows/publish-typescript.yml) runs `scripts/npm_publish_target.py`, which maps the tag to its package, and publishes only that package. The version comes from the package's `package.json`; the workflow never rewrites it. If the tag version differs from `package.json`, the job fails before it builds.
+- **Tags (one per package)**: since v2.6.0, each package publishes from its own tag. [.github/workflows/publish-typescript.yml](https://github.com/asap-protocol/asap-protocol/blob/main/.github/workflows/publish-typescript.yml) runs `scripts/npm_publish_target.py`, which maps the tag to its package, and publishes only that package. The version comes from the package's `package.json`; the workflow never rewrites it. If the tag version differs from `package.json`, the job fails before it builds.
 
   | Tag | Publishes |
   |-----|-----------|
@@ -80,7 +79,7 @@ Allow several minutes for registry propagation after saving.
 - No secret named `NPM_TOKEN` is required for the current workflow (it does not reference a token).
 - If a legacy `NPM_TOKEN` secret still exists from earlier experiments, delete or rename it so **`NPM_TOKEN_EMERGENCY`** is the only stored npm classic credential.
 
-## § Emergency manual publish (OIDC broken)
+## Emergency manual publish (OIDC broken)
 
 When Trusted Publishing or GitHub OIDC fails but you must ship a fix:
 
