@@ -113,7 +113,20 @@ Validate that your agent follows the ASAP protocol:
 
 ```bash
 uv add "asap-compliance>=1.3.0"
-pytest --asap-agent-url https://your-agent.example.com -m asap_compliance
+```
+
+```python
+# test_agent.py
+from asap_compliance import validate_handshake
+
+
+def test_handshake(compliance_harness):
+    result = validate_handshake(compliance_harness)
+    assert result.passed, [check for check in result.checks if not check.passed]
+```
+
+```bash
+pytest test_agent.py --asap-agent-url https://your-agent.example.com
 ```
 
 For **MCP Auth Bridge** stdio gates (`mcp-auth-bridge` profile), use **`asap-compliance` 1.3.0+** with **`asap-protocol` 2.5.0+** — published on PyPI via tag [`v2.5.0.1`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.0.1).
