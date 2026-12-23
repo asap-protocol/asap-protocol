@@ -12,10 +12,10 @@ This section lists the most frequent errors you may encounter, with cause and so
 
 | # | Error | Cause | Solution |
 |---|--------|--------|----------|
-| 1 | **InvalidTransitionError** (`asap:protocol/invalid_state`) | Task state transition not allowed by the state machine (e.g. `submitted` → `completed` without `running`). | Ensure transitions follow the defined state machine; use `running` before `completed`/`failed`. |
+| 1 | **InvalidTransitionError** (`asap:protocol/invalid_state`) | Task state transition not allowed by the state machine (e.g. `submitted` → `completed` without `working`). | Ensure transitions follow the defined state machine; use `working` before `completed`/`failed`. |
 | 2 | **MalformedEnvelopeError** (`asap:protocol/malformed_envelope`) | Envelope missing required fields, wrong types, or invalid structure. | Validate envelope with Pydantic before sending; check `task_id`, `sender`, `payload`, timestamps. |
 | 3 | **TaskNotFoundError** (`asap:task/not_found`) | Requested task ID does not exist or was never created. | Verify `task_id` is correct and the task was created on the target agent; check for typos or wrong agent. |
-| 4 | **TaskAlreadyCompletedError** (`asap:task/already_completed`) | Update attempted on a task already in a terminal state (`completed` or `failed`). | Do not send updates for completed tasks; create a new task if you need a new unit of work. |
+| 4 | **TaskAlreadyCompletedError** (`asap:task/already_completed`) | Update attempted on a task already in a terminal state (`completed`, `failed`, or `cancelled`). | Do not send updates for completed tasks; create a new task if you need a new unit of work. |
 | 5 | **ThreadPoolExhaustedError** (`asap:transport/thread_pool_exhausted`) | All worker threads are busy; server cannot accept more synchronous handler work. | Increase `max_threads` in server config (or `ASAP_MAX_THREADS`), optimize slow handlers, or use async handlers. |
 | 6 | **InvalidTimestampError** (`asap:protocol/invalid_timestamp`) | Envelope timestamp too old (replay) or too far in the future (clock skew). | Sync clocks (NTP); ensure envelope is sent within the allowed time window (see server config). |
 | 7 | **InvalidNonceError** (`asap:protocol/invalid_nonce`) | Duplicate or invalid nonce (replay attack prevention). | Generate a unique nonce per envelope; do not reuse nonces within the TTL window. |
@@ -27,7 +27,7 @@ This section lists the most frequent errors you may encounter, with cause and so
 | 13 | **HandlerNotFoundError** (`asap:transport/handler_not_found`) | No handler registered for the payload type (e.g. `task.request`). | Register a handler for that payload type in `HandlerRegistry` before processing requests. |
 | 14 | **JSON-RPC INVALID_REQUEST** (-32600) | Malformed JSON-RPC request (invalid JSON or missing `jsonrpc`/`method`/`id`). | Ensure request is valid JSON-RPC 2.0; include `jsonrpc`, `method`, `id`, and `params` where required. |
 | 15 | **JSON-RPC INVALID_PARAMS** (-32602) | Invalid `params` (e.g. envelope validation failed). | Validate envelope structure and types before sending; check server logs for validation details. |
-| 16 | **JSON-RPC METHOD_NOT_FOUND** (-32601) | Unknown method or payload type. | Use a supported method/payload type; ensure client and server versions and APIs are compatible. |
+| 16 | **JSON-RPC METHOD_NOT_FOUND** (-32601) | Unknown JSON-RPC method. A payload type without a handler gives `-32012` (row 13). | Use the method `asap.send`; ensure client and server versions and APIs are compatible. |
 | 17 | **JSON-RPC INTERNAL_ERROR** (-32603) | Unexpected server-side exception. | Check server logs and traces; fix bug in handler or server code; report if persistent. |
 | 18 | **Pydantic ValidationError** | Envelope or model validation failed when building/serializing. | Fix field types and required fields; use `model_dump()`/`model_validate()` and handle validation in code. |
 | 19 | **Connection refused / OSError** | TCP connection to host:port failed (e.g. nothing listening). | Start the agent; confirm host and port; check firewall and security groups. |
@@ -58,7 +58,7 @@ asap.errors.InvalidTransitionError: Invalid transition from 'submitted' to 'comp
   code: asap:protocol/invalid_state
 ```
 
-Fix: Transition through `running` (e.g. `submitted` → `running` → `completed`).
+Fix: Transition through `working` (e.g. `submitted` → `working` → `completed`).
 
 **ASAPConnectionError** (agent unreachable):
 
@@ -81,7 +81,7 @@ This section describes failure modes validated by chaos testing (Sprint 8). It h
 
 | Scenario | What is simulated | Expected client behavior | Typical error / log |
 |----------|-------------------|---------------------------|----------------------|
-| **Message loss** | Response never arrives (black hole, dropped response) | Retries up to `max_retries`, then raises `ASAPTimeoutError` | `Request to ... timed out after N seconds` |
+| **Message loss** | Response never arrives (black hole, dropped response) | Retries up to `max_retries`, then raises `ASAPTimeoutError` | `Request timeout after Ns` |
 | **Intermittent loss** | Some requests succeed, some time out | Retries; eventual success or `ASAPTimeoutError` after retries | Mix of success logs and timeout on final attempt |
 | **Network partition** | Connection refused or unreachable | Retries with backoff, then `ASAPConnectionError` | `Connection failed to ... Connection refused` |
 | **Circuit open** | Many consecutive failures | Client stops sending, raises `CircuitOpenError` | `Circuit breaker is OPEN for ... Too many consecutive failures` |
@@ -116,7 +116,7 @@ This section describes failure modes validated by chaos testing (Sprint 8). It h
 | `CircuitOpenError` | **Network or agent**: many consecutive failures | Check why each request failed (timeout vs connection vs 5xx). Fix agent or network, then wait for circuit to half-open. |
 | `InvalidTimestampError` / `InvalidNonceError` | **Agent/config**: bad clock or duplicate nonce | NTP on both sides; single source of nonces per sender. |
 | `ASAPRemoteError` with `asap:task/not_found` or `asap:protocol/...` | **Agent**: business or protocol error on server | Server logs and error `data`; fix handler or request. |
-| `HandlerNotFoundError` or JSON-RPC `METHOD_NOT_FOUND` | **Agent**: payload type not registered or wrong method | Register handler for that payload type or fix client method/params. |
+| `HandlerNotFoundError` (payload type not registered) or JSON-RPC `METHOD_NOT_FOUND` (wrong method) | **Agent** | Register handler for that payload type or fix client method/params. |
 
 Use **trace_id** and **correlation_id** in logs on both client and server to match a single request across the path and see whether the server saw it and how it responded.
 
@@ -191,9 +191,9 @@ Use this checklist and the tools below to debug ASAP issues systematically. See 
 
 **Symptom:** `InvalidTransitionError: Invalid transition from 'submitted' to 'completed'`.
 
-1. **Reproduce:** Same sequence of payloads (e.g. sending a task update without a prior "running" update).
+1. **Reproduce:** Same sequence of payloads (e.g. sending a task update without a prior `working` update).
 2. **Classify:** This is an **agent/protocol** error: the state machine disallows that transition.
-3. **Fix:** Ensure state transitions follow the model (e.g. `submitted` → `running` → `completed`). Check client or orchestrator logic that sends status updates.
+3. **Fix:** Ensure state transitions follow the model (e.g. `submitted` → `working` → `completed`). Check client or orchestrator logic that sends status updates.
 4. **Logs:** Server log should show the invalid transition; use `trace_id` to find the exact request and payload.
 
 ---
@@ -351,7 +351,7 @@ A: Not recommended. Use HTTPS. For local-only agents you can set `require_https=
 ### Errors
 
 **Q: What does InvalidTransitionError mean?**  
-A: You tried an invalid task state transition (e.g. `submitted` → `completed`). Use allowed transitions (e.g. `submitted` → `running` → `completed`). See [Common Errors](#common-errors).
+A: You tried an invalid task state transition (e.g. `submitted` → `completed`). Use allowed transitions (e.g. `submitted` → `working` → `completed`). See [Common Errors](#common-errors).
 
 **Q: What does MalformedEnvelopeError mean?**  
 A: The envelope is invalid (missing fields, wrong types). Validate with Pydantic before sending.
@@ -422,4 +422,4 @@ A: See [Production Deployment Checklist](tutorials/production-checklist.md).
 A: Use retries, circuit breaker, and timeouts; run chaos tests. See [Building Resilient Agents](tutorials/resilience.md) and [Testing](testing.md).
 
 **Q: What state transitions are allowed for tasks?**  
-A: Follow the task state machine (e.g. submitted → running → completed/failed). See [State Management](state-management.md) and [ADR-005](adr/ADR-005-state-machine-design.md).
+A: Follow the task state machine (e.g. submitted → working → completed/failed). See [State Management](state-management.md) and [ADR-005](adr/ADR-005-state-machine-design.md).

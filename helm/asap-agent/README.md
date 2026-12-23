@@ -49,8 +49,8 @@ helm uninstall asap-agent
 | `config.debug` | ASAP_DEBUG | `false` |
 | `config.rateLimit` | ASAP_RATE_LIMIT | `10/second;100/minute` |
 | `config.maxRequestSize` | Max request size (bytes) | `10485760` |
-| `probes.liveness.path` | Liveness probe path | `/.well-known/asap/manifest.json` |
-| `probes.readiness.path` | Readiness probe path | `/.well-known/asap/manifest.json` |
+| `probes.liveness.path` | Liveness probe path | `/health` |
+| `probes.readiness.path` | Readiness probe path | `/ready` |
 | `resources.requests` | Resource requests | `128Mi`, `100m` |
 | `resources.limits` | Resource limits | `512Mi`, `500m` |
 | `service.type` | Service type | `ClusterIP` |

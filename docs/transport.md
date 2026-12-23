@@ -252,11 +252,13 @@ ASAP follows the [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specificat
 
 | ASAP Error | JSON-RPC Code | When |
 |------------|---------------|------|
-| `MalformedEnvelopeError` | `-32602` | Invalid envelope structure |
-| `InvalidTransitionError` | `-32602` | Invalid state transition |
-| `TaskNotFoundError` | `-32602` | Task ID not found |
-| `TaskAlreadyCompletedError` | `-32602` | Task in terminal state |
-| `HandlerNotFoundError` | `-32601` | No handler for payload type |
+| `MalformedEnvelopeError` | `-32001` | Invalid envelope structure |
+| `InvalidTransitionError` | `-32000` | Invalid state transition |
+| `TaskNotFoundError` | `-32010` | Task ID not found |
+| `TaskAlreadyCompletedError` | `-32030` | Task in terminal state |
+| `HandlerNotFoundError` | `-32012` | No handler for payload type |
+
+For the full list, see [Error codes](error-codes.md).
 
 ### Error Response Examples
 
@@ -437,7 +439,7 @@ async with ASAPClient(
 async with ASAPClient(
     base_url="http://localhost:8000",
     max_retries=3,
-    retry_delay=1.0  # 1 second between retries
+    base_delay=1.0  # 1 second before the first retry, then exponential backoff
 ) as client:
     response = await client.send(envelope)
 ```
@@ -628,11 +630,11 @@ async def send_with_retry(envelope):
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `asap_version` | string | Yes | ASAP protocol version |
-| `skills` | Skill[] | Yes | Available skills |
-| `state_persistence` | boolean | Yes | Supports snapshots |
-| `streaming` | boolean | Yes | Supports streaming |
-| `mcp_tools` | string[] | Yes | Available MCP tools |
+| `asap_version` | string | No | ASAP protocol version (default: the current version) |
+| `skills` | Skill[] | No | Available skills (default: `[]`) |
+| `state_persistence` | boolean | No | Supports snapshots (default: `false`) |
+| `streaming` | boolean | No | Supports streaming (default: `false`) |
+| `mcp_tools` | string[] | No | Available MCP tools (default: `[]`) |
 | `hardware` | HardwareCapability | No | Optional hosting profile (edge / physical agents, v2.4+) |
 | `inference` | InferenceCapability | No | Optional inference modes and local models (v2.4+) |
 

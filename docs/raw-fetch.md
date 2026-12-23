@@ -9,7 +9,7 @@ This document describes how to fetch **registry.json** and **revoked_agents.json
 | **Lite Registry** | `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json` | Canonical; GitHub raw. Caching (e.g. 5 min) is recommended (ADR-25). |
 | **Revoked agents** | `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/revoked_agents.json` | GitHub raw. **Do not cache** — check before every agent run. |
 
-Override URLs via env (Python SDK): `ASAP_REGISTRY_CACHE_TTL`, `ASAP_REVOKED_AGENTS_URL`.
+Environment variables of the Python SDK: `ASAP_REVOKED_AGENTS_URL` (URL of the revocation list) and `ASAP_REGISTRY_CACHE_TTL` (cache time of the registry, in seconds).
 
 ---
 
@@ -41,7 +41,7 @@ const registry = await res.json();
 - `name` (string): Human-readable name.
 - `description` (string): Short description.
 - `endpoints` (object): Map of endpoint type to URL.
-  - `http`: Base URL for ASAP HTTP (e.g. `"https://agent.example.com/asap"`).
+  - `http`: URL of the ASAP HTTP endpoint (e.g. `"https://agent.example.com/asap"`).
   - `ws` (optional): WebSocket URL.
   - `manifest` (optional): Direct manifest URL; if missing, use `{http base}/.well-known/asap/manifest.json`.
 - `skills` (array of strings): Skill identifiers.
@@ -131,7 +131,7 @@ Before running a task against an agent, check that its URN is **not** in `revoke
    - Validate signed manifest if your stack supports Ed25519 (see SDK trust layer).
 
 4. **Send task**
-   - POST to `{endpoints.http}/asap` with JSON-RPC 2.0 body: `method: "asap.send"`, `params.envelope` = ASAP envelope (e.g. task.request). See [Transport](transport.md) and [API Reference](api-reference.md).
+   - POST to `endpoints.http`, which already ends in `/asap`, with JSON-RPC 2.0 body: `method: "asap.send"`, `params.envelope` = ASAP envelope (e.g. task.request). See [Transport](transport.md) and [API Reference](api-reference.md).
 
 ---
 

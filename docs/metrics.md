@@ -103,7 +103,7 @@ The ASAP payload type being processed:
 - `task.request` - Task request
 - `task.response` - Task response
 - `mcp.tool_call` - MCP tool invocation
-- `unknown` - Unrecognized or malformed payload
+- `other` - Payload type without a handler, or a request that failed before the server knew the type
 
 ### `status`
 
