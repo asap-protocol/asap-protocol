@@ -16,16 +16,28 @@ pip install asap-compliance
 
 ## Usage
 
-Run compliance tests against an agent:
+The package adds a pytest plugin with the `compliance_harness` fixture. It contains no tests, so write one:
 
-```bash
-pytest --asap-agent-url https://your-agent.example.com -m asap_compliance
+```python
+# test_agent.py
+from asap_compliance import validate_handshake
+
+
+def test_handshake(compliance_harness):
+    result = validate_handshake(compliance_harness)
+    assert result.passed, [check for check in result.checks if not check.passed]
 ```
 
-Or set the agent URL via environment variable:
+Then run it against your agent:
 
 ```bash
-ASAP_AGENT_URL=https://your-agent.example.com pytest -m asap_compliance
+pytest test_agent.py --asap-agent-url https://your-agent.example.com
+```
+
+You can also give the URL in an environment variable:
+
+```bash
+ASAP_AGENT_URL=https://your-agent.example.com pytest test_agent.py
 ```
 
 ## Test Categories
@@ -105,7 +117,13 @@ else:
 # Schema validation (static, for envelope/payload dicts)
 from asap_compliance import validate_schema
 
-envelope_dict = {"asap_version": "0.1", "sender": "urn:asap:agent:a", ...}
+envelope_dict = {
+    "asap_version": "0.1",
+    "sender": "urn:asap:agent:a",
+    "recipient": "urn:asap:agent:b",
+    "payload_type": "task.request",
+    "payload": {"conversation_id": "conv-1", "skill_id": "echo", "input": {}},
+}
 schema_result = validate_schema(envelope_dict)
 if schema_result.passed:
     print("Envelope and payload schema valid")

@@ -1,4 +1,4 @@
-# Compliance Testing (v1.2)
+# Compliance Testing
 
 The **asap-compliance** package validates that ASAP agents follow the protocol specification. Use it to certify your agents are ASAP-compliant and interoperable.
 
@@ -12,16 +12,28 @@ pip install asap-compliance
 
 ## Quick Start
 
-Run compliance tests against a running agent:
+The package adds a pytest plugin with the `compliance_harness` fixture. It contains no tests, so write one:
 
-```bash
-pytest --asap-agent-url https://your-agent.example.com -m asap_compliance
+```python
+# test_agent.py
+from asap_compliance import validate_handshake
+
+
+def test_handshake(compliance_harness):
+    result = validate_handshake(compliance_harness)
+    assert result.passed, [check for check in result.checks if not check.passed]
 ```
 
-Or set the URL via environment variable:
+Then run it against your agent:
 
 ```bash
-ASAP_AGENT_URL=https://your-agent.example.com pytest -m asap_compliance
+pytest test_agent.py --asap-agent-url https://your-agent.example.com
+```
+
+You can also give the URL in an environment variable:
+
+```bash
+ASAP_AGENT_URL=https://your-agent.example.com pytest test_agent.py
 ```
 
 ## Test Categories
@@ -30,7 +42,7 @@ ASAP_AGENT_URL=https://your-agent.example.com pytest -m asap_compliance
 |----------|------------------|
 | **handshake** | Agent reachable, health endpoint (200, application/json), manifest schema, signed manifest verification, version compatibility |
 | **schema** | Envelope, TaskRequest, TaskResponse, McpToolResult, MessageAck; `extra="forbid"` compliance |
-| **state** | Task state machine transitions (PENDING → RUNNING → COMPLETED/FAILED) |
+| **state** | Task state machine transitions (`submitted` → `working` → `completed`, `failed`, or `cancelled`, with `input_required` as a pause) |
 | **sla** | Task completes within timeout; progress schema valid (optional, requires echo skill) |
 
 ## Programmatic Usage
