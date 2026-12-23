@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependencies** — The `docutils` override is `>=0.23.1` (CVE-2026-144963, CVE-2026-144966). The package reaches the lock through the optional `[pydanticai]` extra.
+
 ## [2.6.1] - 2026-12-21
 
 **Security and correctness patch.** Two authorization fixes in the Python reference implementation, and a working default registry URL. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v260-to-v261).
