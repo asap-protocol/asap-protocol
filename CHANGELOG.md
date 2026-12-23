@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Dependencies** — The `docutils` override is `>=0.23.1` (CVE-2026-144963, CVE-2026-144966). The package reaches the lock through the optional `[pydanticai]` extra.
+- **Dependencies** — The `docutils` override is `>=0.23.1` (CVE-2026-144963, CVE-2026-144966). The package reaches the lock through the optional `[pydanticai]` extra. CI ignores the unfixed `pillow` advisory GHSA-rr9w-vmjp-9cg9 until a patched release ships.
 
 ## [2.6.1] - 2026-12-21
 
