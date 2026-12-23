@@ -340,7 +340,7 @@ The `a2a-bridge` live test copies the card key from the probe set, as the demo s
 
 ## See Also
 
-- [asap-compliance README](../../asap-compliance/README.md) — Package overview
+- [asap-compliance README](https://github.com/asap-protocol/asap-protocol/blob/main/asap-compliance/README.md) — Package overview
 - [Identity Signing](identity-signing.md) — How to sign manifests
 - [Testing](../testing.md) — General testing guide for ASAP development
 - [Interoperability](interoperability.md) — The A2A and HTTP MCP flows that the `a2a-bridge` and `mcp-auth-http` profiles check

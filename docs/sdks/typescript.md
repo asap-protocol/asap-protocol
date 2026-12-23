@@ -214,7 +214,7 @@ The **[`apps/example-nextjs`](https://github.com/asap-protocol/asap-protocol/tre
 
 ## See also
 
-- [TypeScript consumer starter](../../examples/starters/typescript-consumer/) — thin Node identity smoke (`examples/starters/typescript-consumer/`)
+- [TypeScript consumer starter](https://github.com/asap-protocol/asap-protocol/tree/main/examples/starters/typescript-consumer) — thin Node identity smoke (`examples/starters/typescript-consumer/`)
 - [Transport overview](../transport.md) — HTTP/SSE endpoints and versioning
 - [Error handling (Python-centric)](../error-handling.md) — taxonomy and JSON-RPC mapping
 - [Vercel AI SDK (Python gateway)](../guides/vercel-ai-sdk.md) — complementary server-side tools router
