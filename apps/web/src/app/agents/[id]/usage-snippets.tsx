@@ -1,54 +1,39 @@
 'use client';
 
-import type { RegistryAgent } from '@/types/registry';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Code2, Copy, Check } from 'lucide-react';
-import { useState, useCallback } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 interface UsageSnippetsProps {
     agentId: string;
-    agent: RegistryAgent;
+    endpoint?: string;
 }
-
-const firstSkillId = (agent: RegistryAgent): string =>
-    Array.isArray(agent.capabilities?.skills) && agent.capabilities.skills.length > 0
-        ? (agent.capabilities.skills[0] as { id: string }).id
-        : 'example-skill';
 
 const agentSlug = (id: string) => id?.split(':').pop() ?? 'agent';
 
-function openclawSnippetText(agentId: string, firstSkill: string): string {
-    return `# 1. Install the ASAP skill
-npx clawskills@latest install asap-openclaw-skill
+/** The TypeScript client takes the agent root URL, not its `/asap` endpoint. */
+const agentBaseUrl = (endpoint = 'https://agent.example.com'): string => endpoint.replace(/\/asap\/?$/, '');
 
-# 2. Add to openclaw.json (allow asap_invoke and use this agent)
-{
-  "agents": {
-    "list": [
-      {
-        "id": "main",
-        "tools": {
-          "allow": ["asap_invoke"]
-        }
-      }
-    ]
-  }
-}
+/** The Python SDK refuses every agent when this variable is not set. */
+const caKeyLines = (
+    <>
+        <span className="text-zinc-500"># Base64 public key of the CA that signs agent manifests</span>{'\n'}
+        <span className="text-indigo-400">export</span> ASAP_CA_PUBLIC_KEY=<span className="text-emerald-300">&quot;...&quot;</span>{'\n\n'}
+    </>
+);
 
-# 3. Call asap_invoke with urn="${agentId}", skill="${firstSkill}", input={ ... }`;
-}
-
-export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
+export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
     const [openclawCopied, setOpenclawCopied] = useState(false);
+    const openclawSnippetRef = useRef<HTMLPreElement>(null);
 
     const copyOpenclawSnippet = useCallback(async () => {
-        const text = openclawSnippetText(agentId, firstSkillId(agent));
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(openclawSnippetRef.current?.textContent ?? '');
         setOpenclawCopied(true);
         setTimeout(() => setOpenclawCopied(false), 2000);
-    }, [agentId, agent]);
+    }, []);
+
     return (
         <Card id="integration" className="scroll-mt-24 border-indigo-500/20 shadow-sm shadow-indigo-500/5">
             <CardHeader className="pb-3">
@@ -77,15 +62,16 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
                                 <span className="text-zinc-500"># 1. Install the client</span>{'\n'}
-                                <span className="text-indigo-400">npm</span> install @asap/client{'\n\n'}
-                                <span className="text-zinc-500"># 2. Connect and route requests</span>{'\n'}
-                                <span className="text-purple-400">import</span> {'{'} AsapClient {'}'} <span className="text-purple-400">from</span> <span className="text-emerald-300">&apos;@asap/client&apos;</span>;{'\n\n'}
-                                <span className="text-purple-400">const</span> client = <span className="text-purple-400">new</span> AsapClient();{'\n'}
-                                <span className="text-purple-400">await</span> client.connect(<span className="text-emerald-300">&apos;{agentId}&apos;</span>);{'\n\n'}
-                                <span className="text-purple-400">const</span> response = <span className="text-purple-400">await</span> client.sendTask({'{'}{'\n'}
-                                {'  '}skill: <span className="text-emerald-300">&apos;{firstSkillId(agent)}&apos;</span>,{'\n'}
-                                {'  '}input: {'{'}{'\n'}
-                                {'}'});
+                                <span className="text-indigo-400">npm</span> install @asap-protocol/client{'\n\n'}
+                                <span className="text-zinc-500"># 2. Identify your agent and list what this agent can do</span>{'\n'}
+                                <span className="text-purple-400">import</span> {'{'}{'\n'}
+                                {'  '}createAgent, createHost, listCapabilities, MemoryStorage,{'\n'}
+                                {'}'} <span className="text-purple-400">from</span> <span className="text-emerald-300">&apos;@asap-protocol/client&apos;</span>;{'\n\n'}
+                                <span className="text-purple-400">const</span> provider = <span className="text-purple-400">new</span> URL(<span className="text-emerald-300">&apos;{agentBaseUrl(endpoint)}&apos;</span>);{'\n'}
+                                <span className="text-purple-400">const</span> host = <span className="text-purple-400">await</span> createHost({'{'} storage: <span className="text-purple-400">new</span> MemoryStorage() {'}'});{'\n'}
+                                <span className="text-purple-400">const</span> me = <span className="text-purple-400">await</span> createAgent(host, {'{'} mode: <span className="text-emerald-300">&apos;delegated&apos;</span> {'}'});{'\n\n'}
+                                <span className="text-purple-400">const</span> agentJwt = <span className="text-purple-400">await</span> me.signAgentJwt({'{'} aud: provider.origin {'}'});{'\n'}
+                                <span className="text-purple-400">const</span> {'{'} capabilities {'}'} = <span className="text-purple-400">await</span> listCapabilities(provider, {'{'} agentJwt {'}'});
                             </pre>
                         </div>
                     </TabsContent>
@@ -93,14 +79,14 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                     <TabsContent value="langchain" className="mt-6 sm:mt-7">
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
-                                <span className="text-zinc-500"># 1. Install the provider</span>{'\n'}
-                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[langchain]&quot;</span>{'\n\n'}
-                                <span className="text-zinc-500"># 2. Auto-discover tools</span>{'\n'}
-                                <span className="text-purple-400">from</span> asap.integrations.langchain <span className="text-purple-400">import</span> AsapToolProvider{'\n\n'}
-                                provider = AsapToolProvider(){'\n'}
-                                tools = provider.get_tools(agent_id=<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
-                                <span className="text-zinc-500"># 3. Use with agent</span>{'\n'}
-                                agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION)
+                                <span className="text-zinc-500"># 1. Install the integration</span>{'\n'}
+                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[langchain]&quot;</span>{'\n'}
+                                {caKeyLines}
+                                <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>{'\n'}
+                                <span className="text-purple-400">from</span> asap.integrations.langchain <span className="text-purple-400">import</span> LangChainAsapTool{'\n\n'}
+                                asap_tool = LangChainAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>, name=<span className="text-emerald-300">&quot;{agentSlug(agentId)}&quot;</span>){'\n\n'}
+                                <span className="text-zinc-500"># 3. Give the tool to your chat model</span>{'\n'}
+                                llm_with_tools = llm.bind_tools([asap_tool])
                             </pre>
                         </div>
                     </TabsContent>
@@ -108,14 +94,14 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                     <TabsContent value="llamaindex" className="mt-6 sm:mt-7">
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
-                                <span className="text-zinc-500"># 1. Install the provider</span>{'\n'}
-                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[llamaindex]&quot;</span>{'\n\n'}
-                                <span className="text-zinc-500"># 2. Import and use LlamaIndexAsapTool</span>{'\n'}
+                                <span className="text-zinc-500"># 1. Install the integration</span>{'\n'}
+                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[llamaindex]&quot;</span>{'\n'}
+                                {caKeyLines}
+                                <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>{'\n'}
                                 <span className="text-purple-400">from</span> asap.integrations.llamaindex <span className="text-purple-400">import</span> LlamaIndexAsapTool{'\n\n'}
-                                asap_tool = LlamaIndexAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n'}
-                                tools = [asap_tool]{'\n\n'}
-                                <span className="text-zinc-500"># 3. Use with LlamaIndex agent / query engine</span>{'\n'}
-                                response = index.as_query_engine(tools=tools).query(<span className="text-emerald-300">&quot;Your query&quot;</span>)
+                                asap_tool = LlamaIndexAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
+                                <span className="text-zinc-500"># 3. Call the agent</span>{'\n'}
+                                result = asap_tool.call(input={'{'}<span className="text-emerald-300">&quot;query&quot;</span>: <span className="text-emerald-300">&quot;Your query&quot;</span>{'}'})
                             </pre>
                         </div>
                     </TabsContent>
@@ -123,14 +109,19 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                     <TabsContent value="crewai" className="mt-6 sm:mt-7">
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
-                                <span className="text-zinc-500"># 1. Install the provider</span>{'\n'}
-                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[crewai]&quot;</span>{'\n\n'}
-                                <span className="text-zinc-500"># 2. Import and use</span>{'\n'}
-                                <span className="text-purple-400">from</span> asap.integrations.crewai <span className="text-purple-400">import</span> get_crewai_tools{'\n\n'}
-                                asap_tools = get_crewai_tools(agent_id=<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
+                                <span className="text-zinc-500"># 1. Install the integration</span>{'\n'}
+                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[crewai]&quot;</span>{'\n'}
+                                {caKeyLines}
+                                <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>{'\n'}
+                                <span className="text-purple-400">from</span> crewai <span className="text-purple-400">import</span> Agent{'\n'}
+                                <span className="text-purple-400">from</span> asap.integrations.crewai <span className="text-purple-400">import</span> CrewAIAsapTool{'\n\n'}
+                                asap_tool = CrewAIAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
+                                <span className="text-zinc-500"># 3. Give the tool to a crew member</span>{'\n'}
                                 researcher = Agent({'\n'}
-                                {'    '}role=<span className="text-emerald-300">&apos;Researcher&apos;</span>,{'\n'}
-                                {'    '}tools=asap_tools{'\n'}
+                                {'    '}role=<span className="text-emerald-300">&quot;Researcher&quot;</span>,{'\n'}
+                                {'    '}goal=<span className="text-emerald-300">&quot;Answer the question&quot;</span>,{'\n'}
+                                {'    '}backstory=<span className="text-emerald-300">&quot;You delegate work to ASAP agents.&quot;</span>,{'\n'}
+                                {'    '}tools=[asap_tool],{'\n'}
                                 )
                             </pre>
                         </div>
@@ -139,12 +130,15 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                     <TabsContent value="smolagents" className="mt-6 sm:mt-7">
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
-                                <span className="text-zinc-500"># 1. Install the provider</span>{'\n'}
-                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[smolagents]&quot;</span>{'\n\n'}
-                                <span className="text-zinc-500"># 2. Import and use SmolAgentsAsapTool</span>{'\n'}
+                                <span className="text-zinc-500"># 1. Install the integration</span>{'\n'}
+                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[smolagents]&quot;</span>{'\n'}
+                                {caKeyLines}
+                                <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>{'\n'}
+                                <span className="text-purple-400">from</span> smolagents <span className="text-purple-400">import</span> CodeAgent{'\n'}
                                 <span className="text-purple-400">from</span> asap.integrations.smolagents <span className="text-purple-400">import</span> SmolAgentsAsapTool{'\n\n'}
-                                asap_tool = SmolAgentsAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n'}
-                                agent = Agent(tools=[asap_tool], ...)
+                                asap_tool = SmolAgentsAsapTool(<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
+                                <span className="text-zinc-500"># 3. Give the tool to an agent</span>{'\n'}
+                                agent = CodeAgent(tools=[asap_tool], model=model)
                             </pre>
                         </div>
                     </TabsContent>
@@ -152,14 +146,15 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                     <TabsContent value="pydanticai" className="mt-6 sm:mt-7">
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
-                                <span className="text-zinc-500"># 1. Install the provider</span>{'\n'}
-                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[pydanticai]&quot;</span>{'\n\n'}
-                                <span className="text-zinc-500"># 2. Connect via PydanticAI</span>{'\n'}
+                                <span className="text-zinc-500"># 1. Install the integration</span>{'\n'}
+                                <span className="text-indigo-400">pip</span> install <span className="text-emerald-300">&quot;asap-protocol[pydanticai]&quot;</span>{'\n'}
+                                {caKeyLines}
+                                <span className="text-zinc-500"># 2. Give the agent to PydanticAI as a tool</span>{'\n'}
                                 <span className="text-purple-400">from</span> pydantic_ai <span className="text-purple-400">import</span> Agent{'\n'}
-                                <span className="text-purple-400">from</span> asap.integrations.pydanticai <span className="text-purple-400">import</span> register_asap_tools{'\n\n'}
-                                agent = Agent(model=<span className="text-emerald-300">&apos;openai:gpt-4o&apos;</span>){'\n'}
-                                register_asap_tools(agent, agent_id=<span className="text-emerald-300">&quot;{agentId}&quot;</span>){'\n\n'}
-                                result = agent.run_sync(<span className="text-emerald-300">&apos;Use the agent to solve this task&apos;</span>)
+                                <span className="text-purple-400">from</span> asap.integrations.pydanticai <span className="text-purple-400">import</span> asap_tool_for_urn{'\n\n'}
+                                asap_tool = asap_tool_for_urn(<span className="text-emerald-300">&quot;{agentId}&quot;</span>, name=<span className="text-emerald-300">&quot;{agentSlug(agentId)}&quot;</span>){'\n'}
+                                agent = Agent(<span className="text-emerald-300">&quot;openai:gpt-4o&quot;</span>, tools=[asap_tool]){'\n\n'}
+                                result = agent.run_sync(<span className="text-emerald-300">&quot;Use the tool to solve this task&quot;</span>)
                             </pre>
                         </div>
                     </TabsContent>
@@ -175,21 +170,17 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                             >
                                 {openclawCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                             </Button>
-                            <pre className="leading-relaxed pr-10">
-                                <span className="text-zinc-500"># 1. Install the ASAP skill</span>{'\n'}
-                                <span className="text-indigo-400">npx</span> clawskills@latest install asap-openclaw-skill{'\n\n'}
-                                <span className="text-zinc-500"># 2. Add to openclaw.json (allow asap_invoke and use this agent)</span>{'\n'}
-                                {'{'}{'\n'}
-                                {'  '}<span className="text-emerald-300">&quot;agents&quot;</span>: {'{'}{'\n'}
-                                {'    '}<span className="text-emerald-300">&quot;list&quot;</span>: [{'\n'}
-                                {'      '}<span className="text-emerald-300">&quot;id&quot;</span>: <span className="text-emerald-300">&quot;main&quot;</span>,{'\n'}
-                                {'      '}<span className="text-emerald-300">&quot;tools&quot;</span>: {'{'}{'\n'}
-                                {'        '}<span className="text-emerald-300">&quot;allow&quot;</span>: [<span className="text-emerald-300">&quot;asap_invoke&quot;</span>]{'\n'}
-                                {'      '}{'}'}{'\n'}
-                                {'    '}]{'\n'}
-                                {'  '}{'}'}{'\n'}
-                                {'}'}{'\n\n'}
-                                <span className="text-zinc-500"># 3. Call asap_invoke with urn=&quot;{agentId}&quot;, skill=&quot;{firstSkillId(agent)}&quot;, input= {'{'} ... {'}'}</span>
+                            <pre ref={openclawSnippetRef} className="leading-relaxed pr-10">
+                                <span className="text-zinc-500"># Add this agent to OpenClaw as an MCP tool.</span>{'\n'}
+                                <span className="text-zinc-500"># The key is the base64 public key of the CA that signs agent manifests.</span>{'\n'}
+                                <span className="text-indigo-400">openclaw</span> mcp add asap{' \\\n'}
+                                {'  '}--command uvx --connect-timeout 60{' \\\n'}
+                                {'  '}--env ASAP_CA_PUBLIC_KEY=<span className="text-emerald-300">&quot;...&quot;</span>{' \\\n'}
+                                {'  '}--arg --python --arg 3.13 --arg --from --arg <span className="text-emerald-300">&quot;asap-protocol[mcp]&quot;</span>{' \\\n'}
+                                {'  '}--arg asap-mcp-server{' \\\n'}
+                                {'  '}--arg --whitelist-urns --arg <span className="text-emerald-300">&quot;{agentId}&quot;</span>{'\n\n'}
+                                <span className="text-zinc-500"># Check that OpenClaw sees the ASAP tools</span>{'\n'}
+                                <span className="text-indigo-400">openclaw</span> mcp probe asap
                             </pre>
                         </div>
                     </TabsContent>
@@ -198,12 +189,17 @@ export function UsageSnippets({ agentId, agent }: UsageSnippetsProps) {
                         <div className="group relative rounded-md bg-zinc-950 p-4 font-mono text-sm text-zinc-300 border border-zinc-800 overflow-x-auto">
                             <pre className="leading-relaxed">
                                 <span className="text-zinc-500"># Use ASAP Protocol as an MCP Server (e.g. Claude Desktop)</span>{'\n'}
-                                <span className="text-zinc-500"># Add to your claude_desktop_config.json:</span>{'\n'}
+                                <span className="text-zinc-500"># Add to your claude_desktop_config.json. The key is the base64</span>{'\n'}
+                                <span className="text-zinc-500"># public key of the CA that signs agent manifests:</span>{'\n'}
                                 {'{'}{'\n'}
                                 {'  '}<span className="text-emerald-300">&quot;mcpServers&quot;</span>: {'{'}{'\n'}
                                 {'    '}<span className="text-emerald-300">&quot;asap-agent-{agentSlug(agentId)}&quot;</span>: {'{'}{'\n'}
                                 {'      '}<span className="text-emerald-300">&quot;command&quot;</span>: <span className="text-emerald-300">&quot;uvx&quot;</span>,{'\n'}
-                                {'      '}<span className="text-emerald-300">&quot;args&quot;</span>: [<span className="text-emerald-300">&quot;asap-protocol&quot;</span>, <span className="text-emerald-300">&quot;mcp&quot;</span>, <span className="text-emerald-300">&quot;--agent-id&quot;</span>, <span className="text-emerald-300">&quot;{agentId}&quot;</span>]{'\n'}
+                                {'      '}<span className="text-emerald-300">&quot;args&quot;</span>: [{'\n'}
+                                {'        '}<span className="text-emerald-300">&quot;--python&quot;</span>, <span className="text-emerald-300">&quot;3.13&quot;</span>, <span className="text-emerald-300">&quot;--from&quot;</span>, <span className="text-emerald-300">&quot;asap-protocol[mcp]&quot;</span>,{'\n'}
+                                {'        '}<span className="text-emerald-300">&quot;asap-mcp-server&quot;</span>, <span className="text-emerald-300">&quot;--whitelist-urns&quot;</span>, <span className="text-emerald-300">&quot;{agentId}&quot;</span>{'\n'}
+                                {'      '}],{'\n'}
+                                {'      '}<span className="text-emerald-300">&quot;env&quot;</span>: {'{'} <span className="text-emerald-300">&quot;ASAP_CA_PUBLIC_KEY&quot;</span>: <span className="text-emerald-300">&quot;...&quot;</span> {'}'}{'\n'}
                                 {'    '}{'}'}{'\n'}
                                 {'  '}{'}'}{'\n'}
                                 {'}'}
