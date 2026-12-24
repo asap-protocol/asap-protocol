@@ -7,7 +7,7 @@ This is a reference example. It has no support tier. It uses the A2A Python SDK 
 ## Prerequisites
 
 - Python 3.13 and [uv](https://github.com/astral-sh/uv).
-- From the repository root, run `uv sync`. The dev dependency group holds `a2a-sdk[signing]`. Outside this repository, install `asap-protocol` and `a2a-sdk[signing]>=1.3,<2`.
+- From the repository root, run `uv sync --extra mcp`. The dev dependency group holds `a2a-sdk[signing]`. The `mcp` extra installs `sse-starlette`, which `a2a-sdk` imports. Outside this repository, install `asap-protocol` and `a2a-sdk[signing]>=1.3,<2`.
 
 ## Smoke run
 
