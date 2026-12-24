@@ -9,11 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.6.2] - 2026-12-24
 
-**Correctness patch.** `ResolvedAgent.run()` in the Python client posts to the URL of the registry entry. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v261-to-v262).
+**Correctness patch.** `ResolvedAgent.run()` in the Python client posts to the URL of the registry entry, and `A2HClient` can send intents to an A2H gateway. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v261-to-v262).
 
 ### Fixed
 
 - **`ResolvedAgent.run()` URL** — `run()` now posts to the `endpoints.http` URL of the registry entry. Before, it added `/asap` to a URL that already ends in `/asap`, so the request went to `/asap/asap` and got 404. When an entry has no `manifest` URL, `MarketClient.resolve()` now looks for the manifest at the agent root, not under `/asap`. An `endpoints.http` value without `/asap` works as before.
+- **`A2HClient` intents** — `inform()`, `send_result()`, `authorize()`, `collect()`, and `escalate()` now send their request. Before, each call stopped with `TypeError: Object of type datetime is not JSON serializable`. `A2HApprovalProvider` and `A2HApprovalChannel` had the same failure, so an approval through A2H never reached the person.
 
 ### Changed
 

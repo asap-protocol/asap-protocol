@@ -15,8 +15,10 @@ Flow under test:
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from typing import Any
+
 import httpx
 import pytest
 
@@ -180,16 +182,18 @@ def gateway() -> GatewaySimulator:
 
 @pytest.fixture
 def client(gateway: GatewaySimulator) -> A2HClient:
-    """A2HClient wired to the gateway simulator via mocked httpx."""
-    c = A2HClient(GATEWAY_URL, api_key="test-a2h-key", agent_id="urn:asap:agent:demo")
+    """A2HClient whose real httpx requests go to the gateway simulator."""
 
-    async def patched_request(method: str, path: str, **kwargs: Any) -> httpx.Response:
-        response = await gateway.handle(method, f"{GATEWAY_URL}{path}", **kwargs)
-        response.raise_for_status()
-        return response
+    async def route(request: httpx.Request) -> httpx.Response:
+        kwargs = {"json": json.loads(request.content)} if request.content else {}
+        return await gateway.handle(request.method, str(request.url), **kwargs)
 
-    c._request = patched_request
-    return c
+    return A2HClient(
+        GATEWAY_URL,
+        api_key="test-a2h-key",
+        agent_id="urn:asap:agent:demo",
+        http_client=httpx.AsyncClient(transport=httpx.MockTransport(route)),
+    )
 
 
 class TestE2EDiscovery:
