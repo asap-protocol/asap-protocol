@@ -48,7 +48,7 @@ product/
 | **v2.5.4 — Distribution Loop** | **✅ Released (2026-07-18)** | `prd-v2.5.4-distribution-loop.md` | Homepage, starters, Build for agents, telemetry ops; tag [`v2.5.4`](https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.4) |
 | v2.5.5 and later v2.5.x patches | See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) | `CHANGELOG.md` | Security fixes, dependency floors, and regression tests. The v2.5.x feature train closed at 2.5.11. |
 | **Phase 0 reset** | Checkpoint from 2026-11-18 | [Roadmap](./prd/prd-roadmap.md) | The reset closed the v2.5.x feature train and introduced the release policy and support tiers. |
-| **v2.6.0 Interop** | **Current source version** (2.6.1) | [Interop PRD](./prd/prd-interop.md) | Signed A2A v1.0 Agent Cards, grants for external OAuth 2.1 access tokens, and `@asap-protocol/mcp-auth` for HTTP MCP servers. See the [interoperability guide](../docs/guides/interoperability.md). |
+| **v2.6.0 Interop** | **Current source version** (2.6.2) | [Interop PRD](./prd/prd-interop.md) | Signed A2A v1.0 Agent Cards, grants for external OAuth 2.1 access tokens, and `@asap-protocol/mcp-auth` for HTTP MCP servers. See the [interoperability guide](../docs/guides/interoperability.md). |
 | **v2.7.0 Spec profile** | **Next** | [Spec profile PRD](./prd/prd-spec-profile.md) | RFC 2119 profile for ASAP identity, capability grants, approvals, lifecycle, and errors. Each MUST will map to an `asap-compliance` check. |
 | Economy (product track) | 🔭 Long-term (triggers) | *(private)* | Settlement, billing; trigger-gated and not tied to library v3.0.0; ADR-21 free badge until launch |
 

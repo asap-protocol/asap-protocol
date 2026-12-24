@@ -25,7 +25,7 @@ export function HeroSection() {
             <div className="space-y-4">
               <Link
                 href="#interop"
-                data-cta={HOMEPAGE_HERO_CTA_IDS.releaseBadge261}
+                data-cta={HOMEPAGE_HERO_CTA_IDS.releaseBadge262}
                 aria-label={`Read the v${CURRENT_RELEASE_VERSION} ${CURRENT_RELEASE_TAGLINE} announcement`}
                 className={cn('inline-flex', EXTERNAL_LINK_FOCUS_CLASS)}
               >
