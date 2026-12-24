@@ -41,6 +41,14 @@ class TestBuildSeedAgents:
             assert len(e.skills) >= 1
             assert e.asap_version
 
+    def test_each_listing_says_that_it_is_a_sample_and_claims_no_verification(self) -> None:
+        agents = build_seed_agents(120)
+        assert len({e.name for e in agents}) == 120
+        for e in agents:
+            assert e.description.endswith("Sample listing, not a running agent.")
+            assert e.verification is None
+            assert "verified" not in e.tags
+
 
 class TestWriteRegistry:
     def test_written_file_validates_as_lite_registry(self, tmp_path: Path) -> None:

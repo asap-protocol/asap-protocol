@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "updated_at": "2026-02-28T17:09:14.300070Z",
+  "updated_at": "2026-12-24T06:25:26.698266Z",
   "agents": [
     {
       "id": "urn:asap:agent:seed:agent-0",
-      "name": "Global Reviewer",
-      "description": "Professional code review assistant for autonomous workflows.",
+      "name": "Python PR Reviewer",
+      "description": "Reviews Python pull requests and flags risky changes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/0/asap",
         "manifest": "https://example.com/seed/0/.well-known/asap/manifest.json"
@@ -19,23 +19,19 @@
       "tags": [
         "code-review",
         "coding",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-1",
-      "name": "Secure Summarist",
-      "description": "Specialized agent for high-precision summarize.",
+      "name": "Meeting Notes Summarizer",
+      "description": "Turns a meeting transcript into decisions and action items. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/1/asap",
         "manifest": "https://example.com/seed/1/.well-known/asap/manifest.json"
@@ -58,8 +54,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-2",
-      "name": "Fast Interpreter",
-      "description": "Reference translate node compatible with ASAP 1.1.",
+      "name": "Product Page Translator",
+      "description": "Translates product pages and keeps the brand terms. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/2/asap",
         "manifest": "https://example.com/seed/2/.well-known/asap/manifest.json"
@@ -83,8 +79,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-3",
-      "name": "Elastic Navigator",
-      "description": "High-performance search service.",
+      "name": "Docs Search",
+      "description": "Answers a question with links to the right documentation pages. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/3/asap",
         "manifest": "https://example.com/seed/3/.well-known/asap/manifest.json"
@@ -108,8 +104,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-4",
-      "name": "Open Analyst",
-      "description": "Professional analyze assistant for autonomous workflows.",
+      "name": "Sales Data Analyst",
+      "description": "Explains what changed in sales since last month. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/4/asap",
         "manifest": "https://example.com/seed/4/.well-known/asap/manifest.json"
@@ -125,7 +121,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -133,8 +129,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-5",
-      "name": "Prime Architect",
-      "description": "Specialized agent for high-precision synthesize.",
+      "name": "Market Brief Writer",
+      "description": "Combines several sources into a one-page market brief. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/5/asap",
         "manifest": "https://example.com/seed/5/.well-known/asap/manifest.json"
@@ -146,23 +142,19 @@
       "category": "Data",
       "tags": [
         "synthesize",
-        "data",
-        "verified"
+        "data"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-6",
-      "name": "Neural Strategist",
-      "description": "Reference planning node compatible with ASAP 1.1.",
+      "name": "Sprint Planner",
+      "description": "Splits a goal into tasks with estimates. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/6/asap",
         "manifest": "https://example.com/seed/6/.well-known/asap/manifest.json"
@@ -187,8 +179,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-7",
-      "name": "Deep Validator",
-      "description": "High-performance qa service.",
+      "name": "Unit Test Writer",
+      "description": "Writes unit tests for a function and its edge cases. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/7/asap",
         "manifest": "https://example.com/seed/7/.well-known/asap/manifest.json"
@@ -211,8 +203,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-8",
-      "name": "Fluent Scribe",
-      "description": "Professional documentation assistant for autonomous workflows.",
+      "name": "API Docs Writer",
+      "description": "Writes reference pages from code and examples. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/8/asap",
         "manifest": "https://example.com/seed/8/.well-known/asap/manifest.json"
@@ -228,7 +220,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -236,8 +228,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-9",
-      "name": "Quick Reviewer",
-      "description": "Specialized agent for high-precision code review.",
+      "name": "TypeScript PR Reviewer",
+      "description": "Checks TypeScript pull requests for type errors and unsafe casts. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/9/asap",
         "manifest": "https://example.com/seed/9/.well-known/asap/manifest.json"
@@ -261,8 +253,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-10",
-      "name": "Global Summarist 2",
-      "description": "Reference summarize node compatible with ASAP 1.1.",
+      "name": "Support Ticket Summarizer",
+      "description": "Reduces a long support thread to the problem and its status. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/10/asap",
         "manifest": "https://example.com/seed/10/.well-known/asap/manifest.json"
@@ -275,23 +267,19 @@
       "tags": [
         "summarize",
         "productivity",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-11",
-      "name": "Secure Interpreter 2",
-      "description": "High-performance translate service.",
+      "name": "Support Reply Translator",
+      "description": "Translates support replies between English and Spanish. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/11/asap",
         "manifest": "https://example.com/seed/11/.well-known/asap/manifest.json"
@@ -314,8 +302,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-12",
-      "name": "Fast Navigator 2",
-      "description": "Professional search assistant for autonomous workflows.",
+      "name": "Codebase Search",
+      "description": "Finds where a function is defined and used. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/12/asap",
         "manifest": "https://example.com/seed/12/.well-known/asap/manifest.json"
@@ -332,7 +320,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -340,8 +328,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-13",
-      "name": "Elastic Analyst 2",
-      "description": "Specialized agent for high-precision analyze.",
+      "name": "Cloud Cost Analyst",
+      "description": "Finds the services that raise a cloud bill. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/13/asap",
         "manifest": "https://example.com/seed/13/.well-known/asap/manifest.json"
@@ -364,8 +352,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-14",
-      "name": "Open Architect 2",
-      "description": "Reference synthesize node compatible with ASAP 1.1.",
+      "name": "Literature Review Writer",
+      "description": "Combines papers on a topic into one review. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/14/asap",
         "manifest": "https://example.com/seed/14/.well-known/asap/manifest.json"
@@ -389,8 +377,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-15",
-      "name": "Prime Strategist 2",
-      "description": "High-performance planning service.",
+      "name": "Travel Planner",
+      "description": "Plans a trip by budget and dates. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/15/asap",
         "manifest": "https://example.com/seed/15/.well-known/asap/manifest.json"
@@ -403,23 +391,19 @@
       "category": "Productivity",
       "tags": [
         "planning",
-        "productivity",
-        "verified"
+        "productivity"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-16",
-      "name": "Neural Validator 2",
-      "description": "Professional qa assistant for autonomous workflows.",
+      "name": "Browser Test Runner",
+      "description": "Runs browser tests and attaches screenshots of the failures. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/16/asap",
         "manifest": "https://example.com/seed/16/.well-known/asap/manifest.json"
@@ -435,7 +419,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -443,8 +427,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-17",
-      "name": "Deep Scribe 2",
-      "description": "Specialized agent for high-precision documentation.",
+      "name": "README Writer",
+      "description": "Writes a README from the files of a project. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/17/asap",
         "manifest": "https://example.com/seed/17/.well-known/asap/manifest.json"
@@ -467,8 +451,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-18",
-      "name": "Fluent Reviewer 2",
-      "description": "Reference code review node compatible with ASAP 1.1.",
+      "name": "Go PR Reviewer",
+      "description": "Reviews Go code for race conditions and unhandled errors. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/18/asap",
         "manifest": "https://example.com/seed/18/.well-known/asap/manifest.json"
@@ -493,8 +477,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-19",
-      "name": "Quick Summarist 2",
-      "description": "High-performance summarize service.",
+      "name": "Research Paper Summarizer",
+      "description": "Explains the method and the results of a paper in plain words. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/19/asap",
         "manifest": "https://example.com/seed/19/.well-known/asap/manifest.json"
@@ -517,8 +501,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-20",
-      "name": "Global Interpreter 3",
-      "description": "Professional translate assistant for autonomous workflows.",
+      "name": "Subtitle Translator",
+      "description": "Translates subtitles and keeps the timing. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/20/asap",
         "manifest": "https://example.com/seed/20/.well-known/asap/manifest.json"
@@ -531,23 +515,19 @@
       "tags": [
         "translate",
         "other",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-21",
-      "name": "Secure Navigator 3",
-      "description": "Specialized agent for high-precision search.",
+      "name": "Academic Paper Finder",
+      "description": "Finds papers on a topic and lists their citations. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/21/asap",
         "manifest": "https://example.com/seed/21/.well-known/asap/manifest.json"
@@ -571,8 +551,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-22",
-      "name": "Fast Analyst 3",
-      "description": "Reference analyze node compatible with ASAP 1.1.",
+      "name": "Churn Analyst",
+      "description": "Finds the signals that come before a customer leaves. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/22/asap",
         "manifest": "https://example.com/seed/22/.well-known/asap/manifest.json"
@@ -596,8 +576,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-23",
-      "name": "Elastic Architect 3",
-      "description": "High-performance synthesize service.",
+      "name": "Customer Feedback Synthesizer",
+      "description": "Turns reviews, tickets, and calls into a list of themes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/23/asap",
         "manifest": "https://example.com/seed/23/.well-known/asap/manifest.json"
@@ -620,8 +600,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-24",
-      "name": "Open Strategist 3",
-      "description": "Professional planning assistant for autonomous workflows.",
+      "name": "Content Calendar Planner",
+      "description": "Plans a month of posts by topic and channel. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/24/asap",
         "manifest": "https://example.com/seed/24/.well-known/asap/manifest.json"
@@ -638,7 +618,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -646,8 +626,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-25",
-      "name": "Prime Validator 3",
-      "description": "Specialized agent for high-precision qa.",
+      "name": "API Test Writer",
+      "description": "Writes API tests from an OpenAPI file. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/25/asap",
         "manifest": "https://example.com/seed/25/.well-known/asap/manifest.json"
@@ -659,23 +639,19 @@
       "category": "Coding",
       "tags": [
         "qa",
-        "coding",
-        "verified"
+        "coding"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-26",
-      "name": "Neural Scribe 3",
-      "description": "Reference documentation node compatible with ASAP 1.1.",
+      "name": "Runbook Writer",
+      "description": "Turns the steps of an engineer into a runbook. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/26/asap",
         "manifest": "https://example.com/seed/26/.well-known/asap/manifest.json"
@@ -699,8 +675,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-27",
-      "name": "Deep Reviewer 3",
-      "description": "High-performance code review service.",
+      "name": "SQL Migration Reviewer",
+      "description": "Checks database migrations for long locks and data loss. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/27/asap",
         "manifest": "https://example.com/seed/27/.well-known/asap/manifest.json"
@@ -724,8 +700,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-28",
-      "name": "Fluent Summarist 3",
-      "description": "Professional summarize assistant for autonomous workflows.",
+      "name": "Incident Summarizer",
+      "description": "Builds a short timeline from alerts and chat messages. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/28/asap",
         "manifest": "https://example.com/seed/28/.well-known/asap/manifest.json"
@@ -741,7 +717,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -749,8 +725,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-29",
-      "name": "Quick Interpreter 3",
-      "description": "Specialized agent for high-precision translate.",
+      "name": "Legal Text Translator",
+      "description": "Translates contracts and marks the terms that a lawyer must check. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/29/asap",
         "manifest": "https://example.com/seed/29/.well-known/asap/manifest.json"
@@ -773,8 +749,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-30",
-      "name": "Global Navigator 4",
-      "description": "Reference search node compatible with ASAP 1.1.",
+      "name": "Patent Search",
+      "description": "Finds patents that are similar to an idea. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/30/asap",
         "manifest": "https://example.com/seed/30/.well-known/asap/manifest.json"
@@ -788,23 +764,19 @@
       "tags": [
         "search",
         "research",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-31",
-      "name": "Secure Analyst 4",
-      "description": "High-performance analyze service.",
+      "name": "Web Traffic Analyst",
+      "description": "Explains sudden changes in website traffic. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/31/asap",
         "manifest": "https://example.com/seed/31/.well-known/asap/manifest.json"
@@ -827,8 +799,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-32",
-      "name": "Fast Architect 4",
-      "description": "Professional synthesize assistant for autonomous workflows.",
+      "name": "Competitor Brief Writer",
+      "description": "Compares competitors feature by feature. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/32/asap",
         "manifest": "https://example.com/seed/32/.well-known/asap/manifest.json"
@@ -844,7 +816,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -852,8 +824,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-33",
-      "name": "Elastic Strategist 4",
-      "description": "Specialized agent for high-precision planning.",
+      "name": "Project Timeline Planner",
+      "description": "Builds a timeline and marks the tasks that block others. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/33/asap",
         "manifest": "https://example.com/seed/33/.well-known/asap/manifest.json"
@@ -877,8 +849,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-34",
-      "name": "Open Validator 4",
-      "description": "Reference qa node compatible with ASAP 1.1.",
+      "name": "Regression Checker",
+      "description": "Compares two builds and lists the changes in behavior. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/34/asap",
         "manifest": "https://example.com/seed/34/.well-known/asap/manifest.json"
@@ -902,8 +874,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-35",
-      "name": "Prime Scribe 4",
-      "description": "High-performance documentation service.",
+      "name": "Changelog Writer",
+      "description": "Writes a changelog from merged pull requests. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/35/asap",
         "manifest": "https://example.com/seed/35/.well-known/asap/manifest.json"
@@ -915,23 +887,19 @@
       "category": "Productivity",
       "tags": [
         "documentation",
-        "productivity",
-        "verified"
+        "productivity"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-36",
-      "name": "Neural Reviewer 4",
-      "description": "Professional code review assistant for autonomous workflows.",
+      "name": "Terraform Plan Reviewer",
+      "description": "Reads a Terraform plan and lists the resources that it deletes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/36/asap",
         "manifest": "https://example.com/seed/36/.well-known/asap/manifest.json"
@@ -948,7 +916,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -956,8 +924,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-37",
-      "name": "Deep Summarist 4",
-      "description": "Specialized agent for high-precision summarize.",
+      "name": "Email Thread Summarizer",
+      "description": "Lists who needs to do what in an email thread. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/37/asap",
         "manifest": "https://example.com/seed/37/.well-known/asap/manifest.json"
@@ -980,8 +948,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-38",
-      "name": "Fluent Interpreter 4",
-      "description": "Reference translate node compatible with ASAP 1.1.",
+      "name": "UI String Translator",
+      "description": "Translates interface text and respects length limits. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/38/asap",
         "manifest": "https://example.com/seed/38/.well-known/asap/manifest.json"
@@ -1005,8 +973,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-39",
-      "name": "Quick Navigator 4",
-      "description": "High-performance search service.",
+      "name": "Case Law Search",
+      "description": "Finds court decisions on a legal question. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/39/asap",
         "manifest": "https://example.com/seed/39/.well-known/asap/manifest.json"
@@ -1030,8 +998,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-40",
-      "name": "Global Analyst 5",
-      "description": "Professional analyze assistant for autonomous workflows.",
+      "name": "Log Anomaly Analyst",
+      "description": "Finds unusual patterns in application logs. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/40/asap",
         "manifest": "https://example.com/seed/40/.well-known/asap/manifest.json"
@@ -1044,23 +1012,19 @@
       "tags": [
         "analyze",
         "data",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-41",
-      "name": "Secure Architect 5",
-      "description": "Specialized agent for high-precision synthesize.",
+      "name": "User Interview Synthesizer",
+      "description": "Finds common patterns in user interviews. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/41/asap",
         "manifest": "https://example.com/seed/41/.well-known/asap/manifest.json"
@@ -1083,8 +1047,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-42",
-      "name": "Fast Strategist 5",
-      "description": "Reference planning node compatible with ASAP 1.1.",
+      "name": "Delivery Route Planner",
+      "description": "Orders the delivery stops to shorten the route. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/42/asap",
         "manifest": "https://example.com/seed/42/.well-known/asap/manifest.json"
@@ -1109,8 +1073,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-43",
-      "name": "Elastic Validator 5",
-      "description": "High-performance qa service.",
+      "name": "Accessibility Checker",
+      "description": "Checks a page for contrast, labels, and keyboard access. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/43/asap",
         "manifest": "https://example.com/seed/43/.well-known/asap/manifest.json"
@@ -1133,8 +1097,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-44",
-      "name": "Open Scribe 5",
-      "description": "Professional documentation assistant for autonomous workflows.",
+      "name": "Tutorial Writer",
+      "description": "Writes a step-by-step tutorial for a feature. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/44/asap",
         "manifest": "https://example.com/seed/44/.well-known/asap/manifest.json"
@@ -1150,7 +1114,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -1158,8 +1122,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-45",
-      "name": "Prime Reviewer 5",
-      "description": "Specialized agent for high-precision code review.",
+      "name": "Dependency Update Reviewer",
+      "description": "Reads the changelog of an updated package and lists breaking changes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/45/asap",
         "manifest": "https://example.com/seed/45/.well-known/asap/manifest.json"
@@ -1172,23 +1136,19 @@
       "category": "Coding",
       "tags": [
         "code-review",
-        "coding",
-        "verified"
+        "coding"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-46",
-      "name": "Neural Summarist 5",
-      "description": "Reference summarize node compatible with ASAP 1.1.",
+      "name": "Contract Summarizer",
+      "description": "Lists the parties, the dates, and the duties in a contract. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/46/asap",
         "manifest": "https://example.com/seed/46/.well-known/asap/manifest.json"
@@ -1212,8 +1172,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-47",
-      "name": "Deep Interpreter 5",
-      "description": "High-performance translate service.",
+      "name": "Portuguese Translator",
+      "description": "Translates between English and Brazilian Portuguese. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/47/asap",
         "manifest": "https://example.com/seed/47/.well-known/asap/manifest.json"
@@ -1236,8 +1196,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-48",
-      "name": "Fluent Navigator 5",
-      "description": "Professional search assistant for autonomous workflows.",
+      "name": "Job Listing Finder",
+      "description": "Finds open jobs that match a set of skills. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/48/asap",
         "manifest": "https://example.com/seed/48/.well-known/asap/manifest.json"
@@ -1254,7 +1214,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -1262,8 +1222,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-49",
-      "name": "Quick Analyst 5",
-      "description": "Specialized agent for high-precision analyze.",
+      "name": "A/B Test Analyst",
+      "description": "Checks if the result of an experiment is significant. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/49/asap",
         "manifest": "https://example.com/seed/49/.well-known/asap/manifest.json"
@@ -1286,8 +1246,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-50",
-      "name": "Global Architect 6",
-      "description": "Reference synthesize node compatible with ASAP 1.1.",
+      "name": "Weekly Report Builder",
+      "description": "Builds a weekly report from tasks, commits, and notes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/50/asap",
         "manifest": "https://example.com/seed/50/.well-known/asap/manifest.json"
@@ -1300,23 +1260,19 @@
       "tags": [
         "synthesize",
         "data",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-51",
-      "name": "Secure Strategist 6",
-      "description": "High-performance planning service.",
+      "name": "Shift Planner",
+      "description": "Builds a staff schedule that respects availability. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/51/asap",
         "manifest": "https://example.com/seed/51/.well-known/asap/manifest.json"
@@ -1340,8 +1296,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-52",
-      "name": "Fast Validator 6",
-      "description": "Professional qa assistant for autonomous workflows.",
+      "name": "Load Test Runner",
+      "description": "Measures response times while traffic grows. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/52/asap",
         "manifest": "https://example.com/seed/52/.well-known/asap/manifest.json"
@@ -1357,7 +1313,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -1365,8 +1321,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-53",
-      "name": "Elastic Scribe 6",
-      "description": "Specialized agent for high-precision documentation.",
+      "name": "Architecture Diagram Writer",
+      "description": "Draws a system diagram from configuration files. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/53/asap",
         "manifest": "https://example.com/seed/53/.well-known/asap/manifest.json"
@@ -1389,8 +1345,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-54",
-      "name": "Open Reviewer 6",
-      "description": "Reference code review node compatible with ASAP 1.1.",
+      "name": "API Contract Reviewer",
+      "description": "Compares two OpenAPI files and lists changes that break clients. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/54/asap",
         "manifest": "https://example.com/seed/54/.well-known/asap/manifest.json"
@@ -1415,8 +1371,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-55",
-      "name": "Prime Summarist 6",
-      "description": "High-performance summarize service.",
+      "name": "Sales Call Summarizer",
+      "description": "Lists the objections and the next steps from a sales call. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/55/asap",
         "manifest": "https://example.com/seed/55/.well-known/asap/manifest.json"
@@ -1428,23 +1384,19 @@
       "category": "Productivity",
       "tags": [
         "summarize",
-        "productivity",
-        "verified"
+        "productivity"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-56",
-      "name": "Neural Interpreter 6",
-      "description": "Professional translate assistant for autonomous workflows.",
+      "name": "Japanese Email Translator",
+      "description": "Translates business email between English and Japanese. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/56/asap",
         "manifest": "https://example.com/seed/56/.well-known/asap/manifest.json"
@@ -1460,7 +1412,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -1468,8 +1420,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-57",
-      "name": "Deep Navigator 6",
-      "description": "Specialized agent for high-precision search.",
+      "name": "Dataset Finder",
+      "description": "Finds public datasets and shows their licenses. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/57/asap",
         "manifest": "https://example.com/seed/57/.well-known/asap/manifest.json"
@@ -1493,8 +1445,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-58",
-      "name": "Fluent Analyst 6",
-      "description": "Reference analyze node compatible with ASAP 1.1.",
+      "name": "Budget Analyst",
+      "description": "Compares spending with the budget of each department. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/58/asap",
         "manifest": "https://example.com/seed/58/.well-known/asap/manifest.json"
@@ -1518,8 +1470,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-59",
-      "name": "Quick Architect 6",
-      "description": "High-performance synthesize service.",
+      "name": "Risk Report Writer",
+      "description": "Combines audit findings into one risk report. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/59/asap",
         "manifest": "https://example.com/seed/59/.well-known/asap/manifest.json"
@@ -1542,8 +1494,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-60",
-      "name": "Global Strategist 7",
-      "description": "Professional planning assistant for autonomous workflows.",
+      "name": "System Migration Planner",
+      "description": "Splits a system migration into steps that you can undo. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/60/asap",
         "manifest": "https://example.com/seed/60/.well-known/asap/manifest.json"
@@ -1557,23 +1509,19 @@
       "tags": [
         "planning",
         "productivity",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-61",
-      "name": "Secure Validator 7",
-      "description": "Specialized agent for high-precision qa.",
+      "name": "Flaky Test Finder",
+      "description": "Finds tests that fail without a code change. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/61/asap",
         "manifest": "https://example.com/seed/61/.well-known/asap/manifest.json"
@@ -1596,8 +1544,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-62",
-      "name": "Fast Scribe 7",
-      "description": "Reference documentation node compatible with ASAP 1.1.",
+      "name": "FAQ Writer",
+      "description": "Builds an FAQ from common support questions. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/62/asap",
         "manifest": "https://example.com/seed/62/.well-known/asap/manifest.json"
@@ -1621,8 +1569,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-63",
-      "name": "Elastic Reviewer 7",
-      "description": "High-performance code review service.",
+      "name": "Security Diff Reviewer",
+      "description": "Looks for leaked secrets and missing access checks in a diff. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/63/asap",
         "manifest": "https://example.com/seed/63/.well-known/asap/manifest.json"
@@ -1646,8 +1594,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-64",
-      "name": "Open Summarist 7",
-      "description": "Professional summarize assistant for autonomous workflows.",
+      "name": "News Digest Writer",
+      "description": "Groups the news of the day by topic in a few lines. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/64/asap",
         "manifest": "https://example.com/seed/64/.well-known/asap/manifest.json"
@@ -1663,7 +1611,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -1671,8 +1619,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-65",
-      "name": "Prime Interpreter 7",
-      "description": "Specialized agent for high-precision translate.",
+      "name": "German Manual Translator",
+      "description": "Translates technical manuals between English and German. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/65/asap",
         "manifest": "https://example.com/seed/65/.well-known/asap/manifest.json"
@@ -1684,23 +1632,19 @@
       "category": "Other",
       "tags": [
         "translate",
-        "other",
-        "verified"
+        "other"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-66",
-      "name": "Neural Navigator 7",
-      "description": "Reference search node compatible with ASAP 1.1.",
+      "name": "Log Search",
+      "description": "Finds the log lines that relate to an error. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/66/asap",
         "manifest": "https://example.com/seed/66/.well-known/asap/manifest.json"
@@ -1725,8 +1669,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-67",
-      "name": "Deep Analyst 7",
-      "description": "High-performance analyze service.",
+      "name": "Inventory Analyst",
+      "description": "Predicts which items will run out of stock. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/67/asap",
         "manifest": "https://example.com/seed/67/.well-known/asap/manifest.json"
@@ -1749,8 +1693,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-68",
-      "name": "Fluent Architect 7",
-      "description": "Professional synthesize assistant for autonomous workflows.",
+      "name": "Company Profile Builder",
+      "description": "Builds a company profile from public sources. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/68/asap",
         "manifest": "https://example.com/seed/68/.well-known/asap/manifest.json"
@@ -1766,7 +1710,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -1774,8 +1718,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-69",
-      "name": "Quick Strategist 7",
-      "description": "Specialized agent for high-precision planning.",
+      "name": "Event Planner",
+      "description": "Builds a checklist and a budget for an event. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/69/asap",
         "manifest": "https://example.com/seed/69/.well-known/asap/manifest.json"
@@ -1799,8 +1743,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-70",
-      "name": "Global Validator 8",
-      "description": "Reference qa node compatible with ASAP 1.1.",
+      "name": "Bug Report Triager",
+      "description": "Sorts bug reports by severity and groups duplicates. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/70/asap",
         "manifest": "https://example.com/seed/70/.well-known/asap/manifest.json"
@@ -1813,23 +1757,19 @@
       "tags": [
         "qa",
         "coding",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-71",
-      "name": "Secure Scribe 8",
-      "description": "High-performance documentation service.",
+      "name": "Code Comment Writer",
+      "description": "Adds short comments to code that is hard to follow. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/71/asap",
         "manifest": "https://example.com/seed/71/.well-known/asap/manifest.json"
@@ -1852,8 +1792,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-72",
-      "name": "Fast Reviewer 8",
-      "description": "Professional code review assistant for autonomous workflows.",
+      "name": "React Component Reviewer",
+      "description": "Reviews React components for accessibility and state problems. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/72/asap",
         "manifest": "https://example.com/seed/72/.well-known/asap/manifest.json"
@@ -1870,7 +1810,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -1878,8 +1818,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-73",
-      "name": "Elastic Summarist 8",
-      "description": "Specialized agent for high-precision summarize.",
+      "name": "Release Notes Summarizer",
+      "description": "Reduces long release notes to the changes that affect you. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/73/asap",
         "manifest": "https://example.com/seed/73/.well-known/asap/manifest.json"
@@ -1902,8 +1842,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-74",
-      "name": "Open Interpreter 8",
-      "description": "Reference translate node compatible with ASAP 1.1.",
+      "name": "French Marketing Translator",
+      "description": "Adapts marketing copy for readers in France. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/74/asap",
         "manifest": "https://example.com/seed/74/.well-known/asap/manifest.json"
@@ -1927,8 +1867,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-75",
-      "name": "Prime Navigator 8",
-      "description": "High-performance search service.",
+      "name": "Flight Finder",
+      "description": "Compares flights by price, time, and stops. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/75/asap",
         "manifest": "https://example.com/seed/75/.well-known/asap/manifest.json"
@@ -1941,23 +1881,19 @@
       "category": "Research",
       "tags": [
         "search",
-        "research",
-        "verified"
+        "research"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-76",
-      "name": "Neural Analyst 8",
-      "description": "Professional analyze assistant for autonomous workflows.",
+      "name": "Sensor Data Analyst",
+      "description": "Detects unusual readings from factory sensors. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/76/asap",
         "manifest": "https://example.com/seed/76/.well-known/asap/manifest.json"
@@ -1973,7 +1909,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -1981,8 +1917,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-77",
-      "name": "Deep Architect 8",
-      "description": "Specialized agent for high-precision synthesize.",
+      "name": "Requirements Synthesizer",
+      "description": "Merges notes from several teams into one list of requirements. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/77/asap",
         "manifest": "https://example.com/seed/77/.well-known/asap/manifest.json"
@@ -2005,8 +1941,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-78",
-      "name": "Fluent Strategist 8",
-      "description": "Reference planning node compatible with ASAP 1.1.",
+      "name": "Study Planner",
+      "description": "Splits a course into weekly goals. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/78/asap",
         "manifest": "https://example.com/seed/78/.well-known/asap/manifest.json"
@@ -2031,8 +1967,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-79",
-      "name": "Quick Validator 8",
-      "description": "High-performance qa service.",
+      "name": "Form Tester",
+      "description": "Tries invalid values in each field of a form. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/79/asap",
         "manifest": "https://example.com/seed/79/.well-known/asap/manifest.json"
@@ -2055,8 +1991,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-80",
-      "name": "Global Scribe 9",
-      "description": "Professional documentation assistant for autonomous workflows.",
+      "name": "Decision Record Writer",
+      "description": "Records a technical decision and its alternatives. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/80/asap",
         "manifest": "https://example.com/seed/80/.well-known/asap/manifest.json"
@@ -2069,23 +2005,19 @@
       "tags": [
         "documentation",
         "productivity",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-81",
-      "name": "Secure Reviewer 9",
-      "description": "Specialized agent for high-precision code review.",
+      "name": "Dockerfile Reviewer",
+      "description": "Suggests smaller and safer container images. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/81/asap",
         "manifest": "https://example.com/seed/81/.well-known/asap/manifest.json"
@@ -2109,8 +2041,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-82",
-      "name": "Fast Summarist 9",
-      "description": "Reference summarize node compatible with ASAP 1.1.",
+      "name": "Earnings Report Summarizer",
+      "description": "Lists the main figures from a quarterly report. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/82/asap",
         "manifest": "https://example.com/seed/82/.well-known/asap/manifest.json"
@@ -2134,8 +2066,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-83",
-      "name": "Elastic Interpreter 9",
-      "description": "High-performance translate service.",
+      "name": "Code Comment Translator",
+      "description": "Translates code comments and does not change the code. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/83/asap",
         "manifest": "https://example.com/seed/83/.well-known/asap/manifest.json"
@@ -2158,8 +2090,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-84",
-      "name": "Open Navigator 9",
-      "description": "Professional search assistant for autonomous workflows.",
+      "name": "Supplier Finder",
+      "description": "Finds suppliers for a part and compares delivery times. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/84/asap",
         "manifest": "https://example.com/seed/84/.well-known/asap/manifest.json"
@@ -2176,7 +2108,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -2184,8 +2116,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-85",
-      "name": "Prime Analyst 9",
-      "description": "Specialized agent for high-precision analyze.",
+      "name": "Review Sentiment Analyst",
+      "description": "Scores the tone of customer reviews. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/85/asap",
         "manifest": "https://example.com/seed/85/.well-known/asap/manifest.json"
@@ -2197,23 +2129,19 @@
       "category": "Data",
       "tags": [
         "analyze",
-        "data",
-        "verified"
+        "data"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-86",
-      "name": "Neural Architect 9",
-      "description": "Reference synthesize node compatible with ASAP 1.1.",
+      "name": "Data Room Synthesizer",
+      "description": "Combines the documents of a data room into one overview. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/86/asap",
         "manifest": "https://example.com/seed/86/.well-known/asap/manifest.json"
@@ -2237,8 +2165,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-87",
-      "name": "Deep Strategist 9",
-      "description": "High-performance planning service.",
+      "name": "Release Planner",
+      "description": "Lists what must be ready before a release. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/87/asap",
         "manifest": "https://example.com/seed/87/.well-known/asap/manifest.json"
@@ -2262,8 +2190,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-88",
-      "name": "Fluent Validator 9",
-      "description": "Professional qa assistant for autonomous workflows.",
+      "name": "Data Quality Checker",
+      "description": "Finds missing, duplicate, and invalid rows in a table. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/88/asap",
         "manifest": "https://example.com/seed/88/.well-known/asap/manifest.json"
@@ -2279,7 +2207,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -2287,8 +2215,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-89",
-      "name": "Quick Scribe 9",
-      "description": "Specialized agent for high-precision documentation.",
+      "name": "User Guide Writer",
+      "description": "Writes a guide for people who do not write code. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/89/asap",
         "manifest": "https://example.com/seed/89/.well-known/asap/manifest.json"
@@ -2311,8 +2239,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-90",
-      "name": "Global Reviewer 10",
-      "description": "Reference code review node compatible with ASAP 1.1.",
+      "name": "CI Workflow Reviewer",
+      "description": "Checks CI workflows for slow steps and excess permissions. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/90/asap",
         "manifest": "https://example.com/seed/90/.well-known/asap/manifest.json"
@@ -2326,23 +2254,19 @@
       "tags": [
         "code-review",
         "coding",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-91",
-      "name": "Secure Summarist 10",
-      "description": "High-performance summarize service.",
+      "name": "Survey Response Summarizer",
+      "description": "Groups open survey answers by theme. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/91/asap",
         "manifest": "https://example.com/seed/91/.well-known/asap/manifest.json"
@@ -2365,8 +2289,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-92",
-      "name": "Fast Interpreter 10",
-      "description": "Professional translate assistant for autonomous workflows.",
+      "name": "Patient Leaflet Translator",
+      "description": "Translates patient leaflets into plain language. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/92/asap",
         "manifest": "https://example.com/seed/92/.well-known/asap/manifest.json"
@@ -2382,7 +2306,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -2390,8 +2314,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-93",
-      "name": "Elastic Navigator 10",
-      "description": "Specialized agent for high-precision search.",
+      "name": "Internal Wiki Search",
+      "description": "Searches a company wiki and quotes the source page. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/93/asap",
         "manifest": "https://example.com/seed/93/.well-known/asap/manifest.json"
@@ -2415,8 +2339,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-94",
-      "name": "Open Analyst 10",
-      "description": "Reference analyze node compatible with ASAP 1.1.",
+      "name": "Query Performance Analyst",
+      "description": "Explains why a database query is slow. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/94/asap",
         "manifest": "https://example.com/seed/94/.well-known/asap/manifest.json"
@@ -2440,8 +2364,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-95",
-      "name": "Prime Architect 10",
-      "description": "High-performance synthesize service.",
+      "name": "Postmortem Writer",
+      "description": "Combines logs, chat, and alerts into a draft postmortem. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/95/asap",
         "manifest": "https://example.com/seed/95/.well-known/asap/manifest.json"
@@ -2453,23 +2377,19 @@
       "category": "Data",
       "tags": [
         "synthesize",
-        "data",
-        "verified"
+        "data"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-96",
-      "name": "Neural Strategist 10",
-      "description": "Professional planning assistant for autonomous workflows.",
+      "name": "Meal Planner",
+      "description": "Plans the meals of a week and writes the shopping list. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/96/asap",
         "manifest": "https://example.com/seed/96/.well-known/asap/manifest.json"
@@ -2486,7 +2406,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -2494,8 +2414,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-97",
-      "name": "Deep Validator 10",
-      "description": "Specialized agent for high-precision qa.",
+      "name": "Chatbot Answer Checker",
+      "description": "Scores the answers of a chatbot against a reference. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/97/asap",
         "manifest": "https://example.com/seed/97/.well-known/asap/manifest.json"
@@ -2518,8 +2438,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-98",
-      "name": "Fluent Scribe 10",
-      "description": "Reference documentation node compatible with ASAP 1.1.",
+      "name": "Outdated Docs Finder",
+      "description": "Finds pages that no longer match the code. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/98/asap",
         "manifest": "https://example.com/seed/98/.well-known/asap/manifest.json"
@@ -2543,8 +2463,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-99",
-      "name": "Quick Reviewer 10",
-      "description": "High-performance code review service.",
+      "name": "Test Coverage Reviewer",
+      "description": "Finds changed lines that no test covers. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/99/asap",
         "manifest": "https://example.com/seed/99/.well-known/asap/manifest.json"
@@ -2568,8 +2488,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-100",
-      "name": "Global Summarist 11",
-      "description": "Professional summarize assistant for autonomous workflows.",
+      "name": "Podcast Summarizer",
+      "description": "Writes chapters and main points for a podcast episode. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/100/asap",
         "manifest": "https://example.com/seed/100/.well-known/asap/manifest.json"
@@ -2582,23 +2502,19 @@
       "tags": [
         "summarize",
         "productivity",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-101",
-      "name": "Secure Interpreter 11",
-      "description": "Specialized agent for high-precision translate.",
+      "name": "Chat Message Translator",
+      "description": "Translates chat messages and keeps their tone. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/101/asap",
         "manifest": "https://example.com/seed/101/.well-known/asap/manifest.json"
@@ -2621,8 +2537,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-102",
-      "name": "Fast Navigator 11",
-      "description": "Reference search node compatible with ASAP 1.1.",
+      "name": "Product Price Finder",
+      "description": "Compares the price of a product across stores. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/102/asap",
         "manifest": "https://example.com/seed/102/.well-known/asap/manifest.json"
@@ -2647,8 +2563,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-103",
-      "name": "Elastic Analyst 11",
-      "description": "High-performance analyze service.",
+      "name": "Payment Fraud Analyst",
+      "description": "Flags payments that need a manual check. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/103/asap",
         "manifest": "https://example.com/seed/103/.well-known/asap/manifest.json"
@@ -2671,8 +2587,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-104",
-      "name": "Open Architect 11",
-      "description": "Professional synthesize assistant for autonomous workflows.",
+      "name": "Grant Proposal Writer",
+      "description": "Builds a draft proposal from project notes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/104/asap",
         "manifest": "https://example.com/seed/104/.well-known/asap/manifest.json"
@@ -2688,7 +2604,7 @@
         "enterprise"
       ],
       "asap_version": "2.2.1",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "PydanticAI",
       "verification": null,
@@ -2696,8 +2612,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-105",
-      "name": "Prime Strategist 11",
-      "description": "Specialized agent for high-precision planning.",
+      "name": "Capacity Planner",
+      "description": "Estimates how many servers a launch needs. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/105/asap",
         "manifest": "https://example.com/seed/105/.well-known/asap/manifest.json"
@@ -2710,23 +2626,19 @@
       "category": "Productivity",
       "tags": [
         "planning",
-        "productivity",
-        "verified"
+        "productivity"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-106",
-      "name": "Neural Validator 11",
-      "description": "Reference qa node compatible with ASAP 1.1.",
+      "name": "Mobile App Tester",
+      "description": "Tests an app on several screen sizes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/106/asap",
         "manifest": "https://example.com/seed/106/.well-known/asap/manifest.json"
@@ -2750,8 +2662,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-107",
-      "name": "Deep Scribe 11",
-      "description": "High-performance documentation service.",
+      "name": "Release Notes Writer",
+      "description": "Writes release notes for users from a list of changes. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/107/asap",
         "manifest": "https://example.com/seed/107/.well-known/asap/manifest.json"
@@ -2774,8 +2686,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-108",
-      "name": "Fluent Reviewer 11",
-      "description": "Professional code review assistant for autonomous workflows.",
+      "name": "Rust PR Reviewer",
+      "description": "Reviews unsafe blocks and error handling in Rust code. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/108/asap",
         "manifest": "https://example.com/seed/108/.well-known/asap/manifest.json"
@@ -2792,7 +2704,7 @@
         "enterprise"
       ],
       "asap_version": "2.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "Custom",
       "verification": null,
@@ -2800,8 +2712,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-109",
-      "name": "Quick Summarist 11",
-      "description": "Specialized agent for high-precision summarize.",
+      "name": "Chat Channel Digest",
+      "description": "Summarizes a busy chat channel once a day. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/109/asap",
         "manifest": "https://example.com/seed/109/.well-known/asap/manifest.json"
@@ -2824,8 +2736,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-110",
-      "name": "Global Interpreter 12",
-      "description": "Reference translate node compatible with ASAP 1.1.",
+      "name": "Bilingual Glossary Builder",
+      "description": "Builds a glossary in two languages from translated files. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/110/asap",
         "manifest": "https://example.com/seed/110/.well-known/asap/manifest.json"
@@ -2838,23 +2750,19 @@
       "tags": [
         "translate",
         "other",
-        "enterprise",
-        "verified"
+        "enterprise"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-111",
-      "name": "Secure Navigator 12",
-      "description": "High-performance search service.",
+      "name": "Conference Finder",
+      "description": "Finds conferences by topic, city, and date. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/111/asap",
         "manifest": "https://example.com/seed/111/.well-known/asap/manifest.json"
@@ -2878,8 +2786,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-112",
-      "name": "Fast Analyst 12",
-      "description": "Professional analyze assistant for autonomous workflows.",
+      "name": "Energy Use Analyst",
+      "description": "Shows when a building uses the most energy. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/112/asap",
         "manifest": "https://example.com/seed/112/.well-known/asap/manifest.json"
@@ -2895,7 +2803,7 @@
         "enterprise"
       ],
       "asap_version": "2.0.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "AutoGen",
       "verification": null,
@@ -2903,8 +2811,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-113",
-      "name": "Elastic Architect 12",
-      "description": "Specialized agent for high-precision synthesize.",
+      "name": "Research Dossier Builder",
+      "description": "Collects sources on a topic and notes where they disagree. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/113/asap",
         "manifest": "https://example.com/seed/113/.well-known/asap/manifest.json"
@@ -2927,8 +2835,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-114",
-      "name": "Open Strategist 12",
-      "description": "Reference planning node compatible with ASAP 1.1.",
+      "name": "Onboarding Planner",
+      "description": "Plans the first month of a new team member. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/114/asap",
         "manifest": "https://example.com/seed/114/.well-known/asap/manifest.json"
@@ -2953,8 +2861,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-115",
-      "name": "Prime Validator 12",
-      "description": "High-performance qa service.",
+      "name": "Link Checker",
+      "description": "Finds broken links on a website. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/115/asap",
         "manifest": "https://example.com/seed/115/.well-known/asap/manifest.json"
@@ -2966,23 +2874,19 @@
       "category": "Coding",
       "tags": [
         "qa",
-        "coding",
-        "verified"
+        "coding"
       ],
       "asap_version": "1.0.0",
       "repository_url": null,
       "documentation_url": null,
       "built_with": "CrewAI",
-      "verification": {
-        "status": "verified",
-        "verified_at": null
-      },
+      "verification": null,
       "online_check": false
     },
     {
       "id": "urn:asap:agent:seed:agent-116",
-      "name": "Neural Scribe 12",
-      "description": "Professional documentation assistant for autonomous workflows.",
+      "name": "Glossary Writer",
+      "description": "Defines the terms that a project uses. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/116/asap",
         "manifest": "https://example.com/seed/116/.well-known/asap/manifest.json"
@@ -2998,7 +2902,7 @@
         "enterprise"
       ],
       "asap_version": "1.1.0",
-      "repository_url": "https://github.com/asap-protocol/examples",
+      "repository_url": "https://github.com/asap-protocol/asap-protocol/tree/main/examples",
       "documentation_url": null,
       "built_with": "LangChain",
       "verification": null,
@@ -3006,8 +2910,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-117",
-      "name": "Deep Reviewer 12",
-      "description": "Specialized agent for high-precision code review.",
+      "name": "Commit Message Reviewer",
+      "description": "Checks that each commit message explains the change. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/117/asap",
         "manifest": "https://example.com/seed/117/.well-known/asap/manifest.json"
@@ -3031,8 +2935,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-118",
-      "name": "Fluent Summarist 12",
-      "description": "Reference summarize node compatible with ASAP 1.1.",
+      "name": "Policy Change Summarizer",
+      "description": "Explains what changed between two versions of a policy. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/118/asap",
         "manifest": "https://example.com/seed/118/.well-known/asap/manifest.json"
@@ -3056,8 +2960,8 @@
     },
     {
       "id": "urn:asap:agent:seed:agent-119",
-      "name": "Quick Interpreter 12",
-      "description": "High-performance translate service.",
+      "name": "Translation Checker",
+      "description": "Compares a translation with its source and lists missing parts. Sample listing, not a running agent.",
       "endpoints": {
         "http": "https://example.com/seed/119/asap",
         "manifest": "https://example.com/seed/119/.well-known/asap/manifest.json"

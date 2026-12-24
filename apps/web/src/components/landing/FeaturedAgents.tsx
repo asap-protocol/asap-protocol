@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Manifest } from '@/types/protocol';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -25,10 +26,18 @@ export function FeaturedAgents({ agents }: FeaturedAgentsProps) {
       <div className="container mx-auto px-4 md:px-6">
         <div className="mb-10 flex flex-col gap-4 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Featured Agents
+            What a listing looks like
           </h2>
           <p className="mx-auto max-w-[600px] text-zinc-400">
-            Top-rated and highly trusted autonomous agents ready to integrate into your stack.
+            These sample listings show how agents appear in the registry. They do not run. To run an
+            agent, start from a{' '}
+            <Link
+              href="/#templates"
+              className="text-indigo-400 underline underline-offset-4 hover:text-indigo-300"
+            >
+              template
+            </Link>
+            .
           </p>
         </div>
 
@@ -48,7 +57,7 @@ export function FeaturedAgents({ agents }: FeaturedAgentsProps) {
                   className="basis-full pl-2 md:basis-1/2 md:pl-4 lg:basis-1/3"
                 >
                   <div className="p-1">
-                    <Card className="border-white/10 bg-zinc-950/50 backdrop-blur-sm transition-all hover:border-indigo-500/30 hover:bg-zinc-900/80 shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                    <Card className="border-white/10 bg-zinc-950/50 shadow-[0_0_15px_rgba(0,0,0,0.5)] backdrop-blur-sm transition-all hover:border-indigo-500/30 hover:bg-zinc-900/80">
                       <CardHeader className="pb-4">
                         <div className="mb-2 flex items-start justify-between">
                           <CardTitle className="line-clamp-1 text-xl text-white">
@@ -86,8 +95,8 @@ export function FeaturedAgents({ agents }: FeaturedAgentsProps) {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="border-white/10 bg-zinc-950 text-white hover:bg-zinc-800 hover:text-white sm:-left-12 -left-4" />
-            <CarouselNext className="border-white/10 bg-zinc-950 text-white hover:bg-zinc-800 hover:text-white sm:-right-12 -right-4" />
+            <CarouselPrevious className="-left-4 border-white/10 bg-zinc-950 text-white hover:bg-zinc-800 hover:text-white sm:-left-12" />
+            <CarouselNext className="-right-4 border-white/10 bg-zinc-950 text-white hover:bg-zinc-800 hover:text-white sm:-right-12" />
           </Carousel>
         </div>
       </div>
