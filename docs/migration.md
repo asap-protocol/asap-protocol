@@ -1113,8 +1113,8 @@ Scope: [prd-v2.5.4-distribution-loop.md](https://github.com/asap-protocol/asap-p
 ### Upgrading from v2.6.1 to v2.6.2
 
 **v2.6.2** is a maintenance patch for the Python package. It fixes the URL that
-`ResolvedAgent.run()` calls. The wire protocol, the manifest schema, and the
-package requirements are the same as in v2.6.1.
+`ResolvedAgent.run()` calls and the requests of `A2HClient`. The wire protocol,
+the manifest schema, and the package requirements are the same as in v2.6.1.
 
 #### Behavior changes (v2.6.2)
 
@@ -1122,6 +1122,7 @@ package requirements are the same as in v2.6.1.
 |--------|-----------------|------------|
 | **`run()` posts to the registry URL.** `ResolvedAgent.run()` sends the request to the `endpoints.http` URL of the registry entry. Before, it added `/asap` to a URL that already ends in `/asap`, and the agent answered 404. | Code that calls `run()` on an agent from `MarketClient.resolve()`. | No action. An `endpoints.http` URL without `/asap` works as before. If an agent serves ASAP at `/asap/asap`, put that full URL in `endpoints.http`. |
 | **Manifest URL from `endpoints.http`.** When an entry has no `manifest` URL, `MarketClient.resolve()` requests `/.well-known/asap/manifest.json` at the agent root. Before, it requested that path under `/asap`. | Registries with entries that have no `manifest` URL. | No action if the agent serves its manifest at the root, as `create_app` does. If the agent serves it at a different URL, add that URL to the entry as `manifest`. |
+| **`A2HClient` sends its requests.** `inform()`, `send_result()`, `authorize()`, `collect()`, and `escalate()` reach the A2H gateway. Before, each call raised `TypeError` before it sent the request. | Code that uses `A2HClient` or `A2HApprovalProvider`, and servers that set `identity_approval_a2h_channel`. | No action. If such a server is in use, people now get the approval requests, and their answers approve or deny the pending request. |
 
 #### Upgrade steps (v2.6.2)
 
