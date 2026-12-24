@@ -53,7 +53,7 @@ const TEMPLATES: {
   {
     name: 'A2A gateway',
     description: 'Serves an ASAP agent to A2A v1.0 clients, with a signed Agent Card.',
-    run: { command: 'uv run python -m examples.a2a_gateway.smoke' },
+    run: { command: 'uv run --extra mcp python -m examples.a2a_gateway.smoke' },
     href: githubTreeMain('examples/a2a_gateway'),
     dataCta: TEMPLATE_CTA_IDS.a2a,
   },
