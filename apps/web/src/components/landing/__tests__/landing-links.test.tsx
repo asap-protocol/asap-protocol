@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { DistLoopPrimaryCtas } from '@/components/landing/DistLoopPrimaryCtas';
 import { FeaturesSection } from '@/components/landing/FeaturesSection';
 import { HeroSection } from '@/components/landing/HeroSection';
+import { TemplatesSection } from '@/components/landing/TemplatesSection';
 import { WhatsNewRibbon } from '@/components/landing/WhatsNewRibbon';
 import {
   BUILD_FOR_AGENTS_GUIDE_URL,
@@ -12,6 +16,7 @@ import {
   STARTERS_URL,
   interopReleaseLinks,
 } from '@/lib/landing/dist-loop-links';
+import { TEMPLATE_CTA_IDS } from '@/lib/telemetry/homepage-cta-ids';
 
 vi.mock('@/components/ui/background-paths', () => ({
   BackgroundPaths: () => null,
@@ -107,6 +112,32 @@ describe('Dist Loop landing link contract', () => {
       BUILD_FOR_AGENTS_GUIDE_URL
     );
     expect(linkByCta(ribbon, 'docs-starters')).toHaveAttribute('href', STARTERS_URL);
+  });
+
+  it('links each template to repository code and shows a command that has a script', () => {
+    const { container } = render(<TemplatesSection />);
+    const inRepository = (path: string) => existsSync(resolve(process.cwd(), '../..', path));
+
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(Object.keys(TEMPLATE_CTA_IDS).length);
+    for (const link of links) {
+      const [, repoPath] =
+        link
+          .getAttribute('href')
+          ?.match(
+            /^https:\/\/github\.com\/asap-protocol\/asap-protocol\/(?:blob|tree)\/main\/(.+)$/
+          ) ?? [];
+      expect(repoPath).toBeDefined();
+      expect(inRepository(repoPath), repoPath).toBe(true);
+    }
+
+    const commands = [...container.querySelectorAll('li code')].map((code) => code.textContent);
+    expect(commands).toHaveLength(6);
+    for (const command of commands) {
+      const [, script, module] = command?.match(/ python (?:(\S+\.py)|-m (\S+))$/) ?? [];
+      const path = script ?? `${module.replace(/^asap\./, 'src.asap.').replaceAll('.', '/')}.py`;
+      expect(inRepository(path), path).toBe(true);
+    }
   });
 
   it('routes FeaturesSection cards to external GitHub docs, not /features/*', () => {
