@@ -72,6 +72,17 @@ export const WHATS_NEW_RIBBON_CTA_IDS = {
   releaseChangelog262: 'release-changelog-262',
 } as const;
 
+/** Links in the Templates section of the homepage. */
+export const TEMPLATE_CTA_IDS = {
+  echo: 'template-echo',
+  openclaw: 'template-openclaw',
+  openapi: 'template-openapi',
+  workflow: 'template-workflow',
+  mcp: 'template-mcp',
+  a2a: 'template-a2a',
+  streaming: 'template-streaming',
+} as const;
+
 /** How it Works section primary CTAs (guide + starters). */
 export const HOW_IT_WORKS_CTA_IDS = {
   buildForAgents: 'how-it-works-build-for-agents',
@@ -144,4 +155,5 @@ export const HOMEPAGE_CTA_IDS = [
   WHATS_NEW_RIBBON_CTA_IDS.docsMigration262,
   WHATS_NEW_RIBBON_CTA_IDS.releaseChangelog262,
   HOMEPAGE_HERO_CTA_IDS.releaseBadge262,
+  ...Object.values(TEMPLATE_CTA_IDS),
 ] as const;

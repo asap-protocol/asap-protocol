@@ -57,7 +57,7 @@ describe('homepage-cta-ids Dist Loop extensions', () => {
     expect(shell.has('release-changelog-github')).toBe(true);
   });
 
-  it('keeps earlier homepage_cta_ids indexes and appends the Interop ids', () => {
+  it('keeps earlier homepage_cta_ids indexes and appends the newer ids', () => {
     expect([...HOMEPAGE_CTA_IDS]).toEqual([
       'hero-release-badge',
       'hero-dist-loop-badge',
@@ -109,6 +109,13 @@ describe('homepage-cta-ids Dist Loop extensions', () => {
       'docs-migration-262',
       'release-changelog-262',
       'hero-release-262',
+      'template-echo',
+      'template-openclaw',
+      'template-openapi',
+      'template-workflow',
+      'template-mcp',
+      'template-a2a',
+      'template-streaming',
     ]);
   });
 });

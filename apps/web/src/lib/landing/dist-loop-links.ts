@@ -5,7 +5,7 @@
  * at repository files and directories.
  */
 
-const GITHUB_REPOSITORY = 'https://github.com/asap-protocol/asap-protocol';
+export const GITHUB_REPOSITORY = 'https://github.com/asap-protocol/asap-protocol';
 
 /** GitHub `blob/main` base for docs links. */
 export const GITHUB_BLOB_MAIN = `${GITHUB_REPOSITORY}/blob/main`;
