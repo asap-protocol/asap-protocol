@@ -9,7 +9,7 @@
 
 **Quick Info**: [Latest release](https://github.com/asap-protocol/asap-protocol/releases/latest) · PyPI [`asap-protocol`](https://pypi.org/project/asap-protocol/) | `Apache 2.0` | `Python 3.13+` | [Documentation](docs/index.md) | [Changelog](CHANGELOG.md)
 
-This source tree contains **v2.6.1**, a maintenance patch of v2.6.0 Interop. Check [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases), [PyPI](https://pypi.org/project/asap-protocol/#history), and [npm](https://www.npmjs.com/package/@asap-protocol/client) for published versions.
+This source tree contains **v2.6.2**, a maintenance patch of v2.6.0 Interop. Check [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases), [PyPI](https://pypi.org/project/asap-protocol/#history), and [npm](https://www.npmjs.com/package/@asap-protocol/client) for published versions.
 
 > 📦 **Install** — [`asap-protocol` on PyPI](https://pypi.org/project/asap-protocol/) (Python) · [`@asap-protocol/client` on npm](https://www.npmjs.com/package/@asap-protocol/client) (TypeScript)
 
@@ -87,7 +87,7 @@ npm install @asap-protocol/mastra@2.4.1 @asap-protocol/client @mastra/core zod
 npm install @asap-protocol/openai-agents@2.4.1 @asap-protocol/client @openai/agents zod
 ```
 
-See the [v2.6.0 upgrade guide](docs/migration.md#upgrading-from-v25x-to-v260) for Interop upgrade steps. The [v2.6.1 upgrade guide](docs/migration.md#upgrading-from-v260-to-v261) covers the 2.6.1 maintenance changes. Version 2.5.12 was not published. Its [maintenance changes](docs/migration.md#upgrading-from-v2511-to-v2512) ship in v2.6.0. Start a project with [Build for agents](docs/guides/build-for-agents.md) or the [starter examples](examples/starters/README.md).
+See the [v2.6.0 upgrade guide](docs/migration.md#upgrading-from-v25x-to-v260) for Interop upgrade steps. The [v2.6.1](docs/migration.md#upgrading-from-v260-to-v261) and [v2.6.2](docs/migration.md#upgrading-from-v261-to-v262) upgrade guides cover the maintenance changes since then. Version 2.5.12 was not published. Its [maintenance changes](docs/migration.md#upgrading-from-v2511-to-v2512) ship in v2.6.0. Start a project with [Build for agents](docs/guides/build-for-agents.md) or the [starter examples](examples/starters/README.md).
 
 ## Quick Start
 
