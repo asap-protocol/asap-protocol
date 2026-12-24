@@ -1,6 +1,6 @@
 site_name: ASAP Protocol
 site_description: A streamlined protocol for agent-to-agent communication
-site_url: https://asap-protocol.github.io/asap-protocol/
+site_url: https://docs.asap-protocol.com/
 repo_url: https://github.com/asap-protocol/asap-protocol
 repo_name: asap-protocol/asap-protocol
 
@@ -45,12 +45,17 @@ plugins:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
   - Home: index.md
   - SDKs:
       - TypeScript client: sdks/typescript.md
+      - Command line (CLI): cli.md
   - Integrations:
       - Support tiers: integrations/support-tiers.md
       - Mastra: integrations/mastra.md
@@ -58,6 +63,9 @@ nav:
       - Workflow connectors: integrations/workflow-connectors.md
       - Microsoft Agent Framework: integrations/microsoft-agent-framework.md
       - NeMo Agent Toolkit: integrations/nemo-agent-toolkit.md
+      - Vercel AI SDK: guides/vercel-ai-sdk.md
+      - OpenClaw: guides/openclaw-integration.md
+      - MCP tools: mcp-integration.md
   - Adapters:
       - OpenAPI: adapters/openapi.md
       - MCP Auth Bridge: adapters/mcp-auth-bridge.md
@@ -67,6 +75,23 @@ nav:
       - Multi-Agent Orchestration: tutorials/multi-agent.md
       - Building Resilient Agents: tutorials/resilience.md
       - Production Deployment Checklist: tutorials/production-checklist.md
+  - Capabilities:
+      - Overview: capabilities/index.md
+      - Escalation: capabilities/escalation.md
+      - WWW-Authenticate ASAP challenge: transport/asap-challenge.md
+  - Registry:
+      - Read the registry over HTTP: raw-fetch.md
+      - Lite Registry auto-registration: registry/auto-registration.md
+      - Verification review: guides/registry-verification-review.md
+      - ShellClaw registration: guides/shellclaw-registry.md
+      - ShellClaw registry example: examples/registry-shellclaw.md
+  - Security:
+      - Security guide: security.md
+      - v1.1 security model: security/v1.1-security-model.md
+      - Self-authorization prevention: security/self-authorization-prevention.md
+      - Mutual TLS: security/mtls.md
+      - Automation connector security: guides/automation-connector-security.md
+      - Audit log: audit.md
   - Architecture Decision Records:
       - Index: adr/README.md
       - ADR-001 ULID for ID Generation: adr/ADR-001-ulid-for-id-generation.md
@@ -86,29 +111,38 @@ nav:
       - ADR-015 Observability Design: adr/ADR-015-observability-design.md
       - ADR-016 Versioning Policy: adr/ADR-016-versioning-policy.md
       - ADR-017 Failure Injection: adr/ADR-017-failure-injection-strategy.md
+      - ADR-018 Streaming Transport: adr/ADR-018-streaming-transport.md
+      - ADR-019 Unified Versioning: adr/ADR-019-unified-versioning.md
   - Guides:
       - Build for agents: guides/build-for-agents.md
       - Interoperability (A2A, MCP): guides/interoperability.md
       - Identity Signing (v1.2): guides/identity-signing.md
-      - Compliance Testing (v1.2): guides/compliance-testing.md
+      - Compliance Testing: guides/compliance-testing.md
+      - Compliance in CI: ci-compliance.md
       - Migration v1.1 → v1.2: guides/migration-v1.1-to-v1.2.md
-      - Lite Registry auto-registration: registry/auto-registration.md
-      - Security: security.md
-      - Automation connector security: guides/automation-connector-security.md
       - State Management: state-management.md
       - Transport: transport.md
       - Metrics: metrics.md
       - Migration: migration.md
       - Testing: testing.md
+      - Agent failover and migration: best-practices/agent-failover-migration.md
       - Deployment (Kubernetes): deployment/kubernetes.md
       - Troubleshooting: troubleshooting.md
-  - API Reference:
-      - Models:
-          - Entities: api/models/entities.md
-          - Payloads: api/models/payloads.md
-          - Parts: api/models/parts.md
-      - Transport: api/transport.md
-      - State: api/state.md
+  - API Reference: api-reference.md
   - Observability: observability.md
   - Error Handling: error-handling.md
-  - Contributing: contributing.md
+  - Error Codes: error-codes.md
+  - Contributing: https://github.com/asap-protocol/asap-protocol/blob/main/CONTRIBUTING.md
+
+# `mkdocs build --strict` in CI fails on these.
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
+# Readable by URL and on GitHub, but not part of the menu.
+not_in_nav: |
+  /maintainers/
+  /adr/template.md

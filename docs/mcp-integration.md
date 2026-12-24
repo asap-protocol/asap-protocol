@@ -22,7 +22,7 @@ ASAP supports two complementary ways to combine MCP with agent communication. Pi
 | **Wire** | MCP JSON-RPC over stdio (`MCPServer` / `MCPClient`) | ASAP `Envelope` with `payload_type` `mcp_tool_call` / `mcp_tool_result` |
 | **Typical use** | IDE hosts (Claude Desktop, Cursor) launch your server as a subprocess | A2A agents invoke MCP tools on a remote peer via HTTP/WebSocket |
 | **Auth (v2.5.0)** | Opt-in via [`asap.mcp.auth.protect_server`](adapters/mcp-auth-bridge.md) — Agent JWT + capability grants on each `tools/call` | Existing ASAP transport auth (Host/Agent JWT, capability grants on the HTTP server) |
-| **Reference** | [`examples/mcp_auth_bridge/`](../examples/mcp_auth_bridge/) | [`src/asap/examples/mcp_integration.py`](../src/asap/examples/mcp_integration.py) (`McpToolCall` / `mcp_tool_call`) |
+| **Reference** | [`examples/mcp_auth_bridge/`](https://github.com/asap-protocol/asap-protocol/tree/main/examples/mcp_auth_bridge) | [`src/asap/examples/mcp_integration.py`](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/mcp_integration.py) (`McpToolCall` / `mcp_tool_call`) |
 
 ### Mode A: native stdio MCP + Auth Bridge
 
@@ -127,17 +127,28 @@ This way, Claude or Gemini can “see” your ASAP-backed tools and call them; y
 
 ## Demo
 
-A minimal demo that starts the built-in demo server (echo tool) and calls it:
+This script starts the built-in demo server (`asap.mcp.server_runner`, with one `echo` tool) as a subprocess, lists its tools, and calls `echo`:
 
-```bash
-PYTHONPATH=src uv run python examples/mcp_demo.py
+```python
+import asyncio
+import sys
+
+from asap.mcp import MCPClient
+
+
+async def main() -> None:
+    async with MCPClient([sys.executable, "-m", "asap.mcp.server_runner"]) as client:
+        print([tool.name for tool in await client.list_tools()])
+        result = await client.call_tool("echo", {"message": "hello"})
+        print(result.content)
+
+
+asyncio.run(main())
 ```
-
-The demo uses `MCPClient` to start `asap.mcp.server_runner` as a subprocess, performs initialize, lists tools, and calls the `echo` tool.
 
 ## Protocol version
 
-This implementation follows **MCP 2025-11-25**. For a short reference of the types and messages used, see [mcp-specs.md](../engineering/references/mcp-specs.md) in the repo.
+This implementation follows **MCP 2025-11-25**. For a short reference of the types and messages used, see [mcp-specs.md](https://github.com/asap-protocol/asap-protocol/blob/main/engineering/references/mcp-specs.md) in the repo.
 
 ## Related
 

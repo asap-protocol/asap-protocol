@@ -2,66 +2,42 @@
 
 This guide describes how to use ASAP Protocol agents with [OpenClaw](https://github.com/openclaw), an autonomous AI agent framework. Integration is available via:
 
-**Compatibility**: OpenClaw (clawskills), Node.js >= 18, ASAP Protocol 0.1+. Python bridge requires `asap-protocol` with optional `[openclaw]` extra.
-
-1. **OpenClaw Skill (Node.js plugin)**: Registers the `asap_invoke` tool so OpenClaw agents can call ASAP agents directly.
-2. **Python bridge**: `OpenClawAsapBridge` for hybrid pipelines combining OpenClawClient with MarketClient.
+1. **MCP server** (recommended): `asap-mcp-server` gives OpenClaw agents the tools `asap_discover` and `asap_invoke`.
+2. **Python bridge**: `OpenClawAsapBridge` for hybrid pipelines combining OpenClawClient with MarketClient. It requires the `[openclaw]` extra of `asap-protocol`.
+3. **OpenClaw Skill (Node.js plugin)**: source code only (see [OpenClaw Skill](#openclaw-skill-plugin)).
 
 ## Discover agents
 
 To find available ASAP agents and their skill IDs, use the **Lite Registry**:
 
 - **Web**: [ASAP Registry](https://www.asap-protocol.com/browse) (browse agents and copy URNs/skills).
-- **JSON**: `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The Python bridge uses this URL by default. For the OpenClaw skill, set `ASAP_REGISTRY_URL` to this URL, because the default URL of skill 1.0.0 answers 404.
+- **JSON**: `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`. The MCP server and the Python bridge use this URL by default. For the OpenClaw skill, set `ASAP_REGISTRY_URL` to this URL, because the default URL of skill 1.0.0 answers 404.
 
 Each agent lists its URN (e.g. `urn:asap:agent:my-agent`) and `capabilities.skills[].id` (e.g. `web_research`, `summarization`). Use these when calling `asap_invoke` or `run_asap`.
 
-## OpenClaw Skill (Plugin)
+## Trusted CA key
 
-### Installation
+The MCP server and the Python bridge verify the signed manifest of each agent before they call it. Set `ASAP_CA_PUBLIC_KEY` to the base64 Ed25519 public key of the certificate authority (CA) that signs the manifests that you trust. If the variable is not set, each call fails.
+
+## MCP Server
+
+You need the `openclaw` CLI and [uv](https://docs.astral.sh/uv/). Stop the OpenClaw Gateway first, because `openclaw mcp probe` does not work while the Gateway runs. Then add the server and list its tools:
 
 ```bash
-npx clawskills@latest install asap-openclaw-skill
+openclaw mcp add asap \
+  --command uvx --connect-timeout 60 \
+  --env ASAP_CA_PUBLIC_KEY="..." \
+  --arg --python --arg 3.13 --arg --from --arg "asap-protocol[mcp]" \
+  --arg asap-mcp-server \
+  --arg --whitelist-urns --arg "urn:asap:agent:my-agent"
+openclaw mcp probe asap
 ```
 
-Or add the package to your OpenClaw plugins directory and configure it.
+`--whitelist-urns` adds a tool for one agent. It does not limit `asap_invoke`, which can call each agent in the registry. The connection timeout is 60 seconds because the first start downloads the package.
 
-### Configuration
+## OpenClaw Skill (Plugin)
 
-Enable the tool in `openclaw.json`:
-
-```json5
-{
-  agents: {
-    list: [
-      {
-        id: "main",
-        tools: {
-          allow: ["asap_invoke"],
-        },
-      },
-    ],
-  },
-}
-```
-
-### Environment Variables
-
-| Variable          | Description                                                                 |
-|-------------------|-----------------------------------------------------------------------------|
-| `ASAP_REGISTRY_URL` | Registry URL. Set it to `https://raw.githubusercontent.com/asap-protocol/asap-protocol/main/registry.json`, because the default URL of skill 1.0.0 answers 404. |
-| `ASAP_AUTH_TOKEN`   | Bearer token for agents that require authentication                         |
-| `ASAP_REQUEST_TIMEOUT_MS` | Request timeout in ms for registry and agent calls (default: 30000) |
-
-### Usage
-
-Once enabled, your OpenClaw agent can call `asap_invoke` with:
-
-- **urn**: ASAP agent URN (e.g. `urn:asap:agent:my-agent`)
-- **skill**: Skill identifier from the agent manifest (e.g. `web_research`, `summarization`)
-- **input**: Optional key-value object for the skill input
-
-The tool resolves the URN via the Lite Registry, fetches the agent endpoint, and sends a JSON-RPC `task.request` to the ASAP agent.
+Current OpenClaw versions cannot install the `asap-openclaw-skill` package. Its [README](https://github.com/asap-protocol/asap-protocol/tree/main/packages/asap-openclaw-skill) gives the reason and the configuration. Use the [MCP server](#mcp-server) instead.
 
 ## Python Bridge (Hybrid Pipelines)
 

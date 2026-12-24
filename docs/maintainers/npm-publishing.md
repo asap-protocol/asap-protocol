@@ -6,11 +6,10 @@ Maintainer guide for scoped package bootstrap, Trusted Publishing (OIDC), and re
 
 - **GitHub org cutover**: [github-organization.md](./github-organization.md) — Trusted Publisher owner/repo, secrets, Pages, GHCR after transfer to `asap-protocol`.
 - **Hotfix runbook**: [hotfix.md](./hotfix.md) — a patch of one package from its own tag, branching, cherry-pick, emergency publish.
-- **Sprint notes (historical)**: [engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md](../../engineering/tasks/private/v2.3.1/sprint-S0-unblock-npm.md) — first-publish / OIDC troubleshooting narrative.
 
 ## Normal path (after bootstrap)
 
-- **Tags (one per package)**: since v2.6.0, each package publishes from its own tag. [.github/workflows/publish-typescript.yml](../../.github/workflows/publish-typescript.yml) runs `scripts/npm_publish_target.py`, which maps the tag to its package, and publishes only that package. The version comes from the package's `package.json`; the workflow never rewrites it. If the tag version differs from `package.json`, the job fails before it builds.
+- **Tags (one per package)**: since v2.6.0, each package publishes from its own tag. [.github/workflows/publish-typescript.yml](https://github.com/asap-protocol/asap-protocol/blob/main/.github/workflows/publish-typescript.yml) runs `scripts/npm_publish_target.py`, which maps the tag to its package, and publishes only that package. The version comes from the package's `package.json`; the workflow never rewrites it. If the tag version differs from `package.json`, the job fails before it builds.
 
   | Tag | Publishes |
   |-----|-----------|
@@ -18,6 +17,7 @@ Maintainer guide for scoped package bootstrap, Trusted Publishing (OIDC), and re
   | `mcp-auth-v<version>`, for example `mcp-auth-v0.1.0` | `@asap-protocol/mcp-auth` |
 
   The Python tag `v<version>` runs `release.yml` (PyPI and Docker) and publishes no npm package; its `v*` pattern does not match the npm tags. The `v2.3.*` and `v2.4.*` triggers are retired: they set one version on every package. `mastra` and `openai-agents` have no tag in v2.6.0 because they are not republished. To add a package, add an entry to `PACKAGES_BY_TAG_PREFIX` in the script, add its tag pattern to the workflow, and register the Trusted Publisher for it.
+
 - **Order**: bump `package.json` in a commit, merge it, then tag that commit and push the tag. Publish `client-v2.5.0` before `mcp-auth-v0.1.0`, because `mcp-auth` has the peer dependency `@asap-protocol/client` `^2.5.0`.
 - **Published dependency ranges**: `dependencies`, `peerDependencies`, and `optionalDependencies` must not hold a `workspace:` range, because `npm publish` does not rewrite it. The script refuses such a tag.
 - **Toolchain (GitHub-hosted)**: Trusted Publishing needs **npm CLI ≥ 11.5.1** and **Node.js ≥ 22.14** (see [npm: Trusted publishers](https://docs.npmjs.com/trusted-publishers/)). The workflow pins Node **22** and runs `npm install -g npm@11.5.1` before publish.
@@ -80,7 +80,7 @@ Allow several minutes for registry propagation after saving.
 - No secret named `NPM_TOKEN` is required for the current workflow (it does not reference a token).
 - If a legacy `NPM_TOKEN` secret still exists from earlier experiments, delete or rename it so **`NPM_TOKEN_EMERGENCY`** is the only stored npm classic credential.
 
-## § Emergency manual publish (OIDC broken)
+## Emergency manual publish (OIDC broken)
 
 When Trusted Publishing or GitHub OIDC fails but you must ship a fix:
 

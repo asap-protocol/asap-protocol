@@ -6,8 +6,8 @@
 # We inject vercel.json into site/ so Vercel skips deploying gh-pages.
 #
 # GitHub Pages: Settings → Pages → Source = Deploy from a branch →
-# Branch = `gh-pages` / folder = `/ (root)`. Canonical URL after first
-# successful deploy: https://asap-protocol.github.io/asap-protocol/
+# Branch = `gh-pages` / folder = `/ (root)`. Canonical URL:
+# https://docs.asap-protocol.com/ (setup: docs/maintainers/github-organization.md)
 name: Docs
 
 on:
@@ -44,3 +44,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
           force_orphan: true
+          # Each deploy replaces the whole branch. Without this line, it removes
+          # the custom domain.
+          cname: docs.asap-protocol.com

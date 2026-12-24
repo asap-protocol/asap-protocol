@@ -1,6 +1,6 @@
 # Registry Verification Review (Admin Guide)
 
-This guide is for maintainers who review **Verified badge** requests for agents in the ASAP Lite Registry. Verification is manual: requests arrive as GitHub issues; after review, you approve or reject via issue comments and (once the protocol schema supports it) update `registry.json`.
+This guide is for maintainers who review **Verified badge** requests for agents in the ASAP Lite Registry. Verification is manual: requests arrive as GitHub issues; after review, you approve or reject via issue comments and update `registry.json`.
 
 For the separate **self-service registration** path (bot PRs, Compliance Harness, optional squash auto-merge), see [Lite Registry auto-registration](../registry/auto-registration.md).
 
@@ -43,12 +43,12 @@ Use this to decide whether to approve or reject a verification request.
 
 ### 5. Decision
 
-- **Approve**: Comment on the issue that the agent is approved for the Verified badge. Once the protocol schema supports a `verification` field (see below), add the verification details to the agent in `registry.json`.
+- **Approve**: Comment on the issue that the agent is approved for the Verified badge. Then add the verification details to the agent in `registry.json` (see below).
 - **Reject**: Comment clearly why (e.g. “Agent not listed”, “Insufficient evidence of uptime”, “Could not verify contact”). Close the issue.
 
-## Updating the registry with verification (after schema support)
+## Updating the registry with verification
 
-Today, the registry and protocol schema do not yet define a `verification` field. When they do (see v2.0 roadmap):
+After you approve a request:
 
 1. Open `registry.json` in the repo.
 2. Find the agent entry by **id** (URN).
@@ -67,8 +67,6 @@ Today, the registry and protocol schema do not yet define a `verification` field
 
 4. Commit and push (or open a PR). The web app and clients can then show the Verified badge for that agent.
 
-Until the schema is updated, recording approval in the issue comment is sufficient; you can add the `verification` block to `registry.json` once the codebase supports it.
-
 ## Summary
 
 | Step | Action |
@@ -76,4 +74,4 @@ Until the schema is updated, recording approval in the issue comment is sufficie
 | Find requests | Issues with labels `verification-request`, `pending-review` |
 | Vet | Uptime/reliability evidence, code review if open source, contact/legitimacy |
 | Respond | Comment approve or reject; close the issue |
-| Persist (later) | After 3.6, add `verification` to the agent in `registry.json` |
+| Persist | Add `verification` to the agent in `registry.json` |

@@ -462,6 +462,7 @@ async def migrate_state(old_state_store, new_snapshot_store):
 ### Version History
 
 ASAP Protocol has evolved through the following releases:
+
 - **v0.1.0** (2026-01-23): Initial alpha release with core models, state management, and HTTP transport
 - **v0.3.0** (2026-01-26): Test infrastructure refactoring and stability improvements
 - **v0.5.0** (2026-01-28): Security-hardened release with authentication, DoS protection, and comprehensive security features
@@ -471,6 +472,7 @@ ASAP Protocol has evolved through the following releases:
 v0.5.0 is a **security-hardened release** with zero breaking changes. All existing code from v0.1.0 and v0.3.0 will work without modifications.
 
 **Upgrade Paths:**
+
 - **v0.1.0 → v0.5.0**: Direct upgrade supported (tested and verified)
 - **v0.3.0 → v0.5.0**: Direct upgrade supported (tested and verified)
 - **v0.1.0 → v0.3.0 → v0.5.0**: Sequential upgrade also supported
@@ -580,12 +582,14 @@ v0.5.0 is a **security-hardened release** with zero breaking changes. All existi
 #### What Changed Between Versions
 
 **v0.1.0 → v0.3.0** (2026-01-26):
+
 - Test infrastructure refactoring
 - Improved test stability and isolation
 - Fixed rate limiter initialization issues
 - Enhanced test organization (unit/integration/E2E separation)
 
 **v0.3.0 → v0.5.0** (2026-01-28):
+
 - Security hardening (authentication, DoS protection, replay prevention)
 - Retry logic with exponential backoff
 - Secure logging with automatic sanitization
@@ -597,7 +601,7 @@ v0.5.0 is a **security-hardened release** with zero breaking changes. All existi
 - See [Security Guide](security.md) for authentication setup
 - See [Transport Guide](transport.md) for retry configuration
 - Run compatibility tests: `tests/compatibility/test_v0_1_0_compatibility.py`
-- Guide for migrating from A2A, MCP, or older ASAP versions. See [CHANGELOG](../CHANGELOG.md) for version history.
+- Guide for migrating from A2A, MCP, or older ASAP versions. See [CHANGELOG](https://github.com/asap-protocol/asap-protocol/blob/main/CHANGELOG.md) for version history.
 
 ### Upgrading from v2.1.x to v2.2.0
 
@@ -642,7 +646,7 @@ v2.2.0 is a **Protocol Hardening** release. All features are additive — existi
    # After (async API)
    from asap.state.snapshot import AsyncSnapshotStore, create_async_snapshot_store
 
-   store = create_async_snapshot_store("sqlite:///data.db")
+   store = create_async_snapshot_store("sqlite", db_path="data.db")
    await store.save(snapshot)
    snapshot = await store.get(task_id)
    ```
@@ -672,7 +676,7 @@ v2.2.0 is a **Protocol Hardening** release. All features are additive — existi
    registry.register(CapabilityDefinition(
        name="task.execute",
        description="Execute tasks",
-       constraints_schema={"max_concurrent": {"type": "integer"}},
+       input_schema={"type": "object", "properties": {"max_concurrent": {"type": "integer"}}},
    ))
    ```
 
@@ -857,7 +861,7 @@ IdP are unchanged.
 
 ### Upgrading from v2.5.1 to v2.5.2
 
-**v2.5.2** is a security & correctness follow-up ([PRD](../product/prd/prd-v2.5.2-security-follow-up.md)).
+**v2.5.2** is a security & correctness follow-up ([PRD](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-v2.5.2-security-follow-up.md)).
 It may include small CLI surface trims and tighter ingress validation (e.g. rejecting
 unknown `config` / `metadata` keys) without changing the JSON-RPC envelope wire format.
 
@@ -926,7 +930,7 @@ startup. Operator tokens must:
 
 - carry scope ``asap:admin`` (``asap:execute`` alone yields 403); and
 - satisfy identity binding — the JWT custom claim (`ASAP_AUTH_CUSTOM_CLAIM`,
-  default `agent_id`) must equal the server `manifest.id`, or the subject must be
+  default `https://github.com/adriannoes/asap-protocol/agent_id`) must equal the server `manifest.id`, or the subject must be
   listed in `ASAP_AUTH_SUBJECT_MAP`. Human/operator IdP tokens without this claim
   get **403 identity mismatch** (same rule already applied to `/asap`).
 
@@ -1072,7 +1076,7 @@ See also [Troubleshooting Guide](troubleshooting.md) and
 turns adoption surfaces into a repeatable loop: homepage routing, thin starters,
 Build for agents guide, and maintainer telemetry ops. There are **no breaking
 changes** for envelope, JWT, or capability grant semantics relative to v2.5.3.
-Scope: [prd-v2.5.4-distribution-loop.md](../product/prd/prd-v2.5.4-distribution-loop.md).
+Scope: [prd-v2.5.4-distribution-loop.md](https://github.com/asap-protocol/asap-protocol/blob/main/product/prd/prd-v2.5.4-distribution-loop.md).
 
 #### What lands in v2.5.4
 
@@ -1103,6 +1107,30 @@ Scope: [prd-v2.5.4-distribution-loop.md](../product/prd/prd-v2.5.4-distribution-
 - **Wire protocol**: Unchanged from v2.5.3.
 - **Breaking changes**: None for Distribution Loop scope (docs / starters /
   homepage / maintainer telemetry).
+
+---
+
+### Upgrading from v2.6.1 to v2.6.2
+
+**v2.6.2** is a maintenance patch for the Python package. It fixes the URL that
+`ResolvedAgent.run()` calls and the requests of `A2HClient`. The wire protocol,
+the manifest schema, and the package requirements are the same as in v2.6.1.
+
+#### Behavior changes (v2.6.2)
+
+| Change | Who is affected | What to do |
+|--------|-----------------|------------|
+| **`run()` posts to the registry URL.** `ResolvedAgent.run()` sends the request to the `endpoints.http` URL of the registry entry. Before, it added `/asap` to a URL that already ends in `/asap`, and the agent answered 404. | Code that calls `run()` on an agent from `MarketClient.resolve()`. | No action. An `endpoints.http` URL without `/asap` works as before. If an agent serves ASAP at `/asap/asap`, put that full URL in `endpoints.http`. |
+| **Manifest URL from `endpoints.http`.** When an entry has no `manifest` URL, `MarketClient.resolve()` requests `/.well-known/asap/manifest.json` at the agent root. Before, it requested that path under `/asap`. | Registries with entries that have no `manifest` URL. | No action if the agent serves its manifest at the root, as `create_app` does. If the agent serves it at a different URL, add that URL to the entry as `manifest`. |
+| **`A2HClient` sends its requests.** `inform()`, `send_result()`, `authorize()`, `collect()`, and `escalate()` reach the A2H gateway. Before, each call raised `TypeError` before it sent the request. | Code that uses `A2HClient` or `A2HApprovalProvider`, and servers that set `identity_approval_a2h_channel`. | No action. If such a server is in use, people now get the approval requests, and their answers approve or deny the pending request. |
+
+#### Upgrade steps (v2.6.2)
+
+1. When [PyPI](https://pypi.org/project/asap-protocol/#history) lists 2.6.2, install it with
+   `pip install 'asap-protocol==2.6.2'` or `uv add 'asap-protocol==2.6.2'`.
+2. Restart each process that uses the package.
+
+The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 have no new version.
 
 ---
 
@@ -1223,7 +1251,9 @@ walks through each one.
 4. TypeScript: code that reads a private-key member other than `d` (for
    example `dp`) from `publicJwk` no longer type-checks with
    `@asap-protocol/client` 2.5.0; read only public members. Add
-   `@asap-protocol/mcp-auth` only to protect an HTTP MCP server.
+   `@asap-protocol/mcp-auth` only to protect an HTTP MCP server. These two
+   versions are not on npm yet. To get them,
+   [build them from source](adapters/mcp-auth-bridge.md#install).
 
 #### Backward compatibility (v2.6.0)
 
@@ -1242,6 +1272,9 @@ walks through each one.
 ---
 
 ### Upgrading from v2.5.11 to v2.5.12
+
+Version 2.5.12 was not published on PyPI. All of its changes ship in 2.6.0. If you
+use v2.5.11 or earlier, install 2.6.0 or later and read this section too.
 
 **v2.5.12** is a maintenance patch for authentication, authorization, and
 input validation in the Python reference implementation. The wire protocol
@@ -1274,8 +1307,7 @@ and manifest schema match v2.5.11. The table lists requests that v2.5.12 refuses
 
 #### Upgrade steps
 
-1. After [PyPI](https://pypi.org/project/asap-protocol/#history) lists 2.5.12, run
-   `pip install 'asap-protocol==2.5.12'` or `uv add 'asap-protocol==2.5.12'`.
+1. Follow [Upgrading from v2.5.x to v2.6.0](#upgrading-from-v25x-to-v260).
 2. Check your deployment against each row of the table above.
 3. TypeScript `@asap-protocol/*` packages remain at **2.4.1**.
 
@@ -1721,7 +1753,7 @@ code changes.
 - **Dependencies**: Raised `fastapi` floor to `>=0.136.1` (pulls
   `starlette>=1.0.1`, resolves **PYSEC-2026-161**); bumped transitive pins for
   `langchain-core`, `langsmith`, `python-multipart`, `urllib3`, `pip`, and
-  `smolagents`. See [SECURITY.md](../SECURITY.md).
+  `smolagents`. See [SECURITY.md](https://github.com/asap-protocol/asap-protocol/blob/main/SECURITY.md).
 
 #### Upgrade steps
 

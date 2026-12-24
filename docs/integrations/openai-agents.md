@@ -16,12 +16,12 @@ Expose ASAP **capabilities** as [**OpenAI Agents SDK**](https://openai.github.io
 |----------------|---------|
 | Node.js | **≥ 18** |
 | `@openai/agents` | **`^0.11.0`** (CI exercises **`latest`** + pinned **`0.11.4`**) |
-| `@asap-protocol/client` | **`^2.3.0`** |
+| `@asap-protocol/client` | **`^2.4.0`** |
 | `zod` | **`^4.1.8`** (matches `@openai/agents` peer; Zod 3 is not supported by this package) |
 
 ## Installation
 
-Published (when available):
+From npm:
 
 ```bash
 npm install @asap-protocol/openai-agents @asap-protocol/client @openai/agents zod

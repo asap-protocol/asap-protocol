@@ -22,7 +22,7 @@ def generate_id() -> str:
         A 26-character ULID string that is:
         - Globally unique
         - Lexicographically sortable by creation time when generated in different
-          milliseconds (within the same millisecond, order is not guaranteed)
+            milliseconds (within the same millisecond, order is not guaranteed)
         - URL-safe (uses Crockford's Base32 alphabet)
 
     Example:

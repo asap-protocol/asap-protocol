@@ -1,104 +1,147 @@
-"""A2H approval example: notify human and request authorization via A2H Gateway.
+"""Human approval: the agent asks a person before it acts.
 
-Demonstrates the ASAP + A2H integration flow:
-1. Create an A2HClient pointing to an A2H Gateway.
-2. Optionally discover gateway capabilities.
-3. Send an INFORM notification to the human.
-4. Send an AUTHORIZE request and wait for approval.
+The agent describes an action, waits for the decision, and acts only on an approval.
+Without ``--gateway-url``, a small A2H (Agent-to-Human) gateway runs in this process, and
+you answer in the terminal.
 
 Run:
     uv run python -m asap.examples.a2h_approval
-    uv run python -m asap.examples.a2h_approval --gateway-url http://localhost:3000
-    uv run python -m asap.examples.a2h_approval --gateway-url http://localhost:3000 --principal-id user@example.com
+    uv run python -m asap.examples.a2h_approval --gateway-url https://gateway.example.com
 
-To run against Twilio's local demo:
-    cd <a2h-repo>/demo && npm install && npm start
-    uv run python -m asap.examples.a2h_approval --gateway-url http://localhost:3000
+A remote gateway must follow the A2H v1.0 OpenAPI file:
+https://github.com/twilio-labs/Agent2Human/blob/main/a2h-protocol.yaml
+If it needs credentials, pass ``api_key`` or ``oauth_token`` to ``A2HClient``.
+
+An ASAP server can use the same provider to ask a person before it grants a capability.
+Pass ``create_app`` a store as ``identity_approval_store`` and
+``asap.auth.approval.A2HApprovalChannel(provider, store)``, with the same store, as
+``identity_approval_a2h_channel``.
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
-import logging
 from collections.abc import Sequence
+from datetime import datetime, timezone
 
 import httpx
+from fastapi import FastAPI
 
-from asap.integrations.a2h import A2HApprovalProvider, A2HClient
+from asap.handlers.hitl import ApprovalDecision
+from asap.integrations.a2h import (
+    A2HApprovalProvider,
+    A2HClient,
+    A2HMessage,
+    A2HResponse,
+    IntentResponse,
+    IntentType,
+    InteractionState,
+    InteractionStatus,
+)
+from asap.models.ids import generate_id
 
-logger = logging.getLogger(__name__)
-
-DEFAULT_GATEWAY_URL = "http://localhost:3000"
+LOCAL_GATEWAY_URL = "http://localhost"
 DEFAULT_PRINCIPAL_ID = "user@example.com"
 DEFAULT_AGENT_ID = "asap-demo-agent"
 
 
-async def run_approval_demo(gateway_url: str, principal_id: str) -> None:
-    """Discover gateway, send INFORM, then request AUTHORIZE approval."""
-    client = A2HClient(gateway_url, agent_id=DEFAULT_AGENT_ID)
-    provider = A2HApprovalProvider(client)
-
+def ask_in_terminal(question: str) -> ApprovalDecision:
+    """Return APPROVE only for an explicit yes."""
     try:
-        caps = await client.discover()
-        logger.info(
-            "a2h.discovery",
-            extra={"channels": caps.channels, "a2h_supported": caps.a2h_supported},
-        )
-    except httpx.HTTPError:
-        logger.warning("a2h.discovery_skipped", extra={"reason": "Gateway discovery not available"})
+        answer = input(f"{question} [y/N] ")
+    except EOFError:  # No terminal to answer in.
+        answer = ""
+    approved = answer.strip().lower() in {"y", "yes"}
+    return ApprovalDecision.APPROVE if approved else ApprovalDecision.DECLINE
 
-    try:
-        interaction_id = await provider.notify(
-            principal_id=principal_id,
-            body="ASAP agent is starting a task that requires your approval.",
-        )
-        logger.info("a2h.inform_sent", extra={"interaction_id": interaction_id})
-    except Exception:
-        logger.exception("a2h.inform_failed")
-        return
 
-    try:
-        result = await provider.request_approval(
-            context="Authorize agent to proceed with data processing task?",
-            principal_id=principal_id,
-            assurance_level="LOW",
-            timeout_seconds=60.0,
+def create_terminal_gateway() -> FastAPI:
+    """Serve the two A2H routes that an approval needs, with the terminal as the channel."""
+    app = FastAPI()
+    interactions: dict[str, InteractionStatus] = {}
+
+    @app.post("/v1/intent")
+    async def receive_intent(message: A2HMessage) -> IntentResponse:
+        body = message.render.body if message.render else ""
+        decision = None
+        if message.type is IntentType.AUTHORIZE:
+            # shortcut: blocks the event loop (Ctrl+C needs two presses), use a background task
+            # to serve more than one person.
+            decision = ask_in_terminal(body)
+        else:
+            print(f"Message to {message.principal_id}: {body}")
+
+        now = datetime.now(timezone.utc)
+        response = A2HResponse(decision=decision, decided_at=now) if decision else None
+        status = InteractionStatus(
+            interaction_id=generate_id(),
+            state=InteractionState.ANSWERED if response else InteractionState.SENT,
+            created_at=now,
+            updated_at=now,
+            response=response,
         )
-        logger.info(
-            "a2h.approval_result",
-            extra={
-                "decision": result.decision,
-                "interaction_id": result.interaction_id,
-            },
+        interactions[status.interaction_id] = status
+        return IntentResponse(
+            interaction_id=status.interaction_id,
+            state=status.state,
+            created_at=now,
+            ttl_sec=message.ttl_sec,
         )
-    except TimeoutError:
-        logger.error("a2h.approval_timeout", extra={"message": "Human did not respond in time"})
-    except Exception:
-        logger.exception("a2h.approval_failed")
+
+    @app.get("/v1/status/{interaction_id}")
+    async def get_status(interaction_id: str) -> InteractionStatus:
+        return interactions[interaction_id]
+
+    return app
+
+
+async def run_approval_demo(gateway_url: str | None, principal_id: str) -> None:
+    """Ask for approval, then act or stop."""
+    transport = None if gateway_url else httpx.ASGITransport(app=create_terminal_gateway())
+    async with httpx.AsyncClient(transport=transport) as http_client:
+        client = A2HClient(
+            gateway_url or LOCAL_GATEWAY_URL, agent_id=DEFAULT_AGENT_ID, http_client=http_client
+        )
+        provider = A2HApprovalProvider(client)
+
+        try:
+            result = await provider.request_approval(
+                context="The agent wants to send an invoice of $120 to Acme. Allow it?",
+                principal_id=principal_id,
+            )
+        except (httpx.HTTPError, TimeoutError, ValueError) as exc:
+            raise SystemExit(
+                f"No decision from {client.gateway_url}, so the agent did nothing: {exc}"
+            ) from exc
+
+        if result.decision != ApprovalDecision.APPROVE:
+            print("Declined. The agent did nothing.")
+            return
+
+        print("Approved. The agent acts now.")  # Put the real action here.
+        await provider.notify(principal_id=principal_id, body="The invoice is on its way.")
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
-    """Parse CLI arguments for the A2H approval demo."""
+    """Parse CLI arguments for the human approval demo."""
     parser = argparse.ArgumentParser(
-        description="A2H approval demo: notify human + request authorization via A2H Gateway.",
+        description="Human approval demo: the agent asks a person before it acts.",
     )
     parser.add_argument(
         "--gateway-url",
-        default=DEFAULT_GATEWAY_URL,
-        help=f"A2H gateway base URL (default: {DEFAULT_GATEWAY_URL})",
+        help="Base URL of an A2H gateway (default: a gateway in this process that asks here)",
     )
     parser.add_argument(
         "--principal-id",
         default=DEFAULT_PRINCIPAL_ID,
-        help=f"Human principal identifier (default: {DEFAULT_PRINCIPAL_ID})",
+        help=f"Person who decides, as the gateway knows them (default: {DEFAULT_PRINCIPAL_ID})",
     )
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Entry point for the A2H approval demo."""
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    """Entry point for the human approval demo."""
     args = parse_args(argv)
     asyncio.run(run_approval_demo(args.gateway_url, args.principal_id))
 

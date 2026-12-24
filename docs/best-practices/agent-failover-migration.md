@@ -15,7 +15,7 @@ ASAP provides protocol primitives for state persistence and transfer:
 
 Without a common approach, implementations diverge and failover/migration breaks across vendors. This document is **prescriptive**: follow these patterns for interoperable agent failover and migration.
 
-**Related**: [State Management Guide](../state-management.md), [state_migration example](../../src/asap/examples/state_migration.py), [agent_failover example](../../src/asap/examples/agent_failover.py).
+**Related**: [State Management Guide](../state-management.md), [state_migration example](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/state_migration.py), [agent_failover example](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/agent_failover.py).
 
 ---
 
@@ -181,7 +181,7 @@ if snapshot:
 
 ### 6.1 Moving state between two stores (in-process)
 
-This mirrors the official [state_migration](../../src/asap/examples/state_migration.py) example: export from one store, import into another (e.g. primary vs backup store).
+This mirrors the official [state_migration](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/state_migration.py) example: export from one store, import into another (e.g. primary vs backup store).
 
 ```python
 from datetime import datetime, timezone
@@ -282,4 +282,4 @@ def on_checkpoint(store: SnapshotStore, task_id: str, state: dict) -> None:
 - Use **StateQuery** / **StateRestore** (or shared storage) so state transfer is consistent across implementations.
 - Use **https://** (or **data:**) for artifact URIs that must survive failover.
 - Export **StateSnapshot** as JSON via `model_dump()` / `model_dump_json()` for backups or external systems.
-- Run the [state_migration](../../src/asap/examples/state_migration.py) example to validate the pattern end-to-end.
+- Run the [state_migration](https://github.com/asap-protocol/asap-protocol/blob/main/src/asap/examples/state_migration.py) example to validate the pattern end-to-end.

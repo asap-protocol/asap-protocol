@@ -5,9 +5,9 @@
 > **Version**: living index (not tied to one library version)
 > **Status**: ACTIVE
 > **Created**: 2026-11-18
-> **Last Updated**: 2026-11-24
+> **Last Updated**: 2026-12-24
 >
-> The current source version is **v2.6.0 Interop**. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library and the [changelog](../../CHANGELOG.md) for release history.
+> The current source version is **v2.6.2**, a maintenance patch of v2.6.0 Interop. **v2.7.0 Spec profile** is next. See [GitHub Releases](https://github.com/asap-protocol/asap-protocol/releases/latest) for the latest published library and the [changelog](../../CHANGELOG.md) for release history.
 > **Replaces**: [prd-v2.5-roadmap.md](./prd-v2.5-roadmap.md) (v2.5.x train index, **closed** 2026-11-18). From now on this file is the only public train index. New trains do not get their own index file.
 
 ---

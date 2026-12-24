@@ -87,7 +87,7 @@ Run agents individually:
 
 | Module | Description | Usage |
 |--------|-------------|--------|
-| **a2h_approval** | A2H approval: notify human + request authorization via A2H Gateway | `uv run python -m asap.examples.a2h_approval [--gateway-url URL] [--principal-id ID]` |
+| **a2h_approval** | Human approval: the agent asks a person before it acts. You answer in the terminal, or a remote A2H gateway asks | `uv run python -m asap.examples.a2h_approval [--gateway-url URL] [--principal-id ID]` |
 
 ### Authentication and rate limiting
 

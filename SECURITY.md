@@ -141,7 +141,7 @@ The `$sharp` override uses the direct dependency range for Next's nested copy. T
 
 **GHSA-27r3-jxmh-p828 (body-parser)**: The advisory range is `>=2.0.0 <2.4.0`. This lock does not install `body-parser`, Express, or `@modelcontextprotocol/sdk`. `shadcn` 4.23.0 depends on `@modelcontextprotocol/server` `^2.3.1` (lock 2.4.0), and that package depends on `@modelcontextprotocol/core` and `zod` only. The previous lock installed `body-parser` 2.4.0 through Express 5.3.0 and `@modelcontextprotocol/sdk` 1.32.1 (`shadcn` 4.22.1). The override `body-parser` `^2.4.0` stays so a later refresh that brings the SDK back cannot install 2.3.0. Production `npm audit --omit=dev` does not see this package.
 
-**GHSA-3f7j-7jwc-fxfj (systeminformation)**: `audit-ci` fails on `systeminformation` before 5.33.16 (vulnerable range `< 5.33.16`). The only parent is `@dotenvx/dotenvx` 1.75.1, which still depends on `systeminformation` `^5.22.11`, so 5.33.15 still satisfies that parent. The lock resolves 5.33.19. The override `systeminformation` `^5.33.16` keeps the next refresh on the patched line. This copy is dev-only; production `npm audit --omit=dev` does not see it.
+**GHSA-3f7j-7jwc-fxfj (systeminformation)**: `audit-ci` fails on `systeminformation` before 5.33.16 (vulnerable range `< 5.33.16`). The only parent is `@dotenvx/dotenvx` 1.75.1, which still depends on `systeminformation` `^5.22.11`, so 5.33.15 still satisfies that parent. The lock resolves 5.33.28. The override `systeminformation` `^5.33.16` keeps the next refresh on the patched line. This copy is dev-only; production `npm audit --omit=dev` does not see it.
 
 **GHSA-xjj6-f33q-929c (undici)**: `audit-ci` fails on `undici` 7.30.0 (range `>=7.18.0 <7.30.1`). The same release also covers GHSA-4qv8-2p9j-2685 and GHSA-f72v-6w45-q472. The override `^7.29.0` still resolved 7.30.0. The floor is `^7.30.1`. This copy is dev-only; production `npm audit --omit=dev` does not see it.
 
@@ -153,15 +153,17 @@ CI audits the locked environment with all Python extras installed. The CrewAI ex
 
 The LlamaIndex extra sets minimum versions for Banks, NLTK, and TinyTag in the wheel metadata. To run the same audit locally, use these commands.
 
-`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406` (matches CI).
+`uv sync --frozen --all-extras --dev` then `uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 --ignore-vuln GHSA-rr9w-vmjp-9cg9` (matches CI).
 
-Security floors live in `tool.uv.override-dependencies` (with per-CVE comments in `pyproject.toml`) so lock refreshes cannot regress them; recent additions: `mkdocs-material>=9.7.7` (PYSEC-2026-3864 / CVE-2026-73295), `pymdown-extensions>=11.0.1` (CVE-2026-61632), `pyasn1>=0.6.5` (CVE-2026-119194 / CVE-2026-119195 / CVE-2026-119196 / CVE-2026-119197), `aiohttp>=3.14.4,<4` (CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5), `certifi>=2026.10.19` (PYSEC-2026-4320), `pillow>=13.0.0` (Pillow 12.3.0 advisories fixed in 13.0.0), `mcp>=1.30.0,<2` (CVE-2026-59951), `opentelemetry-api>=1.45.2` (CVE-2026-126360 / CVE-2026-114603), `h2>=4.4.1` (PYSEC-2026-3628), and `brotli>=1.2.1` (PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35).
+Security floors live in `tool.uv.override-dependencies` (with per-CVE comments in `pyproject.toml`) so lock refreshes cannot regress them; recent additions: `mkdocs-material>=9.7.7` (PYSEC-2026-3864 / CVE-2026-73295), `pymdown-extensions>=11.0.1` (CVE-2026-61632), `pyasn1>=0.6.5` (CVE-2026-119194 / CVE-2026-119195 / CVE-2026-119196 / CVE-2026-119197), `aiohttp>=3.14.4,<4` (CVE-2026-111063–111066 / CVE-2026-111748–111750 / GHSA-2g87-pp6c-29x5), `certifi>=2026.10.19` (PYSEC-2026-4320), `pillow>=13.0.0` (Pillow 12.3.0 advisories fixed in 13.0.0), `mcp>=1.30.0,<2` (CVE-2026-59951), `opentelemetry-api>=1.45.2` (CVE-2026-126360 / CVE-2026-114603), `h2>=4.4.1` (PYSEC-2026-3628), `brotli>=1.2.1` (PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35), and `docutils>=0.23.1` (CVE-2026-144963 / CVE-2026-144966).
 
 **CVE-2026-114603 (opentelemetry-api)**: Resolved via direct floor and override (`opentelemetry-api>=1.45.1`; prior lock 1.39.1). `opentelemetry-sdk` 1.45.1 requires that API version, so the SDK, OTLP exporter, and instrumentation packages move to the matching `1.45.1` / `0.66b1` release.
 
 **CVE-2026-126360 (opentelemetry-api)**: Resolved via direct floor and override (`opentelemetry-api>=1.45.2`; prior lock 1.45.1). The SDK and OTLP exporter move to `1.45.2` and the instrumentation packages to the matching `0.66b2` release.
 
 **PYSEC-2026-4322 / GHSA-9v8h-qqgm-4m35 (brotli)**: Resolved by raising the pin to `brotli>=1.2.1` (direct dependency, `[dev]` extra, and override; prior lock 1.2.0). 1.2.0 is vulnerable to an out-of-bounds write in the decoder. Do not add a `pip-audit` ignore for these advisories.
+
+**CVE-2026-144963 / CVE-2026-144966 (docutils)**: Resolved via override (`docutils>=0.23.1`; prior lock 0.22.4). Transitive via the optional `[pydanticai]` extra (fastmcp). Do not add a `pip-audit` ignore for these advisories.
 
 **CVE-2026-4539 (Pygments)**: Resolved via override (`pygments>=2.20.0`; lock 2.20.0). 2.20.0 is the first release that fixes the AdlLexer ReDoS. Do not add a `pip-audit` ignore for this advisory.
 
@@ -199,9 +201,11 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406 (orjson, transitive via langsmith)**: OSV lists `last_affected` **3.13.0**, and **3.13.0** is the latest release on PyPI. CI ignores these until a patched wheel ships; remove the flags when `pip-audit` is clean without them.
 
+**GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (pillow, transitive via the optional `[llamaindex]`, `[crewai]`, and `[smolagents]` extras)**: OSV lists `last_affected` **13.0.0**, and **13.0.0** is the latest release on PyPI. An `ImageMath` division or modulo by `-1` on a crafted mode-`I` image stops the process. The repository does not import Pillow, and no installed package outside Pillow uses `ImageMath`. CI ignores this advisory until a patched release ships; then raise the `pillow` floor and remove the flag.
+
 **CVE-2026-45409 (idna)**. The constraint `idna>=3.15` fixes a denial of service in `idna.encode()` and lets HTTP clients require a newer version.
 
-**CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=10.21.3`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
+**CVE-2026-46338 (pymdown-extensions)**: Resolved via override (`pymdown-extensions>=11.0.1`) and `[docs]` extra floor — snippets `restrict_base_path` prefix bypass in mkdocs stack.
 
 **PYSEC-2026-89 (markdown, mkdocs stack)**: Resolved in **3.8.1**. The lock is `markdown` 3.10.2, and the override pins `markdown>=3.10.2`. Do not add a `pip-audit` ignore for this advisory.
 
@@ -223,7 +227,7 @@ Security floors live in `tool.uv.override-dependencies` (with per-CVE comments i
 
 **GHSA-7xgj-8392-5q4r (fastmcp)**: Resolved via override (`fastmcp>=3.4.10,<4`). `pydantic-ai` pulls FastMCP through the `fastmcp` extra on `pydantic-ai-slim`. 3.4.10 backports authorization of transformed components. Stay on 3.x; 4.x is a separate line. Do not add a `pip-audit` ignore for this advisory.
 
-CI audits `[crewai]` and `[llamaindex]` with the rest of `--all-extras`. As of 2026-12-21, `pip-audit` reports no findings from those graphs beyond the ignored `orjson` advisories.
+CI audits `[crewai]` and `[llamaindex]` with the rest of `--all-extras`. As of 2026-12-23, `pip-audit` reports no findings from those graphs beyond the ignored `orjson` and `pillow` advisories.
 
 **Optional `[telemetry]` extra**: Weekly PyPI stats use `pypistats`, declared under `[telemetry]` in `pyproject.toml` so default installs avoid that dependency graph. The composite `.github/actions/setup-python` step runs `uv sync --frozen --all-extras --dev`, which installs `[telemetry]` for workflows that use it (including the weekly telemetry job). When auditing **without** `--all-extras`, refresh an environment that includes telemetry before judging related CVEs:
 
@@ -246,8 +250,8 @@ We pin **upper bounds** on the security- and protocol-sensitive libraries listed
 | `cryptography` | `>=50.0.0,<51` | PYSEC-2026-3552 baseline (PKCS7); v47+ serialization API (Rust backend migration) |
 | `authlib` | `>=1.9.1,<2` | PYSEC-2026-4354–4360 / CVE-2026-96760 / CVE-2026-116672; v2 reworks JWS header policy |
 | `joserfc` | `>=1.7.6,<2` | CVE-2026-119283 / CVE-2026-119284; prior CVE-2026-48990 at >=1.6.7 |
-| `pyjwt` (override) | `>=2.12.0,<3` | CVE-2026-32597 baseline; v3 changes default `options` behavior for token introspection |
-| `webauthn` (optional extra) | `>=2.6,<3` | Assertion/attestation verification for SELF-002 |
+| `pyjwt` (override) | `>=2.14.0,<3` | PYSEC-2026-4140–4152 (prior: CVE-2026-32597 at `>=2.12.0`); v3 changes default `options` behavior for token introspection |
+| `webauthn` (optional extra) | `>=2.6,<4` | Assertion/attestation verification for SELF-002 |
 | `pydantic` | `>=2.12.5,<3` | Model validation contract across all payloads; v3 is a breaking rewrite |
 | `mcp` (optional extra + override) | `>=1.30.0,<2` | CVE-2026-59951 baseline; v2 replaces `mcp.server.fastmcp` and depends on `httpx2` |
 

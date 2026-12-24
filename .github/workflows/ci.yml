@@ -199,7 +199,7 @@ jobs:
         working-directory: asap-compliance
         run: uv run --project .. mypy --config-file ../pyproject.toml asap_compliance tests
       - name: Build docs
-        run: uv run mkdocs build
+        run: uv run mkdocs build --strict
 
   quality-web:
     name: quality (web)
@@ -446,8 +446,9 @@ jobs:
       - name: Setup Python
         uses: ./.github/actions/setup-python
       # PYSEC-2026-4403 / PYSEC-2026-4405 / PYSEC-2026-4406: orjson; OSV last_affected 3.13.0 and PyPI latest is 3.13.0 (see SECURITY.md).
+      # GHSA-rr9w-vmjp-9cg9: pillow; last_affected 13.0.0 and PyPI latest is 13.0.0 (see SECURITY.md).
       - name: Scan for vulnerabilities (pip-audit)
-        run: uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
+        run: uv run --no-sync pip-audit --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 --ignore-vuln GHSA-rr9w-vmjp-9cg9
       - name: Scan for security issues (bandit)
         run: uv run bandit -r src/ -ll
 

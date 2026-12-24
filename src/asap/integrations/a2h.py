@@ -311,7 +311,9 @@ class A2HClient:
 
     async def _send_intent(self, message: A2HMessage) -> IntentResponse:
         """POST /v1/intent and return the parsed IntentResponse."""
-        resp = await self._request("POST", "/v1/intent", json=message.model_dump(exclude_none=True))
+        resp = await self._request(
+            "POST", "/v1/intent", json=message.model_dump(mode="json", exclude_none=True)
+        )
         return IntentResponse.model_validate(resp.json())
 
     async def _poll_until_resolved(

@@ -11,6 +11,7 @@ import asyncio
 import time
 from datetime import datetime
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 from pydantic import Field, field_validator
@@ -304,6 +305,13 @@ def find_by_id(registry: LiteRegistry, agent_id: str) -> RegistryEntry | None:
         if e.id == agent_id:
             return e
     return None
+
+
+def agent_base_url(asap_endpoint: str) -> str:
+    """Return the agent root URL for an ASAP endpoint (``https://host/a/asap`` -> ``https://host/a``)."""
+    url = urlsplit(asap_endpoint)
+    path = url.path.rstrip("/").removesuffix("/asap").rstrip("/")
+    return urlunsplit((url.scheme, url.netloc, path, "", ""))
 
 
 def generate_registry_entry(

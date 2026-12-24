@@ -16,6 +16,7 @@ from asap.crypto.models import SignedManifest
 from asap.discovery.registry import (
     DEFAULT_REGISTRY_URL,
     RegistryEntry,
+    agent_base_url,
     find_by_id,
 )
 from asap.discovery.wellknown import WELLKNOWN_MANIFEST_PATH
@@ -47,13 +48,13 @@ def _manifest_url_from_entry(entry: RegistryEntry) -> str:
     manifest = entry.endpoints.get("manifest")
     if manifest:
         return manifest
-    http_base = entry.endpoints.get("http")
-    if not http_base:
+    http_endpoint = entry.endpoints.get("http")
+    if not http_endpoint:
         raise ValueError(
             f"Registry entry {entry.id} has no 'manifest' or 'http' endpoint. "
             f"endpoints={list(entry.endpoints.keys())}"
         )
-    return http_base.rstrip("/") + WELLKNOWN_MANIFEST_PATH
+    return agent_base_url(http_endpoint) + WELLKNOWN_MANIFEST_PATH
 
 
 class MarketClient:
@@ -158,7 +159,7 @@ class ResolvedAgent:
             raise ValueError(f"Agent {self.entry.id} has no 'http' endpoint; cannot run task.")
 
         token = auth_token if auth_token is not None else self.client.auth_token
-        async with ASAPClient(http_endpoint, auth_token=token) as transport:
+        async with ASAPClient(agent_base_url(http_endpoint), auth_token=token) as transport:
             response_envelope = await transport.send(envelope)
 
         resp_payload = response_envelope.payload

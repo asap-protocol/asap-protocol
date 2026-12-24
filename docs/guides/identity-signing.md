@@ -98,7 +98,7 @@ async with ASAPClient(
     manifest = await client.get_manifest()
 ```
 
-If the manifest is signed and includes `public_key`, the client can verify without pre-configuring trusted keys (trust level is still self-signed unless the key is in an allowlist).
+With `verify_signatures=True`, the client needs a key for the manifest URL in `trusted_manifest_keys`. Without that key, it raises `SignatureVerificationError`, because it does not trust the `public_key` inside the manifest. With `verify_signatures=False`, it reads a signed manifest and does not check the signature.
 
 ## Trust Levels
 

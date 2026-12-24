@@ -64,7 +64,7 @@ propagated in envelope `trace_id` and `extensions.trace_id` / `extensions.span_i
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `OTEL_SERVICE_NAME` | Service name in traces | `asap-server` |
+| `OTEL_SERVICE_NAME` | Service name in traces, when you call `configure_tracing()` without a name. `create_app` always uses the manifest id | `asap-server` |
 | `OTEL_TRACES_EXPORTER` | `none`, `otlp`, or `console` | `none` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP endpoint (e.g. Jaeger) | — |
 
@@ -81,7 +81,7 @@ propagated in envelope `trace_id` and `extensions.trace_id` / `extensions.span_i
    - `OTEL_TRACES_EXPORTER=otlp`
    - `OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317`
 3. Send requests to `/asap`; open Jaeger UI at http://localhost:16686 and
-   select the service name (`OTEL_SERVICE_NAME` or manifest id).
+   select the service name (the manifest id).
 
 An integration test verifies end-to-end: `pytest tests/observability/test_jaeger_tracing.py -v`.
 It starts Jaeger in Docker, runs the ASAP server with OTLP, sends a request, and asserts

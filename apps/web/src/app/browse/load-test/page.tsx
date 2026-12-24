@@ -21,7 +21,7 @@ export default function BrowseLoadTestPage() {
       })
       .then((data: unknown) => {
         if (cancelled) return;
-        const list = Array.isArray(data) ? data : (data as { agents?: unknown[] }).agents ?? [];
+        const list = Array.isArray(data) ? data : ((data as { agents?: unknown[] }).agents ?? []);
         setAgents(list as Manifest[]);
         if (typeof performance !== 'undefined' && performance.mark) {
           performance.mark('load-test-agents-rendered');
@@ -44,19 +44,20 @@ export default function BrowseLoadTestPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto py-10 px-4 max-w-7xl">
+      <div className="container mx-auto max-w-7xl px-4 py-10">
         <p className="text-destructive">Fixture unavailable: {error}</p>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto py-10 px-4 max-w-7xl">
+    <div className="container mx-auto max-w-7xl px-4 py-10">
       <div className="flex flex-col space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Agent Registry (Load Test)</h1>
           <p className="text-muted-foreground mt-2">
-            Browse and connect with verified autonomous agents. Currently tracking {agents.length} agents.
+            Find agents by skill, category, and protocol version. Currently tracking {agents.length}{' '}
+            agents.
           </p>
         </div>
         <BrowseContent initialAgents={agents} />

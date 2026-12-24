@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.2] - 2026-12-24
+
+**Correctness patch.** `ResolvedAgent.run()` in the Python client posts to the URL of the registry entry, and `A2HClient` can send intents to an A2H gateway. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v261-to-v262).
+
+### Fixed
+
+- **`ResolvedAgent.run()` URL** — `run()` now posts to the `endpoints.http` URL of the registry entry. Before, it added `/asap` to a URL that already ends in `/asap`, so the request went to `/asap/asap` and got 404. When an entry has no `manifest` URL, `MarketClient.resolve()` now looks for the manifest at the agent root, not under `/asap`. An `endpoints.http` value without `/asap` works as before.
+- **`A2HClient` intents** — `inform()`, `send_result()`, `authorize()`, `collect()`, and `escalate()` now send their request. Before, each call stopped with `TypeError: Object of type datetime is not JSON serializable`. `A2HApprovalProvider` and `A2HApprovalChannel` had the same failure, so an approval through A2H never reached the person.
+
+### Changed
+
+- **Dependencies** — The `docutils` override is `>=0.23.1` (CVE-2026-144963, CVE-2026-144966). The package reaches the lock through the optional `[pydanticai]` extra. CI ignores the unfixed `pillow` advisory GHSA-rr9w-vmjp-9cg9 until a patched release ships.
+
 ## [2.6.1] - 2026-12-21
 
 **Security and correctness patch.** Two authorization fixes in the Python reference implementation, and a working default registry URL. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v260-to-v261).
@@ -692,18 +705,18 @@ Wire protocol and manifest schema are unchanged aside from rejecting unknown
   models allowed arbitrary extension keys; clients sending custom `config` or
   `metadata` properties must use known fields only or nest extensions under
   `TaskRequest.input` / envelope `extensions`. See
-  [migration guide](docs/migration.md#upgrading-from-v251).
+  [migration guide](docs/migration.md#upgrading-from-v251-to-v252).
 - **CLI legacy imports (#242)**: `DEFAULT_SCHEMAS_DIR`, `export_all_schemas`, and
   `_repl_namespace` are no longer re-exported from `asap.cli` root. Import from
   `asap.cli._compat` (shim) or the owning submodules (`asap.cli.schemas`,
   `asap.schemas`, `asap.cli.repl`). The `_compat` shim is removed in v2.6.0
-  ([#275](https://github.com/adriannoes/asap-protocol/issues/275)).
-  See [migration guide](docs/migration.md#upgrading-from-v251).
+  ([#275](https://github.com/asap-protocol/asap-protocol/issues/275)).
+  See [migration guide](docs/migration.md#upgrading-from-v251-to-v252).
 - **Web app (`apps/web`)**: Optional distributed rate limits via Upstash Redis
   or Vercel KV when `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (or
   `KV_REST_API_URL` + `KV_REST_API_TOKEN`) are set; local dev without Redis
   keeps the existing in-memory per-instance limiter
-  ([#209](https://github.com/adriannoes/asap-protocol/issues/209)).
+  ([#209](https://github.com/asap-protocol/asap-protocol/issues/209)).
 - **Auth scope parsing (#243)**: `parse_scope` lives in `asap.auth._scope_parse` so
   `OAuth2Middleware` no longer needs an inline import to break a cycle.
 
@@ -718,7 +731,7 @@ Wire protocol and manifest schema are unchanged aside from rejecting unknown
 
 ### Migration
 
-- **v2.5.1 → v2.5.2**: See [migration guide](docs/migration.md#upgrading-from-v251).
+- **v2.5.1 → v2.5.2**: See [migration guide](docs/migration.md#upgrading-from-v251-to-v252).
   Breaking for clients that sent unknown keys on `TaskRequest.config` /
   `CommonMetadata`. Operator auth and Redis JTI remain opt-in.
 
@@ -765,8 +778,8 @@ Deprecated import paths keep working via shims until v2.6.0.
 ### Deprecated (remove in v2.6.0)
 
 - `from asap.cli._compat import ...` — use `asap.cli.schemas`, `asap.schemas`, or
-  `asap.cli.repl` directly ([#242](https://github.com/adriannoes/asap-protocol/issues/242);
-  removal tracked in [#275](https://github.com/adriannoes/asap-protocol/issues/275)).
+  `asap.cli.repl` directly ([#242](https://github.com/asap-protocol/asap-protocol/issues/242);
+  removal tracked in [#275](https://github.com/asap-protocol/asap-protocol/issues/275)).
 - `from asap.transport.websocket import ...` — use `asap.transport.ws` directly.
 - `from asap.adapters.mcp import ...` — use `asap.mcp.auth` directly.
 - `RemoteFatalRPCError` / `RemoteRecoverableRPCError` — use `RemoteRPCError` + `is_recoverable`.
@@ -913,7 +926,7 @@ backward compatible.
 
 ### Community feedback
 
-- Track enum and field feedback on GitHub: [#176](https://github.com/adriannoes/asap-protocol/issues/176).
+- Track enum and field feedback on GitHub: [#176](https://github.com/asap-protocol/asap-protocol/issues/176).
 
 ---
 

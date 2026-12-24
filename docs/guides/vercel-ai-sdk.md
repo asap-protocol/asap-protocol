@@ -64,20 +64,19 @@ export async function GET() {
 
 ```ts
 // lib/asap-tools.ts
-import { tool } from "ai";
-import { jsonSchema } from "ai";
+import { jsonSchema, tool, type ToolSet } from "ai";
 
 const ASAP_BACKEND = process.env.ASAP_BACKEND_URL || "http://localhost:8000";
 
-export async function getAsapTools(): Promise<Record<string, ReturnType<typeof tool>>> {
+export async function getAsapTools(): Promise<ToolSet> {
   const res = await fetch(`${ASAP_BACKEND}/api/asap/tools`);
   const { tools } = await res.json();
-  const toolMap: Record<string, ReturnType<typeof tool>> = {};
+  const toolMap: ToolSet = {};
 
   for (const def of tools) {
     toolMap[def.name] = tool({
       description: def.description,
-      parameters: jsonSchema(def.parameters),
+      inputSchema: jsonSchema<Record<string, unknown>>(def.parameters),
       execute: async (args) => {
         const payload = def.urn
           ? { urn: def.urn, payload: { input: args } }
@@ -101,7 +100,7 @@ export async function getAsapTools(): Promise<Record<string, ReturnType<typeof t
 
 ```ts
 // app/api/chat/route.ts
-import { streamText } from "ai";
+import { convertToModelMessages, stepCountIs, streamText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { getAsapTools } from "@/lib/asap-tools";
 
@@ -113,12 +112,12 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: createOpenAI({ apiKey: process.env.OPENAI_API_KEY })("gpt-4o"),
-    messages,
+    messages: await convertToModelMessages(messages),
     tools,
-    maxSteps: 5,
+    stopWhen: stepCountIs(5),
   });
 
-  return result.toDataStreamResponse();
+  return result.toUIMessageStreamResponse();
 }
 ```
 
@@ -162,7 +161,7 @@ Invoke an agent:
 { "result": { "output": "..." } }
 
 // Response (error)
-{ "error": "Agent not found in registry: ..." }
+{ "error": "Error: Invalid skill input or task request: Agent not found in registry: urn:asap:agent:example" }
 ```
 
 The `payload` is the skill input; the backend builds the full TaskRequest (conversation_id, skill_id, input) automatically.
@@ -182,5 +181,5 @@ Returns a JSON array of matching `RegistryEntry` objects.
 | Variable         | Description                          | Default                    |
 |------------------|--------------------------------------|----------------------------|
 | ASAP_BACKEND_URL | Python backend URL (frontend)        | http://localhost:8000      |
-| ASAP_REGISTRY_URL| Lite Registry URL (backend)           | Official registry.json URL |
-| ASAP_AUTH_TOKEN  | Bearer token for agent endpoints     | -                         |
+
+The Python router reads no environment variables. Pass `registry_url` and `auth_token` (the bearer token for agent endpoints) to `create_asap_tools_router`.

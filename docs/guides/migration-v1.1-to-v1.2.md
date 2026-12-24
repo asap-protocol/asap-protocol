@@ -69,11 +69,11 @@ app = create_app(manifest, mtls_config=mtls_config)
 
 ### 5. (Optional) Run compliance tests
 
-Validate your agent with the compliance harness:
+Write the test from [Compliance Testing](compliance-testing.md#quick-start), then run it against your agent:
 
 ```bash
 uv add asap-compliance
-pytest --asap-agent-url https://your-agent.example.com -m asap_compliance
+pytest test_agent.py --asap-agent-url https://your-agent.example.com
 ```
 
 ## What Stays the Same

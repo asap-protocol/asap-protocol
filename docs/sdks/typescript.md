@@ -6,7 +6,7 @@ Official browser- and Node-compatible client for ASAP **discovery**, **capabilit
 
 ## Installation
 
-From npm (after release):
+From npm (2.4.1):
 
 ```bash
 npm install @asap-protocol/client
@@ -50,7 +50,8 @@ const storage = typeof localStorage !== "undefined"
 
 const host = await createHost({ storage });
 const agent = await createAgent(host, { mode: "delegated" });
-// Use host.agentJwt / agent metadata as required by your gateway.
+// Sign a new Agent JWT for each request:
+const jwt = await agent.signAgentJwt({ aud: "https://agent.example.com" });
 ```
 
 - **`createHost` / `createAgent`** — generate keys, persist, issue Host and Agent JWTs.
@@ -69,7 +70,7 @@ Always import `@asap-protocol/client/storage-node` **only in Node/desktop** buil
 
 ## Agent JWT verification (server side)
 
-A server that accepts ASAP Agent JWTs checks them with `verifyAgentJwt` (added in 2.5.0). It runs the token checks of the Python `verify_agent_jwt`: `typ: agent+jwt`, `alg` `EdDSA` or its RFC 9864 name `Ed25519`, an Ed25519 signature, `exp` (required), a lifetime of at most 120 seconds (the 60-second TTL plus the 60-second clock skew, counted from now and from `iat`), `iat` (at most 60 seconds ahead), `jti`, and `aud`.
+A server that accepts ASAP Agent JWTs checks them with `verifyAgentJwt`. Version 2.5.0 adds this function. That version is not on npm yet, so [build it from source](../adapters/mcp-auth-bridge.md#install). The function runs the token checks of the Python `verify_agent_jwt`: `typ: agent+jwt`, `alg` `EdDSA` or its RFC 9864 name `Ed25519`, an Ed25519 signature, `exp` (required), a lifetime of at most 120 seconds (the 60-second TTL plus the 60-second clock skew, counted from now and from `iat`), `iat` (at most 60 seconds ahead), `jti`, and `aud`.
 
 ```ts
 import { InMemoryJtiReplayCache, verifyAgentJwt } from "@asap-protocol/client";
@@ -214,7 +215,7 @@ The **[`apps/example-nextjs`](https://github.com/asap-protocol/asap-protocol/tre
 
 ## See also
 
-- [TypeScript consumer starter](../../examples/starters/typescript-consumer/) — thin Node identity smoke (`examples/starters/typescript-consumer/`)
+- [TypeScript consumer starter](https://github.com/asap-protocol/asap-protocol/tree/main/examples/starters/typescript-consumer) — thin Node identity smoke (`examples/starters/typescript-consumer/`)
 - [Transport overview](../transport.md) — HTTP/SSE endpoints and versioning
 - [Error handling (Python-centric)](../error-handling.md) — taxonomy and JSON-RPC mapping
 - [Vercel AI SDK (Python gateway)](../guides/vercel-ai-sdk.md) — complementary server-side tools router

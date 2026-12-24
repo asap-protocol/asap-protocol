@@ -5,7 +5,7 @@
  * at repository files and directories.
  */
 
-const GITHUB_REPOSITORY = 'https://github.com/asap-protocol/asap-protocol';
+export const GITHUB_REPOSITORY = 'https://github.com/asap-protocol/asap-protocol';
 
 /** GitHub `blob/main` base for docs links. */
 export const GITHUB_BLOB_MAIN = `${GITHUB_REPOSITORY}/blob/main`;
@@ -50,7 +50,7 @@ export const CHANGELOG_254_URL = githubBlobMain('CHANGELOG.md#254---2026-07-18')
 /** GitHub Release for v2.5.4. Kept for the Dist Loop link contract. */
 export const RELEASE_254_URL = 'https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.4';
 
-export const CURRENT_RELEASE_VERSION = '2.6.0';
+export const CURRENT_RELEASE_VERSION = '2.6.2';
 export const CURRENT_RELEASE_TAGLINE = 'Interop';
 
 /** Git previews use the docs from the commit that Vercel deploys. */
@@ -65,8 +65,8 @@ export function interopReleaseLinks(
 
   return {
     guide: `${docsBase}/docs/guides/interoperability.md`,
-    migration: `${docsBase}/docs/migration.md#upgrading-from-v25x-to-v260`,
-    changelog: `${docsBase}/CHANGELOG.md#260`,
+    migration: `${docsBase}/docs/migration.md#upgrading-from-v261-to-v262`,
+    changelog: `${docsBase}/CHANGELOG.md#262---2026-12-24`,
   };
 }
 

@@ -7,7 +7,7 @@ This guide shows two flows that run end to end in this repository:
 - **Flow A (A2A):** an A2A client reads the signed Agent Card of an ASAP agent, verifies it, and calls one skill with an OAuth access token. An ASAP grant decides whether the skill runs.
 - **Flow B (MCP):** an MCP client calls a tool on an HTTP MCP server. `@asap-protocol/mcp-auth` checks the token and the grant before the tool runs.
 
-The guide describes `asap-protocol` 2.6.0 and `@asap-protocol/mcp-auth` 0.1.0.
+The guide describes `asap-protocol` 2.6.0 and `@asap-protocol/mcp-auth` 0.1.0. The Python package is on PyPI. The TypeScript package is not on npm yet, so [build it from source](../adapters/mcp-auth-bridge.md#install).
 
 ## Start here
 

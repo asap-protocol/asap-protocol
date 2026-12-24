@@ -102,7 +102,7 @@ Content-Type: application/json
 
 > **Note**: JSON-RPC errors always return HTTP 200. The error is in the response body.
 
-### GET `/.well-known/asap/manifest.json` - Discovery Endpoint
+### GET `/.well-known/asap/manifest.json` (discovery endpoint)
 
 Returns the agent's manifest describing its capabilities and endpoints.
 
@@ -252,11 +252,13 @@ ASAP follows the [JSON-RPC 2.0 specification](https://www.jsonrpc.org/specificat
 
 | ASAP Error | JSON-RPC Code | When |
 |------------|---------------|------|
-| `MalformedEnvelopeError` | `-32602` | Invalid envelope structure |
-| `InvalidTransitionError` | `-32602` | Invalid state transition |
-| `TaskNotFoundError` | `-32602` | Task ID not found |
-| `TaskAlreadyCompletedError` | `-32602` | Task in terminal state |
-| `HandlerNotFoundError` | `-32601` | No handler for payload type |
+| `MalformedEnvelopeError` | `-32001` | Invalid envelope structure |
+| `InvalidTransitionError` | `-32000` | Invalid state transition |
+| `TaskNotFoundError` | `-32010` | Task ID not found |
+| `TaskAlreadyCompletedError` | `-32030` | Task in terminal state |
+| `HandlerNotFoundError` | `-32012` | No handler for payload type |
+
+For the full list, see [Error codes](error-codes.md).
 
 ### Error Response Examples
 
@@ -392,7 +394,7 @@ app = create_app(manifest, registry)
 | `metering_storage` / `sla_storage` / `audit_store` | `None` | Mount the matching operator REST router when set |
 | `rate_limit` | env / built-in | Burst + sustained limits; pair with `ASAP_RATE_LIMIT_BACKEND` |
 
-Full operator and Redis wiring: [migration v2.5.2](migration.md#upgrading-from-v251)
+Full operator and Redis wiring: [migration v2.5.2](migration.md#upgrading-from-v251-to-v252)
 and [Security](security.md).
 
 ### Creating a Client
@@ -437,7 +439,7 @@ async with ASAPClient(
 async with ASAPClient(
     base_url="http://localhost:8000",
     max_retries=3,
-    retry_delay=1.0  # 1 second between retries
+    base_delay=1.0  # 1 second before the first retry, then exponential backoff
 ) as client:
     response = await client.send(envelope)
 ```
@@ -628,17 +630,17 @@ async def send_with_retry(envelope):
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `asap_version` | string | Yes | ASAP protocol version |
-| `skills` | Skill[] | Yes | Available skills |
-| `state_persistence` | boolean | Yes | Supports snapshots |
-| `streaming` | boolean | Yes | Supports streaming |
-| `mcp_tools` | string[] | Yes | Available MCP tools |
+| `asap_version` | string | No | ASAP protocol version (default: the current version) |
+| `skills` | Skill[] | No | Available skills (default: `[]`) |
+| `state_persistence` | boolean | No | Supports snapshots (default: `false`) |
+| `streaming` | boolean | No | Supports streaming (default: `false`) |
+| `mcp_tools` | string[] | No | Available MCP tools (default: `[]`) |
 | `hardware` | HardwareCapability | No | Optional hosting profile (edge / physical agents, v2.4+) |
 | `inference` | InferenceCapability | No | Optional inference modes and local models (v2.4+) |
 
 ### Hardware and inference capabilities (v2.4+)
 
-Optional structured advertising for edge-AI and physical agents. Source of truth: [`schemas/entities/manifest.schema.json`](../schemas/entities/manifest.schema.json) (`HardwareCapability`, `InferenceCapability`, `LocalModelInfo`). Example: [`schemas/examples/shellclaw-jetson-capabilities.json`](../schemas/examples/shellclaw-jetson-capabilities.json).
+Optional structured advertising for edge-AI and physical agents. Source of truth: [`schemas/entities/manifest.schema.json`](https://github.com/asap-protocol/asap-protocol/blob/main/schemas/entities/manifest.schema.json) (`HardwareCapability`, `InferenceCapability`, `LocalModelInfo`). Example: [`schemas/examples/shellclaw-jetson-capabilities.json`](https://github.com/asap-protocol/asap-protocol/blob/main/schemas/examples/shellclaw-jetson-capabilities.json).
 
 When an agent registers in the Lite Registry, `hardware_class`, `inference_modes`, and `hardware_io` on `RegistryEntry` are **derived** from the signed manifest (IssueOps and [auto-registration](registry/auto-registration.md)); registrants should not duplicate these in the GitHub issue body.
 
@@ -753,4 +755,4 @@ curl -I http://localhost:8000/.well-known/asap/manifest.json
 - [Audit log](audit.md) - Hash-chained audit store and `/audit` export
 - [Observability](observability.md) - Logging and tracing
 - [API Reference](api-reference.md) - Complete API documentation
-- [Migration](migration.md#upgrading-from-v251) - v2.5.2 transport hardening
+- [Migration](migration.md#upgrading-from-v251-to-v252) - v2.5.2 transport hardening

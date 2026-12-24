@@ -69,7 +69,7 @@ Transport layer errors are surfaced as JSON-RPC error responses:
 
 - `INVALID_REQUEST` for malformed JSON-RPC requests
 - `INVALID_PARAMS` for invalid envelope payloads
-- `METHOD_NOT_FOUND` for unknown payload types
+- `METHOD_NOT_FOUND` for unknown JSON-RPC methods. A payload type without a handler gives `-32012` (`asap:transport/handler_not_found`)
 - `INTERNAL_ERROR` for unexpected exceptions
 
 Use structured logs with `trace_id` and `correlation_id` to debug failures across
@@ -136,7 +136,7 @@ Raised when the HTTP request exceeds the configured timeout duration.
 
 **Error Message Format**:
 ```
-Request to {url} timed out after {timeout} seconds
+Request timeout after {timeout}s
 ```
 
 **Common Causes**:
@@ -250,10 +250,15 @@ curl -v https://api.example.com/.well-known/asap/manifest.json
 #### 5. Check SSL/TLS Configuration
 
 ```python
-# For development with self-signed certificates
+import ssl
+
+import httpx
+
+# Development with a self-signed certificate: trust that certificate only
+dev_tls = ssl.create_default_context(cafile="dev-ca.pem")
 async with ASAPClient(
     base_url="https://localhost:8443",
-    verify_ssl=False  # ⚠️ Development only, not for production
+    transport=httpx.AsyncHTTPTransport(verify=dev_tls),
 ) as client:
     response = await client.send(envelope)
 ```
