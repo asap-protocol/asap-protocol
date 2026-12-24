@@ -116,6 +116,7 @@ describe('homepage-cta-ids Dist Loop extensions', () => {
       'template-mcp',
       'template-a2a',
       'template-streaming',
+      'template-approval',
     ]);
   });
 });

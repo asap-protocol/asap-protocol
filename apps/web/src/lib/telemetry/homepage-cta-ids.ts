@@ -81,6 +81,7 @@ export const TEMPLATE_CTA_IDS = {
   mcp: 'template-mcp',
   a2a: 'template-a2a',
   streaming: 'template-streaming',
+  approval: 'template-approval',
 } as const;
 
 /** How it Works section primary CTAs (guide + starters). */

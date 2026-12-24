@@ -132,7 +132,7 @@ describe('Dist Loop landing link contract', () => {
     }
 
     const commands = [...container.querySelectorAll('li code')].map((code) => code.textContent);
-    expect(commands).toHaveLength(6);
+    expect(commands).toHaveLength(7);
     for (const command of commands) {
       const [, script, module] = command?.match(/ python (?:(\S+\.py)|-m (\S+))$/) ?? [];
       const path = script ?? `${module.replace(/^asap\./, 'src.asap.').replaceAll('.', '/')}.py`;
