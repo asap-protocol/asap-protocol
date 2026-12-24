@@ -131,21 +131,21 @@ test.describe('Landing Page Animations', () => {
 
 test('the Interop announcement links to release docs and the A2A extension', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Read the v2.6.1 Interop announcement' }).click();
+  await page.getByRole('link', { name: 'Read the v2.6.2 Interop announcement' }).click();
   await expect(page).toHaveURL(/#interop$/);
 
-  const announcement = page.getByRole('complementary', { name: 'v2.6.1 Interop' });
+  const announcement = page.getByRole('complementary', { name: 'v2.6.2 Interop' });
   await expect(announcement.getByRole('link', { name: /^Interop guide/ })).toHaveAttribute(
     'href',
     /\/docs\/guides\/interoperability\.md$/
   );
   await expect(announcement.getByRole('link', { name: /^Changelog/ })).toHaveAttribute(
     'href',
-    /\/CHANGELOG\.md#261---2026-12-21$/
+    /\/CHANGELOG\.md#262---2026-12-24$/
   );
   await expect(announcement.getByRole('link', { name: /^Migration/ })).toHaveAttribute(
     'href',
-    /\/docs\/migration\.md#upgrading-from-v260-to-v261$/
+    /\/docs\/migration\.md#upgrading-from-v261-to-v262$/
   );
 
   await announcement.getByRole('link', { name: 'A2A extension', exact: true }).click();

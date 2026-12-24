@@ -144,14 +144,14 @@ export function WhatsNewRibbon() {
       href: links.migration,
       icon: ShieldCheck,
       external: true,
-      dataCta: WHATS_NEW_RIBBON_CTA_IDS.docsMigration261,
+      dataCta: WHATS_NEW_RIBBON_CTA_IDS.docsMigration262,
     },
     {
       label: 'Changelog',
       href: links.changelog,
       icon: GitBranch,
       external: true,
-      dataCta: WHATS_NEW_RIBBON_CTA_IDS.releaseChangelog261,
+      dataCta: WHATS_NEW_RIBBON_CTA_IDS.releaseChangelog262,
     },
     ...RESOURCE_PILLS,
   ];

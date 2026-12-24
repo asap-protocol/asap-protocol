@@ -92,12 +92,12 @@ describe('dist-loop-links org cutover contract', () => {
   });
 
   it('links the Interop announcement to the release docs on main in production', () => {
-    expect(CURRENT_RELEASE_VERSION).toBe('2.6.1');
+    expect(CURRENT_RELEASE_VERSION).toBe('2.6.2');
     expect(CURRENT_RELEASE_TAGLINE).toBe('Interop');
     expect(interopReleaseLinks({ VERCEL_ENV: 'production' })).toEqual({
       guide: `${CANONICAL_PREFIX}/blob/main/docs/guides/interoperability.md`,
-      migration: `${CANONICAL_PREFIX}/blob/main/docs/migration.md#upgrading-from-v260-to-v261`,
-      changelog: `${CANONICAL_PREFIX}/blob/main/CHANGELOG.md#261---2026-12-21`,
+      migration: `${CANONICAL_PREFIX}/blob/main/docs/migration.md#upgrading-from-v261-to-v262`,
+      changelog: `${CANONICAL_PREFIX}/blob/main/CHANGELOG.md#262---2026-12-24`,
     });
   });
 
@@ -105,8 +105,8 @@ describe('dist-loop-links org cutover contract', () => {
     const commit = 'a'.repeat(40);
     expect(interopReleaseLinks({ VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_SHA: commit })).toEqual({
       guide: `${CANONICAL_PREFIX}/blob/${commit}/docs/guides/interoperability.md`,
-      migration: `${CANONICAL_PREFIX}/blob/${commit}/docs/migration.md#upgrading-from-v260-to-v261`,
-      changelog: `${CANONICAL_PREFIX}/blob/${commit}/CHANGELOG.md#261---2026-12-21`,
+      migration: `${CANONICAL_PREFIX}/blob/${commit}/docs/migration.md#upgrading-from-v261-to-v262`,
+      changelog: `${CANONICAL_PREFIX}/blob/${commit}/CHANGELOG.md#262---2026-12-24`,
     });
   });
 
