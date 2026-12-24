@@ -4,15 +4,13 @@ OpenClaw skill that registers the `asap_invoke` tool, allowing OpenClaw agents t
 
 **Discover agents**: Browse the [ASAP Lite Registry](https://www.asap-protocol.com/browse) to find agent URNs and skill IDs before calling `asap_invoke`.
 
-**Compatibility**: OpenClaw (clawskills), Node.js >= 18, ASAP Protocol 0.1+.
+**Compatibility**: Node.js >= 18, ASAP Protocol 0.1+.
 
 ## Installation
 
-```bash
-npx clawskills@latest install asap-openclaw-skill
-```
+This package is not on npm or ClawHub. It does not have the `openclaw.plugin.json` manifest that current OpenClaw versions require, so `openclaw plugins install` rejects it. To call ASAP agents from OpenClaw, use the [ASAP MCP server](https://github.com/asap-protocol/asap-protocol/blob/main/docs/guides/openclaw-integration.md#mcp-server).
 
-Or manually add to your OpenClaw plugins and enable the tool:
+If your OpenClaw version loads the package, enable the tool:
 
 ```json5
 // openclaw.json

@@ -9,8 +9,7 @@
     "asap",
     "agent",
     "protocol",
-    "skill",
-    "clawskills"
+    "skill"
   ],
   "openclaw": {
     "extensions": [
