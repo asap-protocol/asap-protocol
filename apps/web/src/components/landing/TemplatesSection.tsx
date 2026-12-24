@@ -51,6 +51,13 @@ const TEMPLATES: {
     dataCta: TEMPLATE_CTA_IDS.mcp,
   },
   {
+    name: 'Human approval',
+    description: 'The agent asks a person before it acts. You approve or decline in the terminal.',
+    run: { command: 'uv run python -m asap.examples.a2h_approval' },
+    href: githubBlobMain('src/asap/examples/a2h_approval.py'),
+    dataCta: TEMPLATE_CTA_IDS.approval,
+  },
+  {
     name: 'A2A gateway',
     description: 'Serves an ASAP agent to A2A v1.0 clients, with a signed Agent Card.',
     run: { command: 'uv run --extra mcp python -m examples.a2a_gateway.smoke' },
