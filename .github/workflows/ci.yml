@@ -299,7 +299,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}
           PYTEST_SHARD: ${{ strategy.job-index }}/${{ strategy.job-total }}
-        run: uv run pytest -n auto --tb=short --cov=asap --cov-report= -m "not serial_mcp"
+        run: uv run pytest -n logical --tb=short --cov=asap --cov-report= -m "not serial_mcp"
         timeout-minutes: 12
       # The data file is hidden; upload-artifact skips it unless this flag is set.
       # relative_files = true (pyproject.toml) stores paths like src/asap/...
