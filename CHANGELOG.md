@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **In-memory SQLite stores** — A process that used a store with `:memory:`, for example `SQLiteAuditStore()`, now exits when its work is done. Before, the thread of the persistent in-memory connection kept the process alive.
+
 ## [2.6.2] - 2026-12-24
 
 **Correctness patch.** `ResolvedAgent.run()` in the Python client posts to the URL of the registry entry, and `A2HClient` can send intents to an A2H gateway. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v261-to-v262).
