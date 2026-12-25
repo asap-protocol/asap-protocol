@@ -38,9 +38,10 @@ uv run pytest -m serial_mcp --tb=short
 uv run pytest -n auto --tb=short --cov=asap --cov-report=xml -m "not serial_mcp"
 uv run pytest -m serial_mcp --tb=short --cov=asap --cov-append --cov-report=xml --cov-fail-under=85
 
-# CI test (python). The coverage job then runs: uv run coverage report --fail-under=85
-uv run pytest -n auto --tb=short --cov=asap --cov-report=xml -m "not serial_mcp"
-uv run pytest -m serial_mcp -v --tb=short --cov=asap --cov-append --cov-report=xml
+# CI: one pytest (shard N) job per shard, each with its own PYTEST_SHARD, and one serial job.
+# The coverage job then runs: uv run coverage combine, and uv run coverage report --fail-under=85
+PYTEST_SHARD=0/4 uv run pytest -n auto --tb=short --cov=asap --cov-report= -m "not serial_mcp"
+uv run pytest -m serial_mcp -v --tb=short --cov=asap --cov-report=
 
 # Pre-push quality gate, besides the local floor above (see git-commits.mdc)
 uv run ruff check .
