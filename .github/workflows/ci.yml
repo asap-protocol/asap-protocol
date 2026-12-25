@@ -216,8 +216,8 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       # node_modules comes from a cache when the lockfile and the Node version
-      # did not change. Only a cache miss runs `npm ci`. test (web) and
-      # security (web) reuse these steps.
+      # did not change. Only a cache miss runs `npm ci`. test (web) reuses
+      # these three steps.
       - &setup-node
         name: Setup Node
         id: node
@@ -468,17 +468,18 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      # The audits read package metadata from ~/.npm, the cache of setup-node.
-      # Without it they take about 50 s (run 51715932426).
       - name: Setup Node
-        id: node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: 20
           cache: 'npm'
           cache-dependency-path: apps/web/package-lock.json
-      - *restore-node-modules
-      - *npm-ci
+      # No node_modules cache here. npm ci also fetches the package metadata
+      # that the audits read. Without it the audit step takes about 58 s, not
+      # 4 s (run 51717712338).
+      - name: Install dependencies
+        run: npm ci
+        working-directory: apps/web
       # npm 10 (bundled with Node 20) falls back to the retired
       # /-/npm/v1/security/audits/quick endpoint (HTTP 410) when the bulk
       # advisory response is rejected. npm 11 removed that fallback
