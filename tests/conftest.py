@@ -158,3 +158,31 @@ def sample_envelope(sample_task_request: TaskRequest) -> Envelope:
         payload_type="TaskRequest",
         payload=sample_task_request,
     )
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_protocol(item: pytest.Item):  # type: ignore[no-untyped-def]
+    import time
+
+    start = time.time()
+    result = yield
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    with open(f"timeline-{worker}.tsv", "a") as timeline:
+        timeline.write(f"{start:.3f}\t{time.time():.3f}\t{item.nodeid}\n")
+    return result
+
+
+def pytest_sessionstart(session: pytest.Session) -> None:
+    import time
+
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    with open(f"timeline-{worker}.tsv", "a") as timeline:
+        timeline.write(f"{time.time():.3f}\t{time.time():.3f}\tSESSIONSTART\n")
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    import time
+
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    with open(f"timeline-{worker}.tsv", "a") as timeline:
+        timeline.write(f"{time.time():.3f}\t{time.time():.3f}\tSESSIONFINISH\n")
