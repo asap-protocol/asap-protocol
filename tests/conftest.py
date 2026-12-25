@@ -186,3 +186,27 @@ def pytest_sessionfinish(session: pytest.Session) -> None:
     worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
     with open(f"timeline-{worker}.tsv", "a") as timeline:
         timeline.write(f"{time.time():.3f}\t{time.time():.3f}\tSESSIONFINISH\n")
+
+
+import atexit  # noqa: E402
+import threading  # noqa: E402
+import time as _time  # noqa: E402
+
+
+def _mark(label: str) -> None:
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "main")
+    with open(f"timeline-{worker}.tsv", "a") as timeline:
+        timeline.write(f"{_time.time():.3f}\t{_time.time():.3f}\t{label}\n")
+
+
+atexit.register(lambda: _mark("ATEXIT_LAST"))
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    threads = ",".join(f"{t.name}:{'d' if t.daemon else 'N'}" for t in threading.enumerate())
+    _mark(f"UNCONFIGURE threads={threads}")
+    atexit.register(lambda: _mark("ATEXIT_FIRST"))
+
+
+def pytest_testnodedown(node, error) -> None:  # type: ignore[no-untyped-def]
+    _mark(f"NODEDOWN {node.gateway.id}")
