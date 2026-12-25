@@ -311,8 +311,13 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}
           PYTEST_SHARD: ${{ strategy.job-index }}/${{ strategy.job-total }}
-        run: uv run pytest -n auto --tb=short --cov=asap --cov-report= -m "not serial_mcp"
+        run: uv run pytest -n auto --tb=short --cov=asap --cov-report= -m "not serial_mcp" --junitxml=junit.xml
         timeout-minutes: 12
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: junit-${{ matrix.shard }}
+          path: junit.xml
+          retention-days: 1
       # The data file is hidden; upload-artifact skips it unless this flag is set.
       # relative_files = true (pyproject.toml) stores paths like src/asap/...
       # The coverage job resolves those after its own checkout. Leave
