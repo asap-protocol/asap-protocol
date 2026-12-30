@@ -14,12 +14,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
+import sys
 from typing import Any
 
-from asap.client.cache import get_registry
-from asap.client.market import MarketClient
-from asap.discovery.registry import DEFAULT_REGISTRY_URL, LiteRegistry
+# The stdio transport uses stdout for its messages, so log lines must go to stderr. This runs
+# before the imports below, because asap.client writes log lines when Python imports it.
+for _handler in logging.getLogger().handlers:
+    if isinstance(_handler, logging.StreamHandler) and _handler.stream is sys.stdout:
+        _handler.setStream(sys.stderr)
+
+from asap.client.cache import get_registry  # noqa: E402
+from asap.client.market import MarketClient  # noqa: E402
+from asap.discovery.registry import DEFAULT_REGISTRY_URL, LiteRegistry  # noqa: E402
 
 # Lazy import: mcp is optional ([mcp] extra).
 try:
@@ -72,6 +80,11 @@ def _create_mcp_server(
 
     @mcp.tool()
     async def asap_invoke(urn: str, payload: dict[str, Any]) -> str:
+        """Run a skill of an ASAP agent and return its result as JSON.
+
+        payload needs conversation_id (any string), skill_id, and input (an object for the skill).
+        asap_discover gives the URN and the skill ids.
+        """
         try:
             agent = await client.resolve(urn)
             result = await agent.run(payload)
@@ -81,6 +94,7 @@ def _create_mcp_server(
 
     @mcp.tool()
     async def asap_discover(query: str = "") -> str:
+        """List the ASAP agents whose name, description, URN, or skills contain the query."""
         try:
             registry = await get_registry(registry_url)
             matches = _search_registry(registry, query)
@@ -103,7 +117,13 @@ def _register_whitelist_tool(
     safe_name = urn.replace(":", "_").replace(".", "_")
     tool_name = f"asap_{safe_name}"
 
-    @mcp.tool(name=tool_name)
+    @mcp.tool(
+        name=tool_name,
+        description=(
+            f"Run a skill of the ASAP agent {urn} and return its result as JSON. "
+            "payload needs conversation_id (any string), skill_id, and input (an object for the skill)."
+        ),
+    )
     async def _whitelist_invoke(payload: dict[str, Any]) -> str:
         try:
             agent = await client.resolve(urn)
