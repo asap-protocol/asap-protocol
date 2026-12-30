@@ -68,7 +68,6 @@ describe('UsageSnippets', () => {
             '--whitelist-urns',
             URN,
           ],
-          env: { ASAP_CA_PUBLIC_KEY: '...' },
         },
       },
     });
