@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from collections.abc import Sequence
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
@@ -16,6 +17,10 @@ from asap.models.entities import Capability, Endpoint, Manifest, Skill
 from asap.models.payloads import TaskResponse
 
 pytest.importorskip("llama_index.core.tools")
+
+from llama_index.core.agent.workflow import FunctionAgent
+from llama_index.core.base.llms.types import ChatMessage, MessageRole, ToolCallBlock
+from llama_index.core.llms.mock import MockFunctionCallingLLM
 
 from asap.integrations.llamaindex import LlamaIndexAsapTool
 
@@ -171,6 +176,29 @@ def test_llamaindex_tool_acall_returns_result() -> None:
     assert output is not None
     content = getattr(output, "content", None) or getattr(output, "raw_output", "")
     assert "42" in str(content) or json.loads(content) == {"answer": 42}
+
+
+def test_llamaindex_agent_calls_the_tool() -> None:
+    """A FunctionAgent accepts the tool and finds it by the name that the LLM gets."""
+    remote_agent = AsyncMock(manifest=_manifest())
+    remote_agent.run.return_value = {"answer": 42}
+    client = MarketClient(registry_url="https://reg.example/registry.json")
+    with patch.object(client, "resolve", AsyncMock(return_value=remote_agent)):
+        tool = LlamaIndexAsapTool(TEST_URN, client=client)
+    llm_tool_name = tool.metadata.to_openai_tool()["function"]["name"]
+
+    def call_the_tool_once(messages: Sequence[ChatMessage]) -> ChatMessage:
+        if messages[-1].role == MessageRole.TOOL:
+            return ChatMessage(role="assistant", content=messages[-1].content)
+        tool_call = ToolCallBlock(tool_name=llm_tool_name, tool_kwargs={"input": {"q": "x"}})
+        return ChatMessage(role="assistant", blocks=[tool_call])
+
+    async def run_agent() -> str:
+        llm = MockFunctionCallingLLM(response_generator=call_the_tool_once)
+        return str(await FunctionAgent(tools=[tool], llm=llm, streaming=False).run("hi"))
+
+    assert json.loads(asyncio.run(run_agent())) == {"answer": 42}
+    remote_agent.run.assert_awaited_once()
 
 
 def test_llamaindex_tool_raises_value_error_when_resolve_fails() -> None:
