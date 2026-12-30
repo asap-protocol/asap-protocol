@@ -6,12 +6,17 @@ Requires [mcp] extra: uv sync --extra mcp
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
 
 pytest.importorskip("mcp")
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
 
 from asap.discovery.registry import LiteRegistry, RegistryEntry
 import asap.mcp.serve as mcp_serve
@@ -307,6 +312,29 @@ class TestCreateMcpServer:
 
 class TestMain:
     """Tests for main entry point."""
+
+    @pytest.mark.asyncio
+    async def test_stdio_server_keeps_log_lines_out_of_stdout(self, tmp_path: Path) -> None:
+        """stdout carries only MCP messages: the client reports any other line as an exception."""
+        client_errors: list[Exception] = []
+
+        async def collect_errors(message: object) -> None:
+            if isinstance(message, Exception):
+                client_errors.append(message)
+
+        server = StdioServerParameters(command=sys.executable, args=["-m", "asap.mcp.serve"])
+        stderr_path = tmp_path / "stderr.log"
+        with stderr_path.open("w") as stderr:
+            async with (
+                stdio_client(server, errlog=stderr) as (read, write),
+                ClientSession(read, write, message_handler=collect_errors) as session,
+            ):
+                await session.initialize()
+                tools = (await session.list_tools()).tools
+
+        assert client_errors == []
+        assert "ListToolsRequest" in stderr_path.read_text()
+        assert [tool.name for tool in tools if not tool.description] == []
 
     def test_main_calls_mcp_run(self) -> None:
         """main() creates server and calls mcp.run()."""
