@@ -1110,11 +1110,14 @@ Scope: [prd-v2.5.4-distribution-loop.md](https://github.com/asap-protocol/asap-p
 
 ---
 
-### Upgrading from v2.6.2
+### Upgrading from v2.6.2 to v2.6.3
 
-These changes are on the development branch and are not in v2.6.2.
+**v2.6.3** is a maintenance patch for the Python package. It fixes `MarketClient.resolve()` for
+self-signed agents, `LlamaIndexAsapTool`, the log output of `asap-mcp-server`, and the exit of a process
+that uses an in-memory SQLite store. The wire protocol, the manifest schema, and the package requirements
+are the same as in v2.6.2.
 
-#### Behavior changes (after v2.6.2)
+#### Behavior changes (v2.6.3)
 
 | Change | Who is affected | What to do |
 |--------|-----------------|------------|
@@ -1123,10 +1126,20 @@ These changes are on the development branch and are not in v2.6.2.
 | **`LlamaIndexAsapTool` has a different name.** In `tool.metadata.name`, each character that is not an ASCII letter, a digit, `_`, or `-` is now `_`. For example, `Test Agent` is now `Test_Agent`. LlamaIndex already sent this form to the model. | Code that reads `tool.metadata.name` or compares it with the agent name or the URN. | Compare with the new form. A `name` that you pass and that has only these characters does not change. |
 | **`asap-mcp-server` logs to stderr.** Before, the log lines went to stdout. | Setups that read the logs of the server from stdout. | Read them from stderr. |
 | **Unsigned manifest error.** `resolve()` raises a `ValueError` that names `asap manifest sign`. Before, it raised the pydantic `ValidationError`, which is a subclass of `ValueError`. | Code that catches `ValidationError` from `resolve()`. | Catch `ValueError`. If you own the agent, sign the manifest and serve the signed file at the manifest URL. |
+| **In-memory SQLite stores.** A process that used a store with `:memory:` exits when its work is done. Before, a thread of the store kept the process alive. | Scripts that use a store with `:memory:`, for example `SQLiteAuditStore()`. | No action. If a script stayed alive only because of this thread, keep it alive in its own code. |
 
 A self-signed manifest proves that its content did not change after the owner of the key signed it. It does not
 prove who the owner is. That trust comes from the registry entry and from HTTPS, so use `https://` URLs in your
 registry.
+
+#### Upgrade steps (v2.6.3)
+
+1. When [PyPI](https://pypi.org/project/asap-protocol/#history) lists 2.6.3, install it with
+   `pip install 'asap-protocol==2.6.3'` or `uv add 'asap-protocol==2.6.3'`.
+2. If `ASAP_CA_PUBLIC_KEY` is not set, read the first two rows of the table above.
+3. Restart each process that uses the package.
+
+The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 have no new version.
 
 ---
 
