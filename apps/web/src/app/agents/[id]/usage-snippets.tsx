@@ -17,17 +17,6 @@ const agentSlug = (id: string) => id?.split(':').pop() ?? 'agent';
 const agentBaseUrl = (endpoint = 'https://agent.example.com'): string =>
   endpoint.replace(/\/asap\/?$/, '');
 
-/** The Python SDK refuses every agent when this variable is not set. */
-const caKeyLines = (
-  <>
-    <span className="text-zinc-500"># Base64 public key of the CA that signs agent manifests</span>
-    {'\n'}
-    <span className="text-indigo-400">export</span> ASAP_CA_PUBLIC_KEY=
-    <span className="text-emerald-300">&quot;...&quot;</span>
-    {'\n\n'}
-  </>
-);
-
 export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
   const [openclawCopied, setOpenclawCopied] = useState(false);
   const openclawSnippetRef = useRef<HTMLPreElement>(null);
@@ -107,8 +96,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 {'\n'}
                 <span className="text-indigo-400">pip</span> install{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[langchain]&quot;</span>
-                {'\n'}
-                {caKeyLines}
+                {'\n\n'}
                 <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>
                 {'\n'}
                 <span className="text-purple-400">from</span> asap.integrations.langchain{' '}
@@ -130,8 +118,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 {'\n'}
                 <span className="text-indigo-400">pip</span> install{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[llamaindex]&quot;</span>
-                {'\n'}
-                {caKeyLines}
+                {'\n\n'}
                 <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>
                 {'\n'}
                 <span className="text-purple-400">from</span> asap.integrations.llamaindex{' '}
@@ -155,8 +142,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 {'\n'}
                 <span className="text-indigo-400">pip</span> install{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[crewai]&quot;</span>
-                {'\n'}
-                {caKeyLines}
+                {'\n\n'}
                 <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>
                 {'\n'}
                 <span className="text-purple-400">from</span> crewai{' '}
@@ -188,8 +174,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 {'\n'}
                 <span className="text-indigo-400">pip</span> install{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[smolagents]&quot;</span>
-                {'\n'}
-                {caKeyLines}
+                {'\n\n'}
                 <span className="text-zinc-500"># 2. Wrap the agent as a tool</span>
                 {'\n'}
                 <span className="text-purple-400">from</span> smolagents{' '}
@@ -212,8 +197,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 {'\n'}
                 <span className="text-indigo-400">pip</span> install{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[pydanticai]&quot;</span>
-                {'\n'}
-                {caKeyLines}
+                {'\n\n'}
                 <span className="text-zinc-500"># 2. Give the agent to PydanticAI as a tool</span>
                 {'\n'}
                 <span className="text-purple-400">from</span> pydantic_ai{' '}
@@ -248,15 +232,8 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
               <pre ref={openclawSnippetRef} className="pr-10 leading-relaxed">
                 <span className="text-zinc-500"># Add this agent to OpenClaw as an MCP tool.</span>
                 {'\n'}
-                <span className="text-zinc-500">
-                  # The key is the base64 public key of the CA that signs agent manifests.
-                </span>
-                {'\n'}
                 <span className="text-indigo-400">openclaw</span> mcp add asap{' \\\n'}
                 {'  '}--command uvx --connect-timeout 60{' \\\n'}
-                {'  '}--env ASAP_CA_PUBLIC_KEY=
-                <span className="text-emerald-300">&quot;...&quot;</span>
-                {' \\\n'}
                 {'  '}--arg --python --arg 3.13 --arg --from --arg{' '}
                 <span className="text-emerald-300">&quot;asap-protocol[mcp]&quot;</span>
                 {' \\\n'}
@@ -278,13 +255,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                   # Use ASAP Protocol as an MCP Server (e.g. Claude Desktop)
                 </span>
                 {'\n'}
-                <span className="text-zinc-500">
-                  # Add to your claude_desktop_config.json. The key is the base64
-                </span>
-                {'\n'}
-                <span className="text-zinc-500">
-                  # public key of the CA that signs agent manifests:
-                </span>
+                <span className="text-zinc-500"># Add to your claude_desktop_config.json:</span>
                 {'\n'}
                 {'{'}
                 {'\n'}
@@ -312,12 +283,7 @@ export function UsageSnippets({ agentId, endpoint }: UsageSnippetsProps) {
                 <span className="text-emerald-300">&quot;--whitelist-urns&quot;</span>,{' '}
                 <span className="text-emerald-300">&quot;{agentId}&quot;</span>
                 {'\n'}
-                {'      '}],{'\n'}
-                {'      '}
-                <span className="text-emerald-300">&quot;env&quot;</span>: {'{'}{' '}
-                <span className="text-emerald-300">&quot;ASAP_CA_PUBLIC_KEY&quot;</span>:{' '}
-                <span className="text-emerald-300">&quot;...&quot;</span> {'}'}
-                {'\n'}
+                {'      '}]{'\n'}
                 {'    '}
                 {'}'}
                 {'\n'}

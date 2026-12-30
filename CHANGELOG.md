@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.3] - 2026-12-30
+
+**Correctness patch.** The Python client resolves agents that have a self-signed manifest, LlamaIndex agents can use `LlamaIndexAsapTool`, and `asap-mcp-server` keeps its log lines out of the MCP messages. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v262-to-v263).
+
+### Fixed
+
+- **`MarketClient.resolve()` for self-signed agents** — When `ASAP_CA_PUBLIC_KEY` is not set, `resolve()` now accepts a self-signed manifest with a valid signature and the requested URN. Before, each call failed without the variable, so no registered agent resolved. Without the variable, a manifest that claims `verified` or `enterprise` is refused. When the variable is set, the accepted manifests do not change. The error for an unsigned manifest names `asap manifest sign`. A token that you set for the whole client, such as `ASAP_AUTH_TOKEN` of `asap-mcp-server`, now also goes to each self-signed agent that the client calls. See the [migration guide](docs/migration.md#upgrading-from-v262-to-v263).
+- **`LlamaIndexAsapTool` in LlamaIndex agents** — The tool is now a LlamaIndex `FunctionTool`, so `FunctionAgent`, `ReActAgent`, `CodeActAgent`, and `AgentWorkflow` accept it. Before, they raised `AttributeError`. In the tool name, each character that is not an ASCII letter, a digit, `_`, or `-` is now `_`. Without this change, an agent did not find the tool that the model called. See the [migration guide](docs/migration.md#upgrading-from-v262-to-v263).
+- **`asap-mcp-server` log lines** — The server now writes its log lines to stderr. Before, they went to stdout, which carries the messages of the MCP stdio transport, so clients got lines that are not JSON. The tools of the server now have a description, which tells the model what `payload` needs.
+- **In-memory SQLite stores** — A process that used a store with `:memory:`, for example `SQLiteAuditStore()`, now exits when its work is done. Before, the thread of the persistent in-memory connection kept the process alive.
+
 ## [2.6.2] - 2026-12-24
 
 **Correctness patch.** `ResolvedAgent.run()` in the Python client posts to the URL of the registry entry, and `A2HClient` can send intents to an A2H gateway. The wire protocol, the manifest schema, and the package requirements do not change. The npm `@asap-protocol/*` packages and `asap-compliance` 1.4.0 keep their versions. See the [migration guide](docs/migration.md#upgrading-from-v261-to-v262).

@@ -299,9 +299,12 @@ class TestWebSocketRejectedSendsAck(NoRateLimitTestBase):
     def test_invalid_request_with_requires_ack_receives_rejected_ack(
         self,
         client: "object",
+        monkeypatch: pytest.MonkeyPatch,
     ) -> None:
         from fastapi.testclient import TestClient
 
+        # The second frame this test reads is the heartbeat ping (30 s by default).
+        monkeypatch.setattr("asap.transport.ws.codecs.HEARTBEAT_PING_INTERVAL", 0.05)
         tc = client
         assert isinstance(tc, TestClient)
         envelope_dict = {

@@ -190,7 +190,11 @@ class AsyncSqliteRepository:
         """
         if self._is_memory:
             if self._persistent_conn is None:
-                self._persistent_conn = await aiosqlite.connect(":memory:")
+                connection = aiosqlite.connect(":memory:")
+                # Nothing closes this connection. Its thread waits on a queue
+                # forever, and a non-daemon thread would block process exit.
+                connection.daemon = True
+                self._persistent_conn = await connection
             return self._persistent_conn
         return await aiosqlite.connect(self._db_path, timeout=15.0)
 

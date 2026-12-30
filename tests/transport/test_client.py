@@ -35,6 +35,12 @@ if TYPE_CHECKING:
 
 
 # Test fixtures
+@pytest.fixture(autouse=True)
+def _short_default_retry_delay(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A client built without base_delay would sleep 1 s, then 2 s, between retries."""
+    monkeypatch.setattr("asap.transport.client._core.DEFAULT_BASE_DELAY", 0.01)
+
+
 @pytest.fixture
 def sample_request_envelope() -> Envelope:
     """Create a sample request envelope for testing."""

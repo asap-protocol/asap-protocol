@@ -6,13 +6,14 @@ import asyncio
 from typing import Any
 
 import httpx
-from pydantic import Field
+from pydantic import Field, ValidationError
 
 from asap.client.cache import get_registry
 from asap.client.http_client import get_with_429_retry
 from asap.client.revocation import is_revoked
 from asap.client.trust import verify_agent_trust
 from asap.crypto.models import SignedManifest
+from asap.crypto.trust_levels import TrustLevel
 from asap.discovery.registry import (
     DEFAULT_REGISTRY_URL,
     RegistryEntry,
@@ -20,7 +21,7 @@ from asap.discovery.registry import (
     find_by_id,
 )
 from asap.discovery.wellknown import WELLKNOWN_MANIFEST_PATH
-from asap.errors import AgentRevokedException
+from asap.errors import AgentRevokedException, SignatureVerificationError
 from asap.models.base import ASAPBaseModel
 from asap.models.constants import ASAP_PROTOCOL_VERSION
 from asap.models.envelope import Envelope
@@ -29,6 +30,7 @@ from asap.models.ids import generate_id
 from asap.models.payloads import TaskRequest, TaskResponse
 from asap.observability import get_logger
 from asap.transport.client import ASAPClient
+from asap.utils.sanitization import sanitize_url
 
 logger = get_logger(__name__)
 
@@ -86,7 +88,15 @@ class MarketClient:
         async with httpx.AsyncClient() as client:
             response = await get_with_429_retry(client, manifest_url)
             response.raise_for_status()
+        try:
             signed = SignedManifest.model_validate_json(response.text)
+        except ValidationError as e:
+            if any(err["loc"] == ("manifest",) and err["type"] == "missing" for err in e.errors()):
+                raise ValueError(
+                    f"Manifest at {sanitize_url(manifest_url)} is not signed. Expected the output "
+                    "of `asap manifest sign -k KEY manifest.json`."
+                ) from e
+            raise
 
         _, revoked = await asyncio.gather(
             asyncio.to_thread(verify_agent_trust, signed),
@@ -95,6 +105,12 @@ class MarketClient:
         if revoked:
             logger.warning("agent_revoked", urn=urn)
             raise AgentRevokedException(urn)
+        # Any key can sign any id, so a self-signed manifest speaks only for the URN it came from.
+        if signed.signature.trust_level == TrustLevel.SELF_SIGNED and signed.manifest.id != urn:
+            raise SignatureVerificationError(
+                f"Self-signed manifest has id {signed.manifest.id}, expected {urn}.",
+                details={"manifest_id": signed.manifest.id, "urn": urn},
+            )
 
         logger.info("resolve_success", urn=urn, manifest_id=signed.manifest.id)
         return ResolvedAgent(manifest=signed.manifest, entry=entry, client=self)

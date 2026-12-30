@@ -1,6 +1,6 @@
 [project]
 name = "asap-protocol"
-version = "2.6.2"
+version = "2.6.3"
 description = "Async Simple Agent Protocol - A streamlined protocol for agent-to-agent communication"
 authors = [
     {name = "ASAP Protocol Contributors"}
@@ -377,7 +377,7 @@ addopts = [
 # Coverage flags stay out of addopts: a partial run would fail the project-wide floor.
 # Commands: .cursor/README.md#canonical-commands
 markers = [
-    "serial_mcp: MCP example server started as a subprocess. Keep the test out of pytest-xdist; CI runs pytest for it outside xdist with --cov-append.",
+    "serial_mcp: MCP example server started as a subprocess. Keep the test out of pytest-xdist; CI runs pytest for it in a job of its own.",
 ]
 testpaths = ["tests"]
 # Note: benchmarks/ excluded from testpaths - Locust monkey-patches gevent/ssl which

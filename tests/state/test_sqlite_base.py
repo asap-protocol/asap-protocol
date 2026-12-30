@@ -12,6 +12,8 @@ Tests use ``:memory:`` so no temp files are needed and runs are deterministic.
 from __future__ import annotations
 
 import asyncio
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,6 +92,17 @@ async def test_schema_ensure_is_idempotent() -> None:
     await repo.execute("INSERT INTO sample(id, name) VALUES (?, ?)", (1, "a"))
     await repo.execute("INSERT INTO sample(id, name) VALUES (?, ?)", (2, "b"))
     assert await repo.fetch_all("SELECT id FROM sample ORDER BY id") == [(1,), (2,)]
+
+
+def test_memory_repo_does_not_keep_the_process_alive() -> None:
+    """Nothing closes the persistent ``:memory:`` connection, so its thread must not block exit."""
+    script = (
+        "import asyncio\n"
+        "from asap.state.stores._sqlite_base import AsyncSqliteRepository\n"
+        "repo = AsyncSqliteRepository(':memory:', schema_ddl='CREATE TABLE t (id INTEGER)')\n"
+        "asyncio.run(repo.execute('INSERT INTO t VALUES (1)'))\n"
+    )
+    subprocess.run([sys.executable, "-c", script], check=True, timeout=20)
 
 
 def test_parse_iso_valid_with_z() -> None:

@@ -7,11 +7,12 @@ reducing duplication and ensuring consistency in test data.
 from __future__ import annotations
 
 import os
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Fail Closed: Set ASAP_CA_PUBLIC_KEY for tests before any client/trust import.
-# Production requires this env var; tests use fixture CA key.
+# Tests check manifests against the fixture CA key. Without this variable, the client
+# accepts self-signed manifests.
 if "ASAP_CA_PUBLIC_KEY" not in os.environ:
     _ca_path = Path(__file__).parent / "fixtures" / "asap_ca" / "ca_public_b64.txt"
     os.environ["ASAP_CA_PUBLIC_KEY"] = _ca_path.read_text().strip()
@@ -30,6 +31,22 @@ from asap.models.payloads import TaskRequest
 
 # Load asap.testing fixtures (mock_agent, mock_client, mock_snapshot_store)
 pytest_plugins = ["asap.testing.fixtures"]
+
+
+def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool | None:
+    """Keep one shard of the test files when PYTEST_SHARD is set, as in ``0/4``.
+
+    CI runs the suite on several runners. Each runner sets its index and the
+    total, and collects only the files whose path hashes to that index.
+    """
+    shard = os.environ.get("PYTEST_SHARD")
+    if not shard or not collection_path.is_file():
+        return None
+    index, total = map(int, shard.split("/"))
+    relative_path = collection_path.relative_to(config.rootpath).as_posix()
+    # None, not False: False would also switch off --ignore and collect_ignore.
+    return zlib.crc32(relative_path.encode()) % total != index or None
+
 
 # Test isolation constants
 TEST_RATE_LIMIT = "999999/minute"

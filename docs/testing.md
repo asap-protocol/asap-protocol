@@ -875,7 +875,7 @@ To run all brotli-related tests, install dev dependencies (brotli is in `[projec
 
 ## CI Integration
 
-CI (`.github/workflows/ci.yml`) collects coverage in the test job. The parallel run excludes `serial_mcp`; a second in-process run appends that marker with `--cov-append`. The coverage job enforces the floor with `uv run coverage report --fail-under=85` and uploads the report.
+CI (`.github/workflows/ci.yml`) runs the suite on several runners, the `pytest (shard N)` jobs. Each job sets `PYTEST_SHARD`, and `tests/conftest.py` keeps the test files whose path hashes to that shard. These jobs exclude `serial_mcp`. The `pytest (serial and compliance)` job runs that marker. Each job uploads one coverage data file. The coverage job combines the files, enforces the floor with `uv run coverage report --fail-under=85`, and uploads the report. The required check `test (python)` passes only when every pytest job passes.
 
 The argv is the CI block in [Canonical commands](https://github.com/asap-protocol/asap-protocol/blob/main/.cursor/README.md#canonical-commands). Local pre-push is the local floor in that same section.
 

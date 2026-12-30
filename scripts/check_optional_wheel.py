@@ -66,11 +66,13 @@ def main() -> None:
             assert isinstance(crew_tool, BaseTool)
             output = crew_tool.run(input=expected)
         else:
+            from llama_index.core.tools import FunctionTool
             from llama_index.core.tools.types import ToolMetadata, ToolOutput
 
             from asap.integrations.llamaindex import LlamaIndexAsapTool
 
             llama_tool = LlamaIndexAsapTool(urn, client=client)
+            assert isinstance(llama_tool, FunctionTool)
             assert isinstance(llama_tool.metadata, ToolMetadata)
             tool_output = asyncio.run(llama_tool.acall(input=expected))
             assert isinstance(tool_output, ToolOutput)

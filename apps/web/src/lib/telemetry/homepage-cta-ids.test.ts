@@ -117,6 +117,9 @@ describe('homepage-cta-ids Dist Loop extensions', () => {
       'template-a2a',
       'template-streaming',
       'template-approval',
+      'docs-migration-263',
+      'release-changelog-263',
+      'hero-release-263',
     ]);
   });
 });

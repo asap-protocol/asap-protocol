@@ -15,9 +15,9 @@ To find available ASAP agents and their skill IDs, use the **Lite Registry**:
 
 Each agent lists its URN (e.g. `urn:asap:agent:my-agent`) and `capabilities.skills[].id` (e.g. `web_research`, `summarization`). Use these when calling `asap_invoke` or `run_asap`.
 
-## Trusted CA key
+## Trusted agents
 
-The MCP server and the Python bridge verify the signed manifest of each agent before they call it. Set `ASAP_CA_PUBLIC_KEY` to the base64 Ed25519 public key of the certificate authority (CA) that signs the manifests that you trust. If the variable is not set, each call fails.
+The MCP server and the Python bridge examine the signed manifest of each agent before they call it. By default, they accept a self-signed manifest with a valid signature. To accept only manifests that a certificate authority (CA) signed, set `ASAP_CA_PUBLIC_KEY` to the base64 Ed25519 public key of that CA.
 
 ## MCP Server
 
@@ -26,14 +26,13 @@ You need the `openclaw` CLI and [uv](https://docs.astral.sh/uv/). Stop the OpenC
 ```bash
 openclaw mcp add asap \
   --command uvx --connect-timeout 60 \
-  --env ASAP_CA_PUBLIC_KEY="..." \
   --arg --python --arg 3.13 --arg --from --arg "asap-protocol[mcp]" \
   --arg asap-mcp-server \
   --arg --whitelist-urns --arg "urn:asap:agent:my-agent"
 openclaw mcp probe asap
 ```
 
-`--whitelist-urns` adds a tool for one agent. It does not limit `asap_invoke`, which can call each agent in the registry. The connection timeout is 60 seconds because the first start downloads the package.
+`--whitelist-urns` adds a tool for one agent. It does not limit `asap_invoke`, which can call each agent in the registry. If you set `ASAP_AUTH_TOKEN` for the server, each agent that the model calls gets that token. The connection timeout is 60 seconds because the first start downloads the package.
 
 ## OpenClaw Skill (Plugin)
 
