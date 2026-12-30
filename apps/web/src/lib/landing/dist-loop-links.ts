@@ -50,7 +50,7 @@ export const CHANGELOG_254_URL = githubBlobMain('CHANGELOG.md#254---2026-07-18')
 /** GitHub Release for v2.5.4. Kept for the Dist Loop link contract. */
 export const RELEASE_254_URL = 'https://github.com/asap-protocol/asap-protocol/releases/tag/v2.5.4';
 
-export const CURRENT_RELEASE_VERSION = '2.6.2';
+export const CURRENT_RELEASE_VERSION = '2.6.3';
 export const CURRENT_RELEASE_TAGLINE = 'Interop';
 
 /** Git previews use the docs from the commit that Vercel deploys. */
@@ -65,8 +65,8 @@ export function interopReleaseLinks(
 
   return {
     guide: `${docsBase}/docs/guides/interoperability.md`,
-    migration: `${docsBase}/docs/migration.md#upgrading-from-v261-to-v262`,
-    changelog: `${docsBase}/CHANGELOG.md#262---2026-12-24`,
+    migration: `${docsBase}/docs/migration.md#upgrading-from-v262-to-v263`,
+    changelog: `${docsBase}/CHANGELOG.md#263---2026-12-30`,
   };
 }
 
