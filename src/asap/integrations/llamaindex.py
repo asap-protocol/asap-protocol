@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from types import SimpleNamespace
 from typing import Any, Type
 
@@ -32,8 +33,8 @@ except ImportError as _import_error:
     _import_error_llamaindex = _import_error
 
 
-class LlamaIndexAsapTool:
-    """LlamaIndex FunctionTool wrapper that invokes an ASAP agent by URN; exposes call(), acall(), metadata."""
+class LlamaIndexAsapTool(FunctionTool if FunctionTool is not None else object):  # type: ignore[misc]
+    """LlamaIndex FunctionTool that invokes an ASAP agent by URN."""
 
     def __init__(
         self,
@@ -59,24 +60,16 @@ class LlamaIndexAsapTool:
             fn_schema = _build_fn_schema_from_manifest(
                 resolved.manifest, model_prefix="LlamaIndexAsap"
             )
+        # LlamaIndex sends this form of the name to the LLM, and the agent looks the tool up by it.
+        tool_name = re.sub(r"[^a-zA-Z0-9_-]", "_", tool_name)
         cache = SimpleNamespace(_resolved=resolved, _skill_id=skill_id)
 
         async def _invoke(**kwargs: Any) -> str:
             return await invoke_skill_json_async(client_instance, urn, cache, kwargs)
 
-        self._tool = FunctionTool.from_defaults(
+        super().__init__(
             async_fn=_invoke,
-            name=tool_name,
-            description=tool_description,
-            fn_schema=fn_schema,
+            metadata=ToolMetadata(
+                name=tool_name, description=tool_description, fn_schema=fn_schema
+            ),
         )
-
-    @property
-    def metadata(self) -> Any:
-        return self._tool.metadata
-
-    def call(self, *args: Any, **kwargs: Any) -> Any:
-        return self._tool.call(*args, **kwargs)
-
-    async def acall(self, *args: Any, **kwargs: Any) -> Any:
-        return await self._tool.acall(*args, **kwargs)
