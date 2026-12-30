@@ -11,6 +11,9 @@ import pytest
 from pydantic import ValidationError
 
 from asap.client.market import AgentSummary, MarketClient, ResolvedAgent
+from asap.crypto.keys import generate_keypair, public_key_to_base64
+from asap.crypto.signing import sign_manifest
+from asap.crypto.trust import sign_with_ca
 from asap.discovery.registry import LiteRegistry, RegistryEntry
 from asap.errors import AgentRevokedException, SignatureVerificationError
 from asap.models.entities import Capability, Endpoint, Manifest, Skill
@@ -221,28 +224,74 @@ async def test_resolve_manifest_http_404_raises() -> None:
             await client.resolve(TEST_URN)
 
 
-@pytest.mark.asyncio
-async def test_resolve_unsigned_manifest_raises_validation_error() -> None:
-    unsigned_json = _manifest().model_dump_json()
-    resp_200 = httpx.Response(
-        200,
-        text=unsigned_json,
-        request=httpx.Request("GET", TEST_MANIFEST_URL),
-    )
+async def _resolve_with_manifest_body(body: str) -> ResolvedAgent:
+    """Resolve TEST_URN against a manifest URL that answers *body*; trust checks are real."""
     mock_http = AsyncMock()
-    mock_http.get = AsyncMock(return_value=resp_200)
-    mock_http.aclose = AsyncMock()
+    mock_http.get = AsyncMock(
+        return_value=httpx.Response(200, text=body, request=httpx.Request("GET", TEST_MANIFEST_URL))
+    )
     mock_http.__aenter__ = AsyncMock(return_value=mock_http)
     mock_http.__aexit__ = AsyncMock(return_value=None)
-
     with (
-        patch("asap.client.market.get_registry", new_callable=AsyncMock) as mock_get,
+        patch(
+            "asap.client.market.get_registry",
+            new_callable=AsyncMock,
+            return_value=_lite_registry(),
+        ),
+        patch("asap.client.market.is_revoked", new_callable=AsyncMock, return_value=False),
         patch("asap.client.market.httpx.AsyncClient", return_value=mock_http),
     ):
-        mock_get.return_value = _lite_registry()
         client = MarketClient(registry_url="https://reg.example/registry.json")
-        with pytest.raises(ValidationError):
-            await client.resolve(TEST_URN)
+        return await client.resolve(TEST_URN)
+
+
+@pytest.mark.asyncio
+async def test_resolve_accepts_self_signed_manifest_without_ca_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("ASAP_CA_PUBLIC_KEY", raising=False)
+    private_key, _ = generate_keypair()
+    agent = await _resolve_with_manifest_body(
+        sign_manifest(_manifest(), private_key).model_dump_json()
+    )
+    assert agent.manifest == _manifest()
+
+
+@pytest.mark.asyncio
+async def test_resolve_rejects_self_signed_manifest_of_another_urn(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Any key can sign any id, so a self-signed manifest must carry the requested URN."""
+    monkeypatch.delenv("ASAP_CA_PUBLIC_KEY", raising=False)
+    private_key, _ = generate_keypair()
+    other = _manifest().model_copy(update={"id": "urn:asap:agent:other"})
+    with pytest.raises(SignatureVerificationError, match="urn:asap:agent:other"):
+        await _resolve_with_manifest_body(sign_manifest(other, private_key).model_dump_json())
+
+
+@pytest.mark.asyncio
+async def test_resolve_with_ca_key_does_not_compare_the_manifest_id(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The URN check applies to self-signed manifests only; the CA path keeps its behavior."""
+    ca_key, ca_public_key = generate_keypair()
+    monkeypatch.setenv("ASAP_CA_PUBLIC_KEY", public_key_to_base64(ca_public_key))
+    other = _manifest().model_copy(update={"id": "urn:asap:agent:other"})
+    signed = sign_with_ca(other, agent_key=ca_key, ca_key=ca_key)
+    agent = await _resolve_with_manifest_body(signed.model_dump_json())
+    assert agent.manifest.id == "urn:asap:agent:other"
+
+
+@pytest.mark.asyncio
+async def test_resolve_unsigned_manifest_error_names_sign_command() -> None:
+    with pytest.raises(ValueError, match="not signed.*asap manifest sign"):
+        await _resolve_with_manifest_body(_manifest().model_dump_json())
+
+
+@pytest.mark.asyncio
+async def test_resolve_malformed_signed_manifest_raises_validation_error() -> None:
+    with pytest.raises(ValidationError):
+        await _resolve_with_manifest_body('{"manifest": {}, "signature": {}}')
 
 
 @pytest.mark.asyncio
