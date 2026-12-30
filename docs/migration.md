@@ -1110,6 +1110,24 @@ Scope: [prd-v2.5.4-distribution-loop.md](https://github.com/asap-protocol/asap-p
 
 ---
 
+### Upgrading from v2.6.2
+
+These changes are on the development branch and are not in v2.6.2.
+
+#### Behavior changes (after v2.6.2)
+
+| Change | Who is affected | What to do |
+|--------|-----------------|------------|
+| **`resolve()` accepts self-signed manifests.** When `ASAP_CA_PUBLIC_KEY` is not set, `MarketClient.resolve()` and `verify_agent_trust()` accept a self-signed manifest with a valid Ed25519 signature. `resolve()` also requires that the manifest `id` is the requested URN. Before, each call without the variable raised `RuntimeError` (fail closed). A manifest that claims `verified` or `enterprise` raises `SignatureVerificationError`. | Code that does not set `ASAP_CA_PUBLIC_KEY`. This includes the framework integrations, `asap-mcp-server`, and `OpenClawAsapBridge`. | If you want only manifests that a certificate authority (CA) signed, set `ASAP_CA_PUBLIC_KEY` to the base64 public key of the CA. If you already set it, no action. If you call `verify_agent_trust()` directly, compare `manifest.id` with the URN that you expect, because a self-signed manifest can claim any `id`. If the variable is empty, `resolve()` still raises `RuntimeError`. Set a key, or remove the variable. |
+| **The client token goes to self-signed agents.** `MarketClient(auth_token=...)` sends its token to each agent that it calls. Before, no task request left the client without `ASAP_CA_PUBLIC_KEY`. Now the token goes to each self-signed agent that you call. | Code and servers that set one token for the client: `MarketClient`, `create_asap_tools_router()`, and `asap-mcp-server` with `--auth-token` or `ASAP_AUTH_TOKEN`. In `asap-mcp-server`, the model can call each agent in the registry, and `--whitelist-urns` does not limit it. | Do not set a client token that only one agent must receive. Pass it in the call to that agent: `agent.run(payload, auth_token=...)`. For `asap-mcp-server` and the router, remove the token, or use a private registry with only the agents that you trust. |
+| **Unsigned manifest error.** `resolve()` raises a `ValueError` that names `asap manifest sign`. Before, it raised the pydantic `ValidationError`, which is a subclass of `ValueError`. | Code that catches `ValidationError` from `resolve()`. | Catch `ValueError`. If you own the agent, sign the manifest and serve the signed file at the manifest URL. |
+
+A self-signed manifest proves that its content did not change after the owner of the key signed it. It does not
+prove who the owner is. That trust comes from the registry entry and from HTTPS, so use `https://` URLs in your
+registry.
+
+---
+
 ### Upgrading from v2.6.1 to v2.6.2
 
 **v2.6.2** is a maintenance patch for the Python package. It fixes the URL that

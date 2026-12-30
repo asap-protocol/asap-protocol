@@ -10,6 +10,7 @@ from asap.crypto.keys import generate_keypair
 from asap.crypto.models import SignedManifest
 from asap.crypto.signing import sign_manifest
 from asap.crypto.trust import sign_with_ca
+from asap.crypto.trust_levels import TrustLevel
 from asap.errors import SignatureVerificationError
 from asap.models.entities import Capability, Endpoint, Manifest, Skill
 
@@ -39,13 +40,50 @@ def test_asap_ca_public_key_constant_defined() -> None:
     assert len(ASAP_CA_PUBLIC_KEY_B64) > 40
 
 
-def test_verify_agent_trust_missing_ca_env_raises(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Fail Closed: verify_agent_trust raises when ASAP_CA_PUBLIC_KEY is not set."""
+def test_verify_agent_trust_empty_ca_env_raises(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail closed: an empty ASAP_CA_PUBLIC_KEY does not fall back to self-signed manifests."""
+    monkeypatch.setenv("ASAP_CA_PUBLIC_KEY", "")
+    private_key, _ = generate_keypair()
+    signed = sign_manifest(_sample_manifest(), private_key)
+    with pytest.raises(RuntimeError, match="ASAP_CA_PUBLIC_KEY.*empty"):
+        verify_agent_trust(signed)
+
+
+def test_verify_agent_trust_self_signed_passes_without_ca_env(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.delenv("ASAP_CA_PUBLIC_KEY", raising=False)
-    data = json.loads((FIXTURES_DIR / "verified_manifest.json").read_text())
-    signed_fixture = SignedManifest.model_validate(data)
-    with pytest.raises(RuntimeError, match="ASAP_CA_PUBLIC_KEY.*required"):
-        verify_agent_trust(signed_fixture)
+    private_key, _ = generate_keypair()
+    signed = sign_manifest(_sample_manifest(), private_key)
+    assert verify_agent_trust(signed) is True
+
+
+def test_verify_agent_trust_tampered_self_signed_raises_without_ca_env(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("ASAP_CA_PUBLIC_KEY", raising=False)
+    private_key, _ = generate_keypair()
+    signed = sign_manifest(_sample_manifest(), private_key)
+    tampered = signed.model_copy(
+        update={"manifest": signed.manifest.model_copy(update={"name": "Other Agent"})}
+    )
+    with pytest.raises(SignatureVerificationError, match="tampered"):
+        verify_agent_trust(tampered)
+
+
+@pytest.mark.parametrize("trust_level", [TrustLevel.VERIFIED, TrustLevel.ENTERPRISE])
+def test_verify_agent_trust_ca_claim_raises_without_ca_env(
+    monkeypatch: pytest.MonkeyPatch, trust_level: TrustLevel
+) -> None:
+    """A valid signature does not prove a CA claim when no CA key is configured."""
+    monkeypatch.delenv("ASAP_CA_PUBLIC_KEY", raising=False)
+    private_key, _ = generate_keypair()
+    signed = sign_manifest(_sample_manifest(), private_key)
+    claimed = signed.model_copy(
+        update={"signature": signed.signature.model_copy(update={"trust_level": trust_level})}
+    )
+    with pytest.raises(SignatureVerificationError, match=f"trust_level={trust_level.value}"):
+        verify_agent_trust(claimed)
 
 
 def test_verify_agent_trust_valid_verified_manifest_passes() -> None:

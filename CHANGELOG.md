@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`MarketClient.resolve()` for self-signed agents** — When `ASAP_CA_PUBLIC_KEY` is not set, `resolve()` now accepts a self-signed manifest with a valid signature and the requested URN. Before, each call failed without the variable, so no registered agent resolved. Without the variable, a manifest that claims `verified` or `enterprise` is refused. When the variable is set, the accepted manifests do not change. The error for an unsigned manifest names `asap manifest sign`. A token that you set for the whole client, such as `ASAP_AUTH_TOKEN` of `asap-mcp-server`, now also goes to each self-signed agent that the client calls. See the [migration guide](docs/migration.md#upgrading-from-v262).
 - **In-memory SQLite stores** — A process that used a store with `:memory:`, for example `SQLiteAuditStore()`, now exits when its work is done. Before, the thread of the persistent in-memory connection kept the process alive.
 
 ## [2.6.2] - 2026-12-24
