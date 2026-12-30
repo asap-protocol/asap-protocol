@@ -15,7 +15,9 @@ export const HOMEPAGE_HERO_CTA_IDS = {
   releaseBadge2511: 'hero-release-2511',
   /** v2.6.0 Interop release badge — retained for historical CTR dashboards. */
   releaseBadge260: 'hero-release-260',
+  /** v2.6.2 release badge, retained for historical CTR dashboards. */
   releaseBadge262: 'hero-release-262',
+  releaseBadge263: 'hero-release-263',
   /** Primary CTA for the Build for agents guide. */
   buildForAgents: 'hero-build-for-agents',
   /** Primary CTA for examples/starters. */
@@ -68,8 +70,11 @@ export const WHATS_NEW_RIBBON_CTA_IDS = {
   docsA2aExtension260: 'docs-a2a-extension-260',
   docsMigration260: 'docs-migration-260',
   releaseChangelog260: 'release-changelog-260',
+  /** v2.6.2 pills, retained for historical CTR dashboards. */
   docsMigration262: 'docs-migration-262',
   releaseChangelog262: 'release-changelog-262',
+  docsMigration263: 'docs-migration-263',
+  releaseChangelog263: 'release-changelog-263',
 } as const;
 
 /** Links in the Templates section of the homepage. */
@@ -157,4 +162,7 @@ export const HOMEPAGE_CTA_IDS = [
   WHATS_NEW_RIBBON_CTA_IDS.releaseChangelog262,
   HOMEPAGE_HERO_CTA_IDS.releaseBadge262,
   ...Object.values(TEMPLATE_CTA_IDS),
+  WHATS_NEW_RIBBON_CTA_IDS.docsMigration263,
+  WHATS_NEW_RIBBON_CTA_IDS.releaseChangelog263,
+  HOMEPAGE_HERO_CTA_IDS.releaseBadge263,
 ] as const;
